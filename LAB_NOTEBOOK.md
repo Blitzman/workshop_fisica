@@ -591,3 +591,21 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
   - BSk22: un pico de $c_s^2$ hasta 0,012 en p ≈ 0,17, porque el spline cúbico amplifica dos filas muy juntas (278/279, Δn = 1e-4) con pendiente cruda baja.
   - DD2: ondulación en p ≈ 0,3 que ya está en las filas.
   - Gráficas en el scratchpad de la sesión: `cs2_interpolations.png`, `cs2_crust_core_zoom.png`, `cs2_eos_compare.png`.
+- **Corteza externa (2026-12-14).** Las seis cortezas externas proceden de tres modelos distintos.
+  - BSk22/24/26: masas experimentales (AME2016) hasta $p\approx4\times10^{-5}$ MeV fm⁻³ y, por encima, HFB-22/24/26.
+  - DD2: la corteza externa de BSk22, idéntica (mismos 18 núcleos).
+  - SLy4 (Gulminelli–Raduta 2015): modelo de gota líquida con A y Z que varían con suavidad.
+  - APR: corteza reconstruida con CUTER, también suave, sin `eos.compo`.
+  - Diferencias en ε a igual p: hasta un 6 %.
+- **Decisión de José: corteza externa de SLy4 para todas.** Interesan los modos f y p, para los que la corteza externa es irrelevante. Se trata solo de evitar el ruido numérico de las derivadas tomadas a través de los saltos de composición.
+- **Implementación (`compose.load(name)`, por defecto `outer='SLY4'`).**
+  - Por debajo de su goteo, cada tabla se sustituye por las filas de SLy4 hasta el goteo de SLy4 (un trozo PCHIP). Por encima se conservan las filas propias de la tabla (corteza interna y núcleo) y su propio corte corteza–núcleo.
+  - El goteo se toma del índice de fase (BSk, DD2) o, donde la tabla no lo marca, de la rodilla de dp/dε entre filas consecutivas (cociente ≤ 0,6 para $10^{-4}<p<2\times10^{-3}$). SLy4: fila 85, $n=2{,}51\times10^{-4}$ fm⁻³, $p=4{,}82\times10^{-4}$. APR: fila 859, $n=2{,}39\times10^{-4}$, $p=4{,}71\times10^{-4}$. El cociente es 0,50 y 0,43; el siguiente menor, 0,81.
+  - La tabla de SLy4 empieza en $p=2{,}1\times10^{-8}$ MeV fm⁻³. Por eso la superficie es $p=\max(10^{-10}p_c,\ 1{,}001\,p_\mathrm{min})$ (`surface_p_frac`); 1,001 es el margen del propio S1, que trata $p\le1{,}0001\,p_\mathrm{min}$ como vacío. No se extrapola por debajo de la tabla.
+  - `load(name, outer=None)` devuelve la tabla con su propia corteza.
+- **Resultado.**
+  - $c_s^2$ es suave por debajo del goteo en las seis; mínimo 3,1e-4 en la superficie (antes 1,8e-5 en cada cambio de núcleo).
+  - Saltos de ε en el goteo: BSk −0,7 a −2 %, SLy4 +1,9 %, APR +7,1 % (corteza externa de SLy4 frente a la corteza interna de APR), DD2 +91 % (el hueco de su propia tabla, $n$ = 2,7e-4 → 2e-3).
+  - R frente al `eos.mr` de CompOSE (calculado con la corteza propia y una superficie más baja): −1 a −69 m (DD2 cerca de $M_\mathrm{max}$: −92 m).
+  - La reconstrucción de los consumidores coincide con S1 (1,8e-15). Pruebas de S1 y LMI: 10 pasan.
+  - Gráfica: `cs2_sly4_outer.png` en el scratchpad de la sesión.

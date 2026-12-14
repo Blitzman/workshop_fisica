@@ -9,6 +9,13 @@ Phases (decisions of 2026-12-14, lab notebook section 9): no interpolant uses ro
     transition when it is distinct (at most JUMP_RATIO times the next smallest). This is how APR (no eos.compo) is split, and it places
     SLy4's row 142, which eos.compo still lists with nuclei, after the jump. BSk22/24/26 and DD2 show no distinct jump: eos.compo alone.
   * kinds: 'pchip' for the outer crust (the piece below neutron drip, when eos.compo marks it), 'cubic' elsewhere.
+
+Common outer crust (decision of 2026-12-14): by default every EOS gets SLy4's outer crust (smoothly varying A, Z: no jumps in composition, so no
+numerical noise from derivatives across them; the outer crust is irrelevant for f- and p-modes). Below its own neutron drip each table is replaced
+by the SLy4 rows up to SLy4's drip; above, it keeps its own rows (inner crust, core) and its own crust-core split. Drip: the end of the outer-crust
+phase of eos.compo (BSk22/24/26, DD2) or, where the table does not mark it (SLy4, APR), the kink where the raw dp/deps between consecutive rows
+drops to at most DRIP_KINK of its previous value for 1e-4 < p < 2e-3 MeV fm^-3. SLy4's table starts at p = 2.1e-8 MeV fm^-3, so stars built
+on it need p_frac >= p_min / p_c (surface_p_frac). load(name, outer=None) gives the table's own outer crust.
 """
 from pathlib import Path
 
@@ -21,6 +28,9 @@ NAMES = ('BSK22', 'BSK24', 'BSK26', 'SLY4', 'DD2', 'APR')
 JUMP_WINDOW = (0.03, 0.12)                              # fm^-3, about half the saturation density
 JUMP_RATIO = 0.6
 DRIP_P = 1e-3                                           # MeV fm^-3: a phase change below this pressure is neutron drip
+DRIP_KINK = 0.6
+OUTER = 'SLY4'
+P_FRAC = 1e-10                                          # S1's default surface, p = P_FRAC p_c
 
 
 def _numbers(path):
@@ -83,8 +93,43 @@ def pieces(t):
     return piece, kinds
 
 
-def load(name, d=DIR):
+def drip_index(t):
+    """Index of the last outer-crust row."""
+    p, e, ph = t['p'], t['e'], t['phase']
+    if ph is not None:
+        c = np.where(np.diff(ph) != 0)[0]
+        c = c[p[c] < DRIP_P]
+        if len(c):
+            return int(c[0])
+    s = np.diff(p) / np.diff(e)                         # s[j]: slope between rows j and j+1
+    j = np.where((p[1:-1] > 1e-4) & (p[1:-1] < 2e-3))[0] + 1
+    r = s[j] / s[j - 1]
+    k = int(np.argmin(r))
+    if r[k] > DRIP_KINK:
+        raise ValueError('no neutron-drip kink found')
+    return int(j[k])                                    # the kink row ends the outer crust
+
+
+def load(name, d=DIR, outer=OUTER):
     t = read(name, d)
     piece, kinds = pieces(t)
     src = f'CompOSE {name} (compose.obspm.fr), eos.nb/eos.thermo' + ('/eos.compo' if t['phase'] is not None else '')
-    return TableEOS(t['n'], t['e'], t['p'], name=f'compose_{name.lower()}', source=src, piece=piece, kinds=kinds)
+    if outer is None:
+        return TableEOS(t['n'], t['e'], t['p'], name=f'compose_{name.lower()}', source=src, piece=piece, kinds=kinds)
+    o = read(outer, d)
+    jo, jt = drip_index(o), drip_index(t)
+    keep = t['p'] > max(t['p'][jt], o['p'][jo])         # own rows above both drips
+    if kinds[0] == 'pchip':                             # the table's own outer-crust piece is replaced
+        keep &= piece > 0
+    pc = piece[keep] - piece[keep][0] + 1
+    kd = ['pchip'] + kinds[len(kinds) - (pc[-1]):]
+    cat = lambda k: np.concatenate([o[k][:jo + 1], t[k][keep]])
+    return TableEOS(cat('n'), cat('e'), cat('p'), name=f'compose_{name.lower()}_outer{outer.lower()}',
+                    source=f'{src}; outer crust (p <= {o["p"][jo]:.4g} MeV fm^-3) from CompOSE {outer}',
+                    piece=np.concatenate([np.zeros(jo + 1, int), pc]), kinds=kd)
+
+
+def surface_p_frac(eos, p0):
+    """S1's surface p = p_frac p_c, raised to just above the first row of the table (S1 treats p <= 1.0001 p_min as vacuum; 1.001 is its
+    own margin, star.py) when the table starts above P_FRAC p_c."""
+    return max(P_FRAC, 1.001 * eos.p_min / p0)
