@@ -32,6 +32,7 @@ The three real coefficient matrices (times r^2, smooth at the centre) are evalua
 the same state. This is the junction condition for slow conversion: H1, K, W, X, delta theta and delta theta' are continuous, and the matrices hold eps, n,
 c_s^2, Phi'' and dn/dr but no derivative of them. Each density jump adds a discontinuity g-mode below the f-mode; check the node count of f/p roots.
 Benchmark: `tests/test_density_jump.py` (Miniutti et al. 2003, Table 1). Stars without breaks (BSk26) take the old path unchanged (N3 `--quick` byte-identical).
+First use on the CompOSE stars (no axion and ν_a = 6 kHz; exploratory, not part of the run or of the contracted outputs): `explore_compose/` and lab notebook sections 11-12.
 
 ### Background-only control
 

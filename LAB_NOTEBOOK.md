@@ -669,3 +669,101 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
     - Los saltos de las EOS CompOSE son pequeños o están en la corteza, y no crean modos radiales nuevos.
     - El objetivo son los modos f y p, que ya cubre N3.
   - Medida: `RadialTables` se niega (ValueError) a construir tablas para una estrella con `r_breaks_km`, en lugar de interpolar en silencio a través del salto.
+
+## 11. N3 en las estrellas CompOSE (2026-12-14)
+
+- **Configuración.** 1,4 M☉, sin axión, l = 2. EOS: BSk22, BSk24, BSk26, SLy4, DD2 y APR (corteza externa SLy4, PCHIP, cortes en el goteo y en corteza–núcleo, condiciones de salto de §10).
+- **Prueba con SLy4** (integrador SciPy, Muller desde una sola semilla):
+  - R = 11,687 km; cortes en r = 10,906 km (corteza–núcleo) y 11,311 km (goteo).
+  - $\nu_f$ = 1,9314 kHz, Im = −8,3e-4 kHz.
+  - Desde 2,6 $\nu_f$, Muller acabó en 10,70 kHz con Im = −6e-8: probablemente no es p1.
+- **Método acordado con José.** Integrador Numba de N3 (0,02 s por evaluación frente a 1,06 s; la amplitud coincide en 1e-7). Barrido de |A_in| en ν real de 1 a 12 kHz cada 0,02 kHz; cada mínimo local siembra Muller, y la lista ordenada de raíces identifica f, p1, p2 y los modos de interfaz.
+- **Hipótesis.**
+  - $\nu_f$ sigue el ajuste de Andersson y Kokkotas (1998) con un error de pocos por ciento en las seis EOS.
+  - p1 cae entre 4 y 8 kHz, con Im de 1e-5 a 1e-4 kHz.
+  - Los cortes añaden modos de interfaz casi sin amortiguar, por debajo de f (modo g de corteza–núcleo) y quizá atrapados en la corteza.
+  - No hay validación externa directa: nadie ha publicado estas tablas con la corteza de SLy4.
+- **Resultado del barrido (2026-12-14).** 16–18 s por estrella con Numba. Raíces de 1 a 12 kHz (Re ν y Im ν en kHz):
+
+  | EOS | R (km) | f | p1 | raíces casi sin amortiguar |
+  |---|---|---|---|---|
+  | BSk22 | 13,010 | 1,6457 −6,0e-4 | 5,7019 −2,4e-5 | 8,3438 −4,0e-9; 9,0466 −6,8e-8; 10,9652 −1,8e-8 |
+  | BSk24 | 12,544 | 1,7170 −6,6e-4 | 6,2655 −2,0e-5 | 8,7275 −4,5e-10; 9,8121 −7,8e-8; 11,3075 −4,0e-8 |
+  | BSk26 | 11,746 | 1,8980 −8,0e-4 | 6,5044 −2,9e-5 | 9,5129 −2,1e-8; 10,6618 −7,1e-8 |
+  | SLy4 | 11,687 | 1,9314 −8,3e-4 | 6,3188 −3,7e-5 | 9,4242 −2,0e-8; 10,7044 −6,5e-8 |
+  | DD2 | 13,162 | 1,6124 −5,8e-4 | 5,7788 −1,7e-5 | 8,4269 −1,5e-8; 9,1698 −3,7e-9; 11,1898 −1,3e-8 |
+  | APR | 11,339 | 2,0074 −8,9e-4 | 6,7201 −2,9e-5 | 9,6878 −6,8e-10; 11,4725 +1,0e-7 |
+
+  - f y p1 salen claros en las seis EOS, con amortiguamientos del orden esperado. p1 cae entre 5,7 y 6,7 kHz, como se esperaba.
+  - $\nu_f$ queda entre un 6 % y un 13 % por debajo de mi fórmula del ajuste AK98. Los coeficientes (0,78 + 1,635 (M̄/R̄³)^1/2) los escribí de memoria y no están verificados con el artículo. Sin verificarlos, esa parte de la hipótesis queda sin decidir.
+  - Por encima de p1 aparecen de 2 a 3 raíces por EOS con |Im ν| de 1e-10 a 1e-7, a menudo de la magnitud del error numérico (APR da un signo positivo). Sin autofunciones no se puede decir si son p2 o modos atrapados en la corteza. No se identifican todavía.
+  - No se barrió por debajo de 1 kHz: los modos g de interfaz no están incluidos.
+  - Nada de esto está validado externamente.
+- **Autofunciones (2026-12-14).** Todas las corridas de §10 y §11 son sin axión: `StarLogP(None, ...)` (θ = 0) y `dyn=False`; δθ no entra, y sin fondo de axión N3 lo apaga de todos modos.
+  - Diagnóstico: W (ξ^r ∝ r^{l−1} W) integrado como en `basis` con t_eval, y las dos semillas combinadas con X(R) = 0. Se cuentan los nodos de Re W y el peso radial (ε+p) r⁴ |W|² en la corteza (r > r_cc) y más allá del goteo. Solo la parte radial: el movimiento horizontal no entra.
+  - f: 0 nodos y 1–5 % del peso en la corteza. En BSk22 aparece un nodo cerca de la superficie, sin explicar.
+  - p1: 1 nodo en el núcleo y 9–30 % del peso en la corteza.
+  - Raíces casi sin amortiguar:
+    - Tienen 2, 3 y 4 nodos, de los que 2–3 están en el núcleo.
+    - Del 48 % al 89 % del peso radial está en la corteza (hasta el 74 % más allá del goteo).
+    - |Im ν| va de 1e-10 a 1e-7 kHz.
+  - Interpretación preliminar: modos acústicos concentrados en la corteza, que apenas emiten ondas gravitacionales. Tienen el número de nodos de p2, p3, … pero no el amortiguamiento de un p2 de núcleo.
+  - Falta decidir si son físicos o están favorecidos por el tratamiento de la corteza (cortes, corteza de SLy4). Control posible: la misma estrella sin cortes, o con la EOS de una sola fase.
+
+## 12. Estrellas CompOSE con condensado de axión (2026-12-14)
+
+- **Prueba con SLy4.** ν_a = 6 kHz y la misma $p_c$ que la estrella de 1,4 M☉ sin axión: M = 1,319 M☉, R = 11,226 km, θ_c = 3,126.
+  - Modos (kHz):
+
+    | modo | con δθ (dyn) | solo fondo (bg) | sin axión |
+    |---|---|---|---|
+    | f | 2,0707 −1,05e-3 | 2,2729 −1,61e-3 | 1,9314 |
+    | p1 | 7,1749 −3,4e-4 | 7,2425 +1,9e-6 | 6,3188 |
+
+  - El p1 de solo fondo con Im > 0 ya se veía en BSk26 (contrato de N3: con dyn=False no se puede juzgar la estabilidad).
+- **Problema en el disparo de S1.** decay_mismatch = −4,2e-3 en SLy4 y −3,2e-3 en CompOSE BSk26 ($p_c$ = 100); la BSk26 analítica da −4,4e-7.
+  - El residuo del disparo frente a u_c es ruido de unos 5e-7 por debajo de |Δu_c| ≈ 1e-8: el signo cambia al azar. En la BSk26 analítica es suave hasta 1e-12, con ruido de 1e-10.
+  - Brent no puede bajar de unos 1e-7 en u_c, y la cola de θ queda un 0,3–0,4 % fuera de la rama decreciente.
+  - Causas posibles, sin comprobar:
+    - PCHIP es solo C¹: la segunda derivada salta en cada fila de la tabla, y el control de paso de DOP853 no es suave.
+    - Los reinicios en los cortes.
+    - rtol = 1e-8, la tolerancia de S1 elegida para BSk26.
+  - No se ha corrido el resto de EOS con axión. Pendiente de decidir con José el diagnóstico y el arreglo.
+- **Diagnóstico del ruido del disparo (2026-12-14).** CompOSE BSk26, ν_a = 6 kHz, $p_c$ = 100. El ruido es la desviación del residuo respecto de su recta en |Δu_c| ≤ 1e-10.
+
+  | caso | decay_mismatch | ruido del residuo | resolución en u_c | tiempo |
+  |---|---|---|---|---|
+  | BSk26 analítica, rtol 1e-8 | −4,4e-7 | 4,1e-10 | 3e-11 | 5 s |
+  | PCHIP, rtol 1e-8 | −3,2e-3 | 4,1e-7 | 3e-8 | 6 s |
+  | PCHIP, rtol 1e-10 | −1,2e-3 | 1,7e-7 | 1e-8 | 11 s |
+  | PCHIP, rtol 1e-11 | −1,5e-5 | 5,2e-8 | 4e-9 | 18 s |
+  | cúbica, rtol 1e-8 | +2,6e-6 | 6,2e-9 | 4e-10 | 6 s |
+  | lineal, rtol 1e-8 | +4,3e-3 | 8,5e-6 | 3e-7 | 12 s |
+
+  - El ruido lo controla la suavidad del interpolante de la EOS: lineal (C⁰) > PCHIP (C¹) > cúbica (C²) > analítica.
+  - Los cortes no son la causa: la cúbica también reinicia en ellos y da 6e-9.
+  - Bajar rtol ayuda despacio: ×8 menos ruido con rtol 1e-11, a 3 veces el coste.
+  - Interpretación: DOP853 cruza en cada paso nodos de la tabla donde una derivada de ε(p) salta. Su error ya no es una función suave de la condición inicial, y el disparo amplifica ese ruido.
+- **Efecto en los modos (2026-12-14).** Estrella de axión de SLy4 (ν_a = 6 kHz), con S1 a rtol 1e-8 (decay_mismatch −4,2e-3) y a 1e-11 (+3,6e-4; a esta rtol el mismatch sigue siendo ruido).
+  - Cambio relativo en Re ν: ≤ 9e-9 en f y p1, con y sin δθ.
+  - Cambio relativo en Im ν: f_dyn 5e-6, p1_dyn 2e-6, f_bg 3e-9. En p1_bg es 5e-4, pero esa Im vale +1,9e-6 kHz: el cambio absoluto es 9e-10 kHz.
+  - Conclusión: el ruido del disparo con PCHIP no afecta a los modos a la precisión que usamos. Las estrellas CompOSE con axión se pueden calcular con la rtol por defecto. El decay_mismatch de estas estrellas no mide la calidad de los modos.
+- **Seis EOS con axión (2026-12-14).** ν_a = 6 kHz, con la $p_c$ de la estrella de 1,4 M☉ sin axión. Numba. Semillas: la raíz sin axión, y si Muller no converge, la misma desplazada +4 %, +8 % y +15 %. Frecuencias en kHz (Re, Im):
+
+  | EOS | M (M☉) | R (km) | f sin axión | f bg | f dyn | p1 sin axión | p1 bg | p1 dyn |
+  |---|---|---|---|---|---|---|---|---|
+  | BSk22 | 1,2587 | 12,318 | 1,6457 −6,0e-4 | 1,9932 −1,23e-3 | 1,7971 −7,7e-4 | 5,7019 −2,4e-5 | 6,6766 −3,1e-5 | 6,5921 −1,9e-5 |
+  | BSk24 | 1,2776 | 11,945 | 1,7170 −6,6e-4 | 2,0717 −1,36e-3 | 1,8634 −8,4e-4 | 6,2655 −2,0e-5 | 7,2753 −6,9e-6 | 7,1987 −1,9e-4 |
+  | BSk26 | 1,3141 | 11,282 | 1,8980 −8,0e-4 | 2,2448 −1,59e-3 | 2,0347 −1,01e-3 | 6,5044 −2,9e-5 | 7,4733 +4,0e-6 | 7,4035 −5,5e-4 |
+  | SLy4 | 1,3187 | 11,226 | 1,9314 −8,3e-4 | 2,2729 −1,61e-3 | 2,0707 −1,05e-3 | 6,3188 −3,7e-5 | 7,2425 +1,9e-6 | 7,1749 −3,4e-4 |
+  | DD2 | 1,2509 | 12,449 | 1,6124 −5,8e-4 | 1,9628 −1,20e-3 | 1,7609 −7,4e-4 | 5,7788 −1,7e-5 | 6,8734 −4,3e-5 | 6,7886 −1,1e-5 |
+  | APR | 1,3321 | 10,940 | 2,0074 −8,9e-4 | 2,3464 −1,72e-3 | 2,1357 −1,11e-3 | 6,7201 −2,9e-5 | 7,7542 +5,3e-6 | 7,6864 −9,2e-4 |
+
+  - Con la misma $p_c$, el condensado reduce M entre 0,07 y 0,15 M☉ y R entre 0,40 y 0,71 km. El efecto es mayor en las EOS más blandas en la corteza (BSk22, DD2).
+  - f sube entre un 6,4 % y un 9,2 % con δθ (dyn); con solo el fondo (bg) sube del 17 al 22 %. El acoplamiento con δθ devuelve más de la mitad del desplazamiento.
+  - p1 sube entre un 13 % y un 18 %; el p1 de solo fondo queda siempre 0,07–0,08 kHz por encima del acoplado.
+  - Im de p1 dyn varía mucho de una EOS a otra (1e-5 a 9e-4 kHz). Puede reflejar la cercanía a modos del axión; sin comprobar.
+  - El p1 de solo fondo tiene Im > 0 en BSk26, SLy4 y APR, como ya se veía en BSk26 (no sirve para juzgar estabilidad).
+  - **Identificación.** Desde la semilla sin axión, el p1 de solo fondo de BSk22, BSk24 y DD2 fue a raíces de 10,9–11,7 kHz que no son p1. Resembrado en el p1 acoplado, cae 0,07–0,08 kHz por encima de él, como en las otras tres EOS. En BSk22 y DD2, el p1 dyn necesitó una semilla desplazada +8 %. Las autofunciones de las raíces con axión no se han comprobado.
+  - No está validado externamente. Los decay_mismatch van de 4e-5 a 4e-3: ruido del disparo con PCHIP, que no afecta a los modos (ver arriba).
+  - Scripts y datos: `axion_ns/N3_modes_fullgr_axion/explore_compose/`.
