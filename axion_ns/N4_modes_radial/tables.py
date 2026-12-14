@@ -4,6 +4,7 @@ For the radial system A(r, w) = A_0(r) + w^2 A_1(r) exactly (two real coefficien
 table (vectorised, two values of w and a 2 x 2 solve; a third value checks the structure) and interpolated with a cubic spline in r. What is tabulated is r^2 A (smooth at the regular
 singular centre). One right-hand-side call costs one spline lookup of the 2 n^2 columns plus a small complex combination (about 7 us instead of about 200 us for bgvals + A). The
 interior entries grow like 1e13 towards the surface (as the polytrope's W in N2); the interpolation of r^2 A keeps the product A y accurate to about 1e-8 relative (measured).
+Stars on a piecewise EOS (break radii `r_breaks_km` in the star table) are refused: N4 has no junction conditions (N3 has; lab notebook, section 10).
 """
 import numpy as np
 
@@ -35,6 +36,9 @@ def _coefficients(flat, n, st, r, state):
 
 class RadialTables:
     def __init__(self, st, flat_i, flat_e):
+        if getattr(st, 'r_breaks', None):
+            raise ValueError('N4 has no junction conditions: this star has EOS breaks (r_breaks_km) and one coefficient table would be interpolated '
+                             'across the density jumps. Only stars without breaks (BSk26) are valid for N4 (lab notebook, section 10).')
         self.st, self.flat_e = st, flat_e
         c, i = st.cols, st.i_stop
         r = c['r_km']

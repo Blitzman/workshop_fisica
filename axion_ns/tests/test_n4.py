@@ -102,3 +102,14 @@ def test_rydberg_step_on_an_exact_ladder(tmp_path):
     (tmp_path / 'radial_star.json').write_text(json.dumps({'nu6': {'alpha_g': a, 'ladder': [{'n': int(n), 'nu': float(v)} for n, v in zip(ns, nus)]}}))
     res, out = AN.step18(tmp_path)
     assert [r[1] for r in res[:2]] == [True, True] and np.allclose(out['n_minus_kappa'], delta, atol=1e-12)
+
+
+def test_n4_refuses_stars_with_eos_breaks():
+    """N4 has no junction conditions: a star with EOS breaks (r_breaks_km) must be refused, not interpolated across the jump."""
+    import types
+
+    import pytest
+
+    from N4_modes_radial.tables import RadialTables
+    with pytest.raises(ValueError, match='junction'):
+        RadialTables(types.SimpleNamespace(r_breaks=[6.5]), None, None)

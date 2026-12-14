@@ -663,3 +663,9 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
     - N4 (variables ξ, ΔP, δθ, δθ′: mismo tratamiento).
     - N1, que está en producción y requiere comparación documentada.
     - Correr las estrellas CompOSE por N3: cada salto (goteo y corteza–núcleo) añade un modo g de discontinuidad cerca de las búsquedas f/p.
+- **Decisión (2026-12-14, José): N4 sin condiciones de salto por ahora.**
+  - Motivos:
+    - N4 solo usa estrellas BSk26, que no tienen cortes.
+    - Los saltos de las EOS CompOSE son pequeños o están en la corteza, y no crean modos radiales nuevos.
+    - El objetivo son los modos f y p, que ya cubre N3.
+  - Medida: `RadialTables` se niega (ValueError) a construir tablas para una estrella con `r_breaks_km`, en lugar de interpolar en silencio a través del salto.

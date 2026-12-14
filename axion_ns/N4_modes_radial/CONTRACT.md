@@ -35,3 +35,5 @@ The radial system y = (xi, DP, dtheta, dtheta') is derived from D0's and D1's eq
 A(r, w) = A_0(r) + w^2 A_1(r) EXACTLY (residual 1e-17): `tables.py` evaluates both coefficient matrices exactly at the stored nodes of S1's table and interpolates r^2 A, so one right-hand side
 costs about 7 us instead of about 200 us and one `det_entire` about 0.11 s instead of about 2.7 s. `modes.py` ports `interior`, `outward`, `det`, `det_entire`, `exterior_psi`, `fluid_fraction`
 (the winding and Muller functions are the legacy ones verbatim; `exterior_L` is N1's). The matching radius is `R + 0.7 (r_end - R)`.
+
+**No junction conditions (2026-12-14).** `RadialTables` refuses a star whose table has EOS breaks (`r_breaks_km`, e.g. the CompOSE EOSs of S1): N4 would otherwise interpolate one coefficient table across the density jumps. Only stars without breaks (BSk26) are valid here; N3 has the junction conditions (lab notebook, section 10).
