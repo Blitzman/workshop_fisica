@@ -1,4 +1,4 @@
-"""N3 entry point:  python -m N3_modes_fullgr_axion.run [--part all|10|25] [--quick] [--procs N] [--d2-dir D] [--s1-dir D] [--r-dir D] [--n1-dir D] [--out D]
+"""N3 entry point:  python -m N3_modes_fullgr_axion.run [--part all|10|25] [--quick] [--procs N] [--d2-dir D] [--s1-dir D] [--r-dir D] [--n1-dir D] [--out D] [--integrator scipy|numba]
 
 Modes with the axion and the dynamic metric, beyond Cowling (old steps 10 and 25), table-based.
 
@@ -11,6 +11,8 @@ Writes: outputs/modes_axion.csv(+meta)        f, p1, p2 for every nu_a: backgrou
         outputs/manifest.json                 the checks of steps 10 and 25 (same texts where they exist)
 Cost  : symbolic compile about 25 s; about 4 s per mode (about 70 modes in step 10, 26 in step 25); --procs divides it (fork pool).
 --quick: only the 6 kHz star (6 modes), no convergence study; about 1 minute.
+--integrator numba: the same DOP853 compiled with Numba (modes.use_integrator, fastdop.py; optional dependency), about 24x faster per root; roots agree with
+the SciPy default within the noise of the method (lab notebook, section 8). The default stays scipy.
 Not ported: the LMI polytrope end-to-end check (needs a polytrope EOS table) and the comparison with N2's matrix (tests/compare_n3_n2_matrix.py).
 """
 import argparse
@@ -24,6 +26,7 @@ from common import artifacts as A
 from common import compiled as C
 from common.checks import Timer, report
 
+from . import modes as MD
 from . import systems as SY
 from . import validation as V
 
@@ -56,6 +59,7 @@ def main(argv=None):
     ap.add_argument('--r-dir', default=str(HERE.parent / 'R_paper_refs' / 'outputs'))
     ap.add_argument('--n1-dir', default=str(HERE.parent / 'N1_modes_cowling' / 'outputs'))
     ap.add_argument('--out', default=str(HERE / 'outputs'))
+    ap.add_argument('--integrator', choices=MD.INTEGRATORS, default='scipy', help='ODE integrator: SciPy solve_ivp (default) or the Numba DOP853')
     ap.add_argument('--recompile', action='store_true', help='rebuild the compiled equations (compiled/*.json) from the artifacts')
     args = ap.parse_args(argv)
     C.RECOMPILE = args.recompile
@@ -81,8 +85,12 @@ def main(argv=None):
     subs = SY.substitution_checks()
     V.setup(flats, T1, T2, str(Path(args.s1_dir) / 'eos_bsk26.csv'), args.s1_dir)
     print(f'  symbolic compile + substitution checks: {time.time() - t0:.1f} s', flush=True)
+    t0 = time.time()
+    MD.use_integrator(args.integrator)                   # before the fork: the workers inherit the compiled kernels
+    print(f'  integrator {args.integrator}: {time.time() - t0:.1f} s', flush=True)
 
-    res, arts, extra = [], [], {'quick': args.quick, 'procs': args.procs, 'matching_radius_rule': 'R + 0.7 (r_end - R)'}
+    res, arts, extra = [], [], {'quick': args.quick, 'procs': args.procs, 'matching_radius_rule': 'R + 0.7 (r_end - R)',
+                                'integrator': args.integrator}
     rows = None
     if args.part in ('all', '10'):
         t0 = time.time()
@@ -101,7 +109,8 @@ def main(argv=None):
                      descriptions={'bg_re_kHz': 'background only (delta theta off), Re nu', 'cp_re_kHz': 'coupled mode, Re nu',
                                    'cp_im_kHz': 'Im nu of the coupled mode (negative = damped); damping in Hz = -1e3 Im',
                                    'gr0_re_kHz': 'no-axion mode with the dynamic metric (reference)'},
-                     parameters={'l': V.L, 'rtol': 1e-10, 'matching_radius': 'R + 0.7 (r_end - R)', 'quick': args.quick},
+                     parameters={'l': V.L, 'rtol': 1e-10, 'matching_radius': 'R + 0.7 (r_end - R)', 'quick': args.quick,
+                                 'integrator': args.integrator},
                      module=MODULE, script='run.py', inputs=inputs, title='Modes with the axion and the dynamic metric')
         arts.append(out / 'modes_axion.csv')
         extra['step10_seconds'] = {f'{nu:g}': round(rows[nu]['secs'], 1) for nu in rows}

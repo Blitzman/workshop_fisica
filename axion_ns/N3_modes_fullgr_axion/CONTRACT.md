@@ -8,6 +8,7 @@ python -m N3_modes_fullgr_axion.run                  # steps 10 and 25: 12 value
 python -m N3_modes_fullgr_axion.run --quick          # only the 6 kHz star, about 1 minute
 ```
 `--procs N` (default min(6, cores)): fork pool over stars (step 10) and tasks (step 25).
+`--integrator numba` (optional, needs `numba`): the same DOP853 compiled with Numba (`fastdop.py`, `modes.use_integrator`) for the interior, tail, Zerilli and scalar-condition integrations; about 24x faster per root plus about 4 s of JIT compilation per run (before the fork). The roots agree with the SciPy default within the noise of the method: Re to 2e-9 relative, Im to 5e-6 Hz, except the unresolved no-axion p2 damping (lab notebook, section 8). The default stays `scipy`; the committed outputs are SciPy's.
 
 **Compiled equations (cache).** The numerical systems compiled from the equation artifacts are cached in `compiled/extended.json` (tracked by git; `common/compiled.py`) and loaded in milliseconds. If an equation artifact or the reduction code changes, the run stops with a StaleCache error; `--recompile` rebuilds the cache (N2: about 1.5 min, N3: 16 s, N4: 22 s).
 

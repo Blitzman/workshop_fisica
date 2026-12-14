@@ -72,3 +72,35 @@ def test_coefficient_tables_and_boundary_conditions_use_the_same_multipole(table
         np.testing.assert_allclose(matrix, expected, rtol=1e-10, atol=1e-12)
     with pytest.raises(ValueError, match='does not match coefficient tables'):
         basis(st, tabs, omega, ll=2)
+
+
+def test_numba_dop853_reproduces_solve_ivp(table_6):
+    """The optional compiled DOP853 (fastdop) against solve_ivp on the same right-hand sides: tail, Zerilli and exterior scalar condition."""
+    import numpy as np
+    import pytest
+    pytest.importorskip('numba')
+    from scipy.integrate import solve_ivp
+
+    from N3_modes_fullgr_axion import fastdop as FD
+    from N3_modes_fullgr_axion import modes as MD
+    from N3_modes_fullgr_axion.systems import compile_flat, load_ext
+    from N3_modes_fullgr_axion.tables import LaurentTables
+    from tests.conftest import ROOT
+
+    st, _ = table_6
+    ext, _ = load_ext(ROOT / 'D2_derive_nonradial' / 'outputs')
+    tabs = LaurentTables(st, *compile_flat(ext))
+    omega, rm = MD.omega_of(2.0749 - 0.0011j), MD.matching_radius(st)
+    y0 = np.array([1.0, 0.3 - 0.2j, 1e-3, -2e-4j])
+    ref = solve_ivp(tabs.rhs_ext(omega), (st.R, rm), y0, method='DOP853', rtol=1e-10, atol=1e-40)
+    y, nfev, steps = FD.run(FD.rhs_table, FD.table_params(tabs, 'o', 4, None, omega), st.R, rm, y0, 1e-10, 1e-40)
+    assert np.max(np.abs(y - ref.y[:, -1])) < 1e-9 * np.max(np.abs(ref.y[:, -1])) and abs(steps - (len(ref.t) - 1)) <= 2
+    MD.use_integrator('numba')
+    try:
+        ye = ref.y[:, -1]
+        fast = MD.zerilli_amplitudes(st, tabs, omega, 2, ye, rm), MD.exterior_L(st, 2, omega, r_stop=rm)
+    finally:
+        MD.use_integrator('scipy')
+    slow = MD.zerilli_amplitudes(st, tabs, omega, 2, ye, rm), MD.exterior_L(st, 2, omega, r_stop=rm)
+    np.testing.assert_allclose(fast[0], slow[0], rtol=1e-9)
+    assert abs(fast[1] / slow[1] - 1) < 1e-9

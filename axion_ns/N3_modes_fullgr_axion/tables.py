@@ -6,6 +6,8 @@ centre, where A has 1/r and 1/r^2 entries). One right-hand-side call then costs 
 (about 10 us instead of about 520 us for the legacy bgvals + A). The nodes of the S1 table are uniform in ln p (dense in r near the surface), uniform in r
 and geometric near the centre, so the coefficient tables inherit that resolution.
 """
+from bisect import bisect_right
+
 import numpy as np
 
 from .background import background_arrays
@@ -58,7 +60,9 @@ class LaurentTables:
             Y, r = (self._Yi, self.ri) if region == 'i' else (self._Yo, self.ro)
             kk = range(n) if keep is None else keep
             cols = [k * n * n + a * n + b for k in range(3) for a in kk for b in kk]
-            self._fs[key] = _FastSpline(r, Y[:, cols])
+            fs = _FastSpline(r, Y[:, cols])
+            fs.xl = fs.x.tolist()
+            self._fs[key] = fs
         return self._fs[key]
 
     def _rhs(self, region, n, omega, keep):
@@ -66,9 +70,15 @@ class LaurentTables:
         m = n if keep is None else len(keep)
         w2 = omega**2
         iw2, q = 1 / w2, m * m
+        xl, C, last = fs.xl, fs.c, fs.n - 2
 
         def f(rr, y):
-            c = fs(rr)
+            # the spline lookup of _FastSpline inlined (same interval, same Horner): bisect on a list is cheaper than np.searchsorted for one radius
+            i = bisect_right(xl, rr) - 1
+            i = 0 if i < 0 else (last if i > last else i)
+            dx = rr - xl[i]
+            c = C[i]
+            c = ((c[0] * dx + c[1]) * dx + c[2]) * dx + c[3]
             return ((c[:q] * iw2 + c[q:2 * q] + c[2 * q:] * w2).reshape(m, m) @ y) / (rr * rr)
         return f
 

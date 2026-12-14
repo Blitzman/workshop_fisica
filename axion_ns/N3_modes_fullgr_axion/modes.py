@@ -7,6 +7,9 @@ axion_ns/axgr.py (center, basis, zerilli_amplitudes, incoming) with the right-ha
 Mode = complex zero of the INGOING gravitational amplitude of the solution that satisfies Delta p(R) = 0 and the axion condition outside; the amplitude is analytic in
 omega (the zeros are the quasi-normal modes). Seeds: (K0, W0) and, with the axion, delta theta(0). dyn=False: delta theta switched off (the axion background
 only, as Table I of Paper II).
+
+Integrator: SciPy's solve_ivp (DOP853, the default) or the same DOP853 compiled with Numba (`use_integrator('numba')`, fastdop.py; about 24x faster, roots
+equal within the noise of the method). The choice is module-wide; set it before forking a pool. With r_m = R the scalar condition stays on SciPy.
 """
 import numpy as np
 from scipy import constants as C
@@ -16,6 +19,21 @@ from .background import bgvals
 
 CKMS = C.c / 1e3            # km/s (same value as axion_ns/axstar.py)
 ATOL0 = 1e-15               # absolute tolerance on seeds of O(1) (H29: with 1e-40 the integrators choked on components that start at 0)
+INTEGRATORS = ('scipy', 'numba')
+INTEGRATOR = 'scipy'
+_FD = None                  # fastdop, imported only when 'numba' is selected (numba is an optional dependency)
+
+
+def use_integrator(name):
+    """Select the integrator of basis, exterior_L and zerilli_amplitudes for this process (and the workers it forks); compiles the Numba kernels."""
+    global INTEGRATOR, _FD
+    if name not in INTEGRATORS:
+        raise ValueError(f'integrator must be one of {INTEGRATORS}, got {name!r}')
+    if name == 'numba' and _FD is None:
+        from . import fastdop
+        fastdop.warmup()
+        _FD = fastdop
+    INTEGRATOR = name
 
 
 def kHz(omega):
@@ -60,8 +78,7 @@ def exterior_L(st, l, omega, r_stop=None, full=False, branch='auto', n_decay=40)
     def bgx(r):
         if r < rend:
             m, p, Phi, t, tp = st.y_at(r)
-            dm = st.rhs(r, [m, p, Phi, t, tp])[0]
-            dPhi = st.rhs(r, [m, p, Phi, t, tp])[2]
+            dm, _, dPhi, _, _ = st.rhs(r, [m, p, Phi, t, tp])
             Phi = Phi + st.Phi_shift
             meff2 = -st.E0 * st.g2(t) / st.fa2
         else:
@@ -79,6 +96,10 @@ def exterior_L(st, l, omega, r_stop=None, full=False, branch='auto', n_decay=40)
 
     psi = np.exp(1j * (k * rinf + eta * np.log(rinf))) / rinf
     dpsi = psi * (1j * (k + eta / rinf) - 1 / rinf)
+    if INTEGRATOR == 'numba' and r_stop > st.rk:      # the compiled right-hand side covers the fluid-free tail and the vacuum only
+        y, _, _ = _FD.run(_FD.rhs_scalar, _FD.scalar_params(st, l, omega), rinf, r_stop, np.array([psi / abs(psi), dpsi / abs(psi)]), 1e-10, 1e-60,
+                          'exterior_L')
+        return (y[0], y[1]) if full else y[1] / y[0]
     s = solve_ivp(f, (rinf, r_stop), [psi / abs(psi), dpsi / abs(psi)], method='DOP853', rtol=1e-10, atol=1e-60)
     if s.status < 0:                                    # H32: no se usa una integración que no terminó
         raise RuntimeError(f'exterior_L: {s.message}')
@@ -135,22 +156,26 @@ def basis(st, tabs, omega, ll, dyn=True, r0=1e-3, r1=0.5, rtol=1e-10, rm=None):
     dyn = dyn and bool(st.nu_a)
     seeds = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0)] + ([(0.0, 0.0, 1.0)] if dyn else [])
     ki, ke = (None, None) if dyn else ((0, 1, 2, 3), (0, 1))
-    fi, fo = tabs.rhs_int(omega, ki), tabs.rhs_ext(omega, ke)
     R, rm = st.R, rm or matching_radius(st)
+    if INTEGRATOR == 'numba':
+        pi, po = _FD.table_params(tabs, 'i', 6, ki, omega), _FD.table_params(tabs, 'o', 4, ke, omega)
+        fint = lambda a, b, y, atol: _FD.run(_FD.rhs_table, pi, a, b, y, rtol, atol, 'interior')[0]
+        fext = lambda a, b, y, atol: _FD.run(_FD.rhs_table, po, a, b, y, rtol, atol, 'tail')[0]
+    else:
+        fi, fo = tabs.rhs_int(omega, ki), tabs.rhs_ext(omega, ke)
+        fint = lambda a, b, y, atol: _ok(solve_ivp(fi, (a, b), y, method='DOP853', rtol=rtol, atol=atol)).y[:, -1]
+        fext = lambda a, b, y, atol: _ok(solve_ivp(fo, (a, b), y, method='DOP853', rtol=rtol, atol=atol)).y[:, -1]
     out = []
     for K0, W0, T0 in seeds:
         y0 = center(st, omega, ll, K0, W0, T0, r0)
         if ki is not None:
             y0 = y0[list(ki)]
-        s = _ok(solve_ivp(fi, (r0, r1), y0, method='DOP853', rtol=rtol, atol=ATOL0))
-        y1 = s.y[:, -1]
-        s = _ok(solve_ivp(fi, (r1, R), y1, method='DOP853', rtol=rtol, atol=ATOL0 * np.max(np.abs(y1))))
-        yR = s.y[:, -1]
+        y1 = fint(r0, r1, y0, ATOL0)
+        yR = fint(r1, R, y1, ATOL0 * np.max(np.abs(y1)))
         yR6 = yR if ki is None else np.concatenate([yR, np.zeros(2, dtype=complex)])
         ye = np.array([yR6[0], yR6[1], yR6[4], yR6[5]]) if ke is None else np.array([yR6[0], yR6[1]])
         if rm > R:
-            s = _ok(solve_ivp(fo, (R, rm), ye, method='DOP853', rtol=rtol, atol=1e-40))
-            ye = s.y[:, -1]
+            ye = fext(R, rm, ye, 1e-40)
         if ke is not None:
             ye = np.concatenate([ye, np.zeros(2, dtype=complex)])
         out.append((yR6[3], ye))
@@ -168,11 +193,26 @@ def zerilli_amplitudes(st, tabs, omega, ll, ye, rm, n_far=40):
     dpref = pref * ((ll + 2) / rm - nn / (nn * rm + 3 * M))
     Z = pref * (k - f(rm) * h1)
     dZ = dpref * (k - f(rm) * h1) + pref * (dk - 2 * M / rm**2 * h1 - f(rm) * dh1)
-    VZ = lambda x_: f(x_) * (2 * nn**2 * (nn + 1) * x_**3 + 6 * nn**2 * M * x_**2 + 18 * nn * M**2 * x_ + 18 * M**3) / (x_**3 * (nn * x_ + 3 * M)**2)
     r_far = rm + n_far * 2 * np.pi / abs(omega.real)
-    s = _ok(solve_ivp(lambda x_, u: [u[1] / f(x_), -(omega**2 - VZ(x_)) * u[0] / f(x_)], (rm, r_far), np.array([Z, f(rm) * dZ], dtype=complex),
-                      method='DOP853', rtol=1e-11, atol=1e-60))
+    if INTEGRATOR == 'numba':
+        (Zf, Pf), _, _ = _FD.run(_FD.rhs_zerilli, _FD.zerilli_params(M, nn, omega), rm, r_far, np.array([Z, f(rm) * dZ], dtype=complex), 1e-11, 1e-60,
+                                 'zerilli')
+        return _zerilli_match(omega, ll, M, r_far, f, Zf, Pf)
+    # Zerilli potential VZ = f (2 n^2 (n+1) x^3 + 6 n^2 M x^2 + 18 n M^2 x + 18 M^3) / (x^3 (n x + 3 M)^2), constants hoisted and f evaluated once
+    # (the same floating-point operations in the same order as the inline expression it replaces: identical bits)
+    w2, a3, a2, a1, a0, m3 = omega**2, 2 * nn**2 * (nn + 1), 6 * nn**2 * M, 18 * nn * M**2, 18 * M**3, 3 * M
+
+    def zrhs(x_, u):
+        fx = 1 - 2 * M / x_
+        vz = fx * (a3 * x_**3 + a2 * x_**2 + a1 * x_ + a0) / (x_**3 * (nn * x_ + m3)**2)
+        return [u[1] / fx, -(w2 - vz) * u[0] / fx]
+    s = _ok(solve_ivp(zrhs, (rm, r_far), np.array([Z, f(rm) * dZ], dtype=complex), method='DOP853', rtol=1e-11, atol=1e-60))
     Zf, Pf = s.y[0, -1], s.y[1, -1]
+    return _zerilli_match(omega, ll, M, r_far, f, Zf, Pf)
+
+
+def _zerilli_match(omega, ll, M, r_far, f, Zf, Pf):
+    """(A_out, A_in) from (Z, dZ/dr_*) at r_far, matched to the asymptotic outgoing and ingoing waves."""
     L2 = ll * (ll + 1)
     rs = r_far + 2 * M * np.log(r_far / (2 * M) - 1)
     out = []
