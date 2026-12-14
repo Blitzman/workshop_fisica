@@ -19,10 +19,12 @@ def star_parameters(st, rend):
             'ma_per_km': st.ma, 'fa2_geo': (None if not np.isfinite(st.fa2) else st.fa2), 'theta_c': st.thc,
             'R_km': float(st.R_stop), 'M_km': float(st.M_stop), 'M_msun': float(st.M_stop / S.MSUN), 'Phi_shift': float(st.Phi_shift),
             'r_end_km': float(rend), 'M_total_km': float(st.M_total), 'r_k_km': float(st.R_stop),
-            'KGEO': S.KGEO, 'MSUN_km': S.MSUN, 'CKMS': S.CKMS, 'HBARC_MeV_fm': S.HBARC, 'p_min_MeV_fm3': float(S._eos.p_min),
+            'KGEO': S.KGEO, 'MSUN_km': S.MSUN, 'CKMS': S.CKMS, 'HBARC_MeV_fm': S.HBARC, 'p_min_MeV_fm3': float(st.eos.p_min),
             'integrator': {'variable': 'ln p (structure, scalar as u = ln(pi - theta)), r (vacuum tail)', 'method': 'DOP853', 'rtol': st.rtol,
                            'atol': st.atol, 'max_step_km': st.max_step, 'max_step_s': st.max_step_s, 'start_r_km': st.r0, 'p_frac': st.p_frac,
                            'shoot_tol': st.shoot_tol, 'shooting': 'Brent in u_c = ln(delta_c), decaying-branch match at r_match_km'}}
+    if st.eos is not S._eos:                             # tabulated EOS: name the table this star belongs to (BSk26 stars keep their metadata)
+        par['eos'] = {'name': st.eos.name, 'source': st.eos.source, 'table': f'eos_{st.eos.name}.csv'}
     if st.nu_a:
         par.update({'delta_c': st.delta_c, 'r_match_km': float(st.r_match), 'match_lambda': st.match, 'tail_lambda': st.tail,
                     'theta_match': float(st.theta_match), 'decay_mismatch': float(st.decay_mismatch)})
@@ -41,7 +43,22 @@ def write_star(out_dir, st, name, module, inputs=(), tol=1e-5, **node_kw):
     return meta, par['dense']
 
 
-def write_eos(out_dir, module):
+def write_eos(out_dir, module, eos=None):
+    """The EOS table: BSk26 (default, eos_bsk26.csv) or a TableEOS (eos_<name>.csv)."""
+    if eos is not None and eos is not S._eos:
+        cols = {'n_fm3': eos.n, 'eps_MeV_fm3': eos.e, 'p_MeV_fm3': eos.p}
+        units = {'n_fm3': 'fm^-3', 'eps_MeV_fm3': 'MeV fm^-3', 'p_MeV_fm3': 'MeV fm^-3'}
+        desc = {'n_fm3': 'baryon number density', 'eps_MeV_fm3': 'total energy density', 'p_MeV_fm3': 'pressure'}
+        par = {'name': eos.name, 'source': eos.source, 'p_min_MeV_fm3': float(eos.p_min), 'note': 'monotonic-in-p rows; consumers rebuild '
+               'CubicSpline(ln p, ln eps), (ln p, ln n) exactly as eos_table.TableEOS does'}
+        if eos.piece is not None:
+            cols['piece'], units['piece'] = eos.piece.astype(float), '1'
+            desc['piece'] = 'phase label; one interpolant per piece, never across a transition (common/eos_interp.py)'
+            par['pieces'] = {str(k): v for k, v in enumerate(eos.kinds)}
+            par['p_breaks_MeV_fm3'] = [float(b) for b in np.exp(eos.breaks)]
+            par['note'] = 'monotonic-in-p rows; consumers rebuild common.eos_interp.piecewise(ln p, [ln eps, ln n], piece, pieces) as eos_table.TableEOS does'
+        return A.save_table(out_dir / f'eos_{eos.name}.csv', cols, name=f'eos_{eos.name}', units=units, descriptions=desc,
+                            parameters=par, module=module, script='run.py', title=f'Equation of state {eos.name}')
     e = S._eos
     cols = {'n_fm3': e.n, 'eps_MeV_fm3': e.e, 'p_MeV_fm3': e.p}
     par = {'name': 'BSk26 analytic fits (Potekhin et al., bskfit18.f)', 'n_min': 1e-8, 'n_max': 1.6, 'N_initial': 4000,

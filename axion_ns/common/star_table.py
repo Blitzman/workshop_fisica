@@ -5,7 +5,8 @@ Inputs (written by S1): eos_bsk26.csv and star_*.csv (+ .meta.json). The star ta
 (ln p, m, Phi, theta, theta' on ~7,000 nodes, finer in r near the surface); interpolated with ONE cubic spline lookup per radius (not-a-knot;
 two splines, split at the node R_stop = r_k where the star hands over to the fluid-free tail; the tail has no ln p). This is the interpolation whose
 error S1 measures and records (the only check of that interpolation). The EOS is rebuilt from its table exactly as bsk26.EOS builds it, but
-ln eps, ln n and d ln eps / d ln p are evaluated together as one stacked polynomial. Everything else (energy density, sound
+ln eps, ln n and d ln eps / d ln p are evaluated together as one stacked polynomial. An EOS table split into phases (columns `piece`,
+parameters `pieces`) is rebuilt with common/eos_interp.piecewise, one interpolant per phase, as S1's eos_table.TableEOS does. Everything else (energy density, sound
 speed, couplings, Phi', lambda', m') is exact arithmetic from the state: `_matter` and `rhs` are copies of
 axion_ns/axstar.py::Star.matter / Star.rhs, validated against S1's Star in tests/ (test_physics_crosscheck).
 
@@ -17,6 +18,7 @@ import numpy as np
 from scipy.interpolate import CubicSpline
 
 from common import artifacts as A
+from common.eos_interp import piecewise
 
 
 class _FastSpline:
@@ -36,16 +38,24 @@ class _FastSpline:
         return ((c[0] * dx + c[1]) * dx + c[2]) * dx + c[3]
 
 
+def _splines(lp, e, n, piece, kinds):
+    """ln eps(ln p), ln n(ln p): one CubicSpline as bsk26.EOS, or one interpolant per phase (common/eos_interp.py) when the table has pieces."""
+    if piece is None:
+        return CubicSpline(lp, np.log(e)), CubicSpline(lp, np.log(n))
+    pp, _ = piecewise(lp, np.column_stack([np.log(e), np.log(n)]), piece, kinds)
+    return type(pp)(pp.c[..., 0], pp.x), type(pp)(pp.c[..., 1], pp.x)
+
+
 class _EOS:
     """ln eps, ln n and d ln eps / d ln p as one stacked polynomial evaluation; same splines as bsk26.EOS."""
 
-    def __init__(self, n, e, p):
+    def __init__(self, n, e, p, piece=None, kinds=None):
         lp = np.log(p)
-        le, ln = CubicSpline(lp, np.log(e)), CubicSpline(lp, np.log(n))
+        le, ln = _splines(lp, e, n, piece, kinds)
         dc = np.zeros_like(le.c)
         dc[1], dc[2], dc[3] = 3 * le.c[0], 2 * le.c[1], le.c[2]
         self.c = np.ascontiguousarray(np.stack([le.c, ln.c, dc], axis=-1).transpose(1, 0, 2))      # (n-1, 4, 3)
-        self.x, self.nx = np.ascontiguousarray(lp), len(lp)
+        self.x, self.nx = np.ascontiguousarray(le.x), len(le.x)       # = ln p of the rows, plus the breaks of a piecewise EOS
         self.p_min = p[0]
 
     def __call__(self, lp):
@@ -62,9 +72,9 @@ class _EOSVec:
     c_s^2 has three definitions (N4, step 23): 'eps' = dp/deps from the fits (the default of the whole project), 'n' = n dp/dn / (eps + p), and 'mid' = their geometric mean. The published fits
     eps(n) and P(rho) are independent and do not satisfy d eps/dn = (eps + p)/n exactly (see `mismatch`), so the two definitions differ by about 1e-3; the code uses 'eps'."""
 
-    def __init__(self, n, e, p):
+    def __init__(self, n, e, p, piece=None, kinds=None):
         lp = np.log(p)
-        self._le, self._ln = CubicSpline(lp, np.log(e)), CubicSpline(lp, np.log(n))
+        self._le, self._ln = _splines(lp, e, n, piece, kinds)
         self.p_min = p[0]
         self.n, self.e, self.p = np.asarray(n), np.asarray(e), np.asarray(p)
         self.cs2_mode = 'eps'
@@ -97,12 +107,16 @@ class _EOSVec:
 
 class StarTable:
     def __init__(self, eos_csv, star_csv):
-        ec, _ = A.load_table(eos_csv)
+        ec, em = A.load_table(eos_csv)
+        pk = {}
+        if 'piece' in ec:
+            pcs = em['parameters']['pieces']
+            pk = {'piece': ec['piece'].astype(int), 'kinds': [pcs[str(k)] for k in range(len(pcs))]}
         sc, sm = A.load_table(star_csv)
         par = sm['parameters']
         self.meta = sm
-        self.eos = _EOS(ec['n_fm3'], ec['eps_MeV_fm3'], ec['p_MeV_fm3'])
-        self.eosv = _EOSVec(ec['n_fm3'], ec['eps_MeV_fm3'], ec['p_MeV_fm3'])
+        self.eos = _EOS(ec['n_fm3'], ec['eps_MeV_fm3'], ec['p_MeV_fm3'], **pk)
+        self.eosv = _EOSVec(ec['n_fm3'], ec['eps_MeV_fm3'], ec['p_MeV_fm3'], **pk)
         self.nu_a, self.p0, self.E0, self.nc = par['nu_a_kHz'], par['p0_MeV_fm3'], par['E0_geo_km2'], par['nc_fm3']
         self.ma = par['ma_per_km']
         self.fa2 = np.inf if par['fa2_geo'] is None else par['fa2_geo']

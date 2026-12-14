@@ -32,7 +32,7 @@ E0 = EPS * (MPI * FPI)**2 / HBARC**3                   # MeV/fm^3
 NC = E0 / SIGMA_N                                      # fm^-3
 P0 = 100.0                                             # MeV/fm^3, presión central del modelo de referencia
 
-_eos = EOS()
+_eos = EOS()                                           # the default EOS (BSk26 analytic fits)
 
 
 def kHz(omega):
@@ -61,11 +61,15 @@ class Star:
     """Fondo estático. nu_a = None: sin axión. axion=False con nu_a: mismo fondo, pero en los modos
     se apaga delta theta (Tabla I). Guarda funciones r -> fondo dentro (y fuera, para el axión)."""
 
-    def __init__(self, nu_a=None, p0=P0, e0=E0, rtol=1e-6, atol=1e-30, max_step=0.25, shoot_tol=1e-6):
+    eos = _eos              # the equation of state (class default BSk26; __init__ takes another, e.g. eos_table.TableEOS)
+
+    def __init__(self, nu_a=None, p0=P0, e0=E0, rtol=1e-6, atol=1e-30, max_step=0.25, shoot_tol=1e-6, eos=None):
         # Integration controls. DEFAULTS (consolidated, see MIGRATION.md): rtol = 1e-6 and shoot_tol = 1e-6 (the bisection of
         # delta = pi - theta_c stops when its bracket is 1e-6 relative). atol (1e-30) and max_step (0.25 km) are unchanged.
         # LEGACY precision of axion_ns: rtol=1e-11, shoot_tol=None (64 bisections in ln delta + linear refinement to 1e-16).
         self.rtol, self.atol, self.max_step, self.shoot_tol = rtol, atol, max_step, shoot_tol
+        if eos is not None:
+            self.eos = eos
         self.nu_a, self.p0, self.E0 = nu_a, p0, e0 * KGEO
         self.nc = e0 / SIGMA_N
         self.ma = omega_of(nu_a) if nu_a else 0.0
@@ -80,27 +84,27 @@ class Star:
     def _background_matter(self, p, shape, slope):
         """EOS and first-order scalar coupling used by hydrostatic equilibrium."""
         pm = p / KGEO
-        if pm <= _eos.p_min * 1.0001:
+        if pm <= self.eos.p_min * 1.0001:
             return 0.0, 0.0, 0.0, 0.0, 0.0
-        e0, nb = _eos.eps(pm) * KGEO, _eos.nb(pm)
+        e0, nb = self.eos.eps(pm) * KGEO, self.eos.nb(pm)
         x = nb / self.nc
         return e0 - self.E0 * x * shape, e0, nb, x, self.E0 * x * slope
 
     def matter(self, p, t):
         """(eps, n_b, x, c_s^2, q1, q2) for background and perturbation output."""
         pm = p / KGEO
-        if pm <= _eos.p_min * 1.0001:
+        if pm <= self.eos.p_min * 1.0001:
             return 0.0, 0.0, 0.0, 1.0, 0.0, 0.0
         e, e0, nb, x, q1 = self._background_matter(
             p, (1 - g(t)) if self.nu_a else 0.0,
             g1(t) if self.nu_a else 0.0)
-        cs2 = (e0 + p) * _eos.cs2(pm) / (e + p)
+        cs2 = (e0 + p) * self.eos.cs2(pm) / (e + p)
         q2 = self.E0 * x * g2(t) if self.nu_a else 0.0
         return e, nb, x, cs2, q1, q2
 
     def _hydro_rhs(self, r, m, p, t, tp):
         """TOV derivatives and coefficients shared by both scalar equations."""
-        inside = p / KGEO > _eos.p_min * 1.0001
+        inside = p / KGEO > self.eos.p_min * 1.0001
         pr = p if inside else 0.0
         F = 1 - 2 * m / r
         if self.nu_a:
@@ -142,7 +146,7 @@ class Star:
         rmax = rmax or (60.0 + (40 / self.ma if self.nu_a else 0.0))
         up = lambda r, y: (y[3] - np.pi - 1e-3) if self.nu_a else 1.0
         down = lambda r, y: y[3] + 1e-3 if self.nu_a else 1.0
-        turn = lambda r, y: y[4] if (self.nu_a and y[1] / KGEO < _eos.p_min * 1.0001) else -1.0
+        turn = lambda r, y: y[4] if (self.nu_a and y[1] / KGEO < self.eos.p_min * 1.0001) else -1.0
         for ev in (up, down):
             ev.terminal = True
         turn.terminal, turn.direction = True, 1
@@ -151,7 +155,7 @@ class Star:
         # H32: un disparo que no termina no se clasifica en silencio. Excepción: el integrador se para justo en la
         # superficie (p en el umbral p_min de la EOS, donde el lado derecho salta de la materia al vacío). Pasa con el
         # politropo del paso 17: es la llegada a la superficie y R sale de ahí igual que antes (14,155 km)
-        if s.status < 0 and not s.y[1, -1] / KGEO <= _eos.p_min * 1.0002:
+        if s.status < 0 and not s.y[1, -1] / KGEO <= self.eos.p_min * 1.0002:
             raise RuntimeError(f'Star._integrate: {s.message} (r = {s.t[-1]:.6g}, p = {s.y[1, -1] / KGEO:.3g})')
         if keep:
             self.sol = s
@@ -198,7 +202,7 @@ class Star:
     def R(self):
         """Radio: donde p llega a la presión mínima de la tabla."""
         if not hasattr(self, '_R'):
-            f = lambda r: self.sol.sol(r)[1] / KGEO - _eos.p_min * 1.001
+            f = lambda r: self.sol.sol(r)[1] / KGEO - self.eos.p_min * 1.001
             rr = np.linspace(self.sol.t[0], self.sol.t[-1], 4000)
             pv = np.array([f(x) for x in rr])
             i = np.argmax(pv < 0)

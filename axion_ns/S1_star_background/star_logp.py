@@ -26,7 +26,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 
-from .star import BETA, KGEO, Star, _eos, g, g1, omega_of
+from .star import BETA, KGEO, Star, g, g1, omega_of
 
 DEFAULT_SHOOT_TOL = 1e-12        # Brent xtol in u_c = ln(delta_c)
 DEFAULT_MATCH = 5.0              # matching distance beyond R, in reduced Compton wavelengths 1/m_a
@@ -97,8 +97,11 @@ class _TailSolution:
 
 class StarLogP(Star):
     def __init__(self, nu_a=None, p0=None, e0=None, rtol=1e-8, atol=1e-30, max_step=0.25, shoot_tol=DEFAULT_SHOOT_TOL,
-                 r0=0.01, p_frac=1e-10, max_step_s=0.25, match=DEFAULT_MATCH, tail=DEFAULT_TAIL, seed=None):
-        """seed: a guess for u_c = ln(pi - theta_c) (e.g. extrapolated from neighbouring nu_a); it only narrows the bracket."""
+                 r0=0.01, p_frac=1e-10, max_step_s=0.25, match=DEFAULT_MATCH, tail=DEFAULT_TAIL, seed=None, eos=None):
+        """seed: a guess for u_c = ln(pi - theta_c) (e.g. extrapolated from neighbouring nu_a); it only narrows the bracket.
+        eos: the equation of state (default: BSk26, star._eos); any object with p_min, eps, nb, cs2 in MeV fm^-3 (eos_table.TableEOS)."""
+        if eos is not None:
+            self.eos = eos
         from .star import E0, NC, P0, SIGMA_N                      # noqa: F401
         p0 = P0 if p0 is None else p0
         e0 = E0 if e0 is None else e0
@@ -321,7 +324,7 @@ class StarLogP(Star):
     def _dp_dr(self, r, m, p, t, tp):
         """dp/dr inside the star (vectorised): same formulas as Star.matter / Star.rhs."""
         pm = p / KGEO
-        e0, nb = _eos.eps(pm) * KGEO, _eos.nb(pm)
+        e0, nb = self.eos.eps(pm) * KGEO, self.eos.nb(pm)
         x, F = nb / self.nc, 1 - 2 * m / r
         if self.nu_a:
             gg, gg1 = g(t), g1(t)
