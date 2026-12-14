@@ -157,21 +157,28 @@ def basis(st, tabs, omega, ll, dyn=True, r0=1e-3, r1=0.5, rtol=1e-10, rm=None):
     seeds = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0)] + ([(0.0, 0.0, 1.0)] if dyn else [])
     ki, ke = (None, None) if dyn else ((0, 1, 2, 3), (0, 1))
     R, rm = st.R, rm or matching_radius(st)
+    segs = tabs.segments(r1, R)                      # [r1, R] cut at the EOS breaks: stop and restart there with the same state (tables.py)
     if INTEGRATOR == 'numba':
-        pi, po = _FD.table_params(tabs, 'i', 6, ki, omega), _FD.table_params(tabs, 'o', 4, ke, omega)
-        fint = lambda a, b, y, atol: _FD.run(_FD.rhs_table, pi, a, b, y, rtol, atol, 'interior')[0]
+        pis = {g: _FD.table_params(tabs, g, 6, ki, omega) for g, _, _ in segs}
+        po = _FD.table_params(tabs, 'o', 4, ke, omega)
+        fint = lambda a, b, y, atol, g='i': _FD.run(_FD.rhs_table, pis[g], a, b, y, rtol, atol, 'interior')[0]
         fext = lambda a, b, y, atol: _FD.run(_FD.rhs_table, po, a, b, y, rtol, atol, 'tail')[0]
     else:
-        fi, fo = tabs.rhs_int(omega, ki), tabs.rhs_ext(omega, ke)
-        fint = lambda a, b, y, atol: _ok(solve_ivp(fi, (a, b), y, method='DOP853', rtol=rtol, atol=atol)).y[:, -1]
+        fis = {g: tabs.rhs_int(omega, ki, g) for g, _, _ in segs}
+        fo = tabs.rhs_ext(omega, ke)
+        fint = lambda a, b, y, atol, g='i': _ok(solve_ivp(fis[g], (a, b), y, method='DOP853', rtol=rtol, atol=atol)).y[:, -1]
         fext = lambda a, b, y, atol: _ok(solve_ivp(fo, (a, b), y, method='DOP853', rtol=rtol, atol=atol)).y[:, -1]
+    g0 = segs[0][0]
     out = []
     for K0, W0, T0 in seeds:
         y0 = center(st, omega, ll, K0, W0, T0, r0)
         if ki is not None:
             y0 = y0[list(ki)]
-        y1 = fint(r0, r1, y0, ATOL0)
-        yR = fint(r1, R, y1, ATOL0 * np.max(np.abs(y1)))
+        y1 = fint(r0, r1, y0, ATOL0, g0)
+        atol1 = ATOL0 * np.max(np.abs(y1))
+        yR = y1
+        for g, a, b in segs:
+            yR = fint(a, b, yR, atol1, g)
         yR6 = yR if ki is None else np.concatenate([yR, np.zeros(2, dtype=complex)])
         ye = np.array([yR6[0], yR6[1], yR6[4], yR6[5]]) if ke is None else np.array([yR6[0], yR6[1]])
         if rm > R:

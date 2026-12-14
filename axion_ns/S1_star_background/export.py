@@ -38,6 +38,11 @@ def write_star(out_dir, st, name, module, inputs=(), tol=1e-5, **node_kw):
     par['dense'] = {'n_rows': int(len(cols['r_km'])), 'n_interior': int(k + 1), 'nodes': 'uniform in ln p + uniform in r + geometric near the centre',
                     'interpolation': 'two cubic splines (not-a-knot), split at R_stop; the tail has no ln p',
                     'interp_err': err, 'interp_max_err': max(err.values()), 'interp_tol': tol}
+    if len(getattr(st, 'r_breaks', ())):                 # piecewise EOS: the phase boundaries inside the star (nodes of the table)
+        par['r_breaks_km'] = [float(x) for x in st.r_breaks]
+        par['p_breaks_MeV_fm3'] = [float(st.p0 * np.exp(x)) for x in st.s_breaks]
+        par['dense']['interpolation'] = ('one cubic spline (not-a-knot) per phase, split at the nodes r_breaks_km and at R_stop; the tail has no ln p; '
+                                         'state continuous at the breaks (slow conversion), its derivatives jump')
     meta = A.save_table(out_dir / f'{name}.csv', cols, name=name, units=UNITS, descriptions=DESC, parameters=par, module=module, script='run.py',
                         inputs=inputs, title='Background profile (TOV + Klein-Gordon): dense state table from the ln p integration')
     return meta, par['dense']

@@ -3,7 +3,8 @@ Shared reader (moved here from the three identical copies in N1, N3 and N4); tes
 
 Inputs (written by S1): eos_bsk26.csv and star_*.csv (+ .meta.json). The star table is the dense STATE table
 (ln p, m, Phi, theta, theta' on ~7,000 nodes, finer in r near the surface); interpolated with ONE cubic spline lookup per radius (not-a-knot;
-two splines, split at the node R_stop = r_k where the star hands over to the fluid-free tail; the tail has no ln p). This is the interpolation whose
+two splines, split at the node R_stop = r_k where the star hands over to the fluid-free tail; the tail has no ln p; on a piecewise EOS the interior is
+split again at the break radii `r_breaks_km`, one spline per phase). This is the interpolation whose
 error S1 measures and records (the only check of that interpolation). The EOS is rebuilt from its table exactly as bsk26.EOS builds it, but
 ln eps, ln n and d ln eps / d ln p are evaluated together as one stacked polynomial. An EOS table split into phases (columns `piece`,
 parameters `pieces`) is rebuilt with common/eos_interp.piecewise, one interpolant per phase, as S1's eos_table.TableEOS does. Everything else (energy density, sound
@@ -135,6 +136,24 @@ class StarTable:
         # the tail (r > R_stop) has no fluid: no ln p column (stored as -inf), p = 0 there
         self._fi, self._fo = _FastSpline(r[:i + 1], Y[:i + 1]), _FastSpline(r[i:], Y[i:, 1:])
         self.r_nodes, self.i_stop, self.cols = r, i, sc          # raw nodes and columns (N3 builds its coefficient tables on them)
+        # piecewise EOS: one interior spline per phase, split at the break radii (nodes of the table; a break radius belongs to the inner piece)
+        self.r_breaks = list(par.get('r_breaks_km', []))
+        self.i_breaks = [int(np.searchsorted(r, x)) for x in self.r_breaks]
+        assert all(r[j] == x for j, x in zip(self.i_breaks, self.r_breaks)), 'the break radii must be nodes of the table'
+        self.ln_p_breaks = [float(sc['ln_p'][j]) for j in self.i_breaks]
+        if self.r_breaks:
+            ends = [0] + self.i_breaks + [i]
+            self._fis = [_FastSpline(r[a:b + 1], Y[a:b + 1]) for a, b in zip(ends[:-1], ends[1:])]
+        else:
+            self._fis = [self._fi]
+
+    def piece_of(self, r):
+        """Index of the interior phase (0 = centre) that holds r; a break radius belongs to the inner phase."""
+        j = 0
+        for x in self.r_breaks:
+            if r > x:
+                j += 1
+        return j
 
     # ---- background functions (same definitions as axion_ns/axstar.py)
     def g(self, t):
@@ -150,7 +169,7 @@ class StarTable:
     def y_at(self, r):
         """(m, p, Phi, theta, theta') at r (Phi without the shift); replaces st.sol.sol(r)."""
         if r <= self.rk:
-            lnp, m, Phi, t, tp = self._fi(r).tolist()
+            lnp, m, Phi, t, tp = (self._fis[self.piece_of(r)] if self.r_breaks else self._fi)(r).tolist()
             return m, math.exp(lnp), Phi, t, tp
         m, Phi, t, tp = self._fo(r).tolist()
         return m, 0.0, Phi, t, tp

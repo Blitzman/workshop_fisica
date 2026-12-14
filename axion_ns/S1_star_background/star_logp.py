@@ -23,7 +23,7 @@ for r0 <= r <= R_stop, and the tail beyond. The tables of dense.py are built fro
 import math
 
 import numpy as np
-from scipy.integrate import solve_ivp
+from scipy.integrate import OdeSolution, solve_ivp
 from scipy.optimize import brentq
 
 from .star import BETA, KGEO, Star, g, g1, omega_of
@@ -34,6 +34,7 @@ DEFAULT_TAIL = 15.0              # table extent beyond R, in 1/m_a
 RICCATI_FAR = 30.0               # start of the inward Riccati integration beyond r_m, in 1/m_a
 U_LO, U_HI = math.log(1e-300), math.log(math.pi - 0.3)   # search interval for u_c (theta_c from pi - 1e-300 to 0.3)
 TURNED = object()                # _interior: the scalar turned back up inside the star (classified +1 by trial)
+BREAK_SIDE = 1e-12               # at a break of the EOS the right-hand side is evaluated this far (in s) inside the segment: one-sided EOS
 
 
 def series_start(star, r0, thc):
@@ -93,6 +94,22 @@ class _TailSolution:
             t = np.exp(lt)
             out[:, b] = np.vstack([m, np.zeros_like(m), Phi, t, self.ric.sol(r[b])[0] * t])
         return out[:, 0] if scalar else out
+
+
+class _Joined:
+    """Segments of solve_ivp joined at the breaks of the EOS (the interface of one solve_ivp result: t, y, sol, status, t_events, message)."""
+
+    def __init__(self, segs, dense):
+        last = segs[-1]
+        self.t = np.concatenate([segs[0].t] + [g.t[1:] for g in segs[1:]])
+        self.y = np.concatenate([segs[0].y] + [g.y[:, 1:] for g in segs[1:]], axis=1)
+        self.status, self.message, self.t_events = last.status, last.message, last.t_events
+        self.success = last.success
+        if dense:
+            ts = np.concatenate([segs[0].sol.ts] + [g.sol.ts[1:] for g in segs[1:]])
+            self.sol = OdeSolution(ts, [q for g in segs for q in g.sol.interpolants])
+        else:
+            self.sol = None
 
 
 class StarLogP(Star):
@@ -166,12 +183,46 @@ class StarLogP(Star):
         self.nint += 1
         m0, p_r0, Phi0, t0, tp0 = series_start(self, self.r0, 0.0)
         s0, s1 = math.log(p_r0 / (self.p0 * KGEO)), math.log(self.p_frac)
-        s_in = solve_ivp(self._rhs_s, (s0, s1), [self.r0, m0, Phi0, t0, tp0], method='DOP853', rtol=self.rtol, atol=self.atol,
-                         dense_output=True, max_step=self.max_step_s)
+        s_in = self._solve_s(self._rhs_s, s0, s1, [self.r0, m0, Phi0, t0, tp0], dense=True)
         if s_in.status < 0:
             raise RuntimeError(f'StarLogP (structure): {s_in.message}')
         self.sol_in = s_in
         self.R_stop, self.M_stop = s_in.y[0, -1], s_in.y[1, -1]
+        self._set_breaks(s_in)
+
+    def _s_breaks(self, s0, s1):
+        """s = ln(p/p_c) of the breaks of a piecewise EOS between s1 (surface) and s0 (start), in integration order (decreasing)."""
+        b = np.asarray(getattr(self.eos, 'breaks', ()), float) - math.log(self.p0)
+        return sorted((x for x in b if s1 < x < s0), reverse=True)
+
+    def _solve_s(self, fun, s0, s1, y0, events=None, dense=False):
+        """solve_ivp in s from s0 down to s1, stopped and restarted at every break of the EOS with the same state (slow conversion: r, m, Phi,
+        theta, theta' are continuous; only their derivatives jump). In each segment the right-hand side sees the EOS of that phase only (s kept
+        BREAK_SIDE inside the segment). A terminal event ends the whole integration. Without breaks: one solve_ivp, exactly as before."""
+        kw = dict(method='DOP853', rtol=self.rtol, atol=self.atol, max_step=self.max_step_s, dense_output=dense)
+        if events is not None:
+            kw['events'] = events
+        cuts = self._s_breaks(s0, s1)
+        if not cuts:
+            return solve_ivp(fun, (s0, s1), y0, **kw)
+        edges = [s0] + cuts + [s1]
+        segs = []
+        for j in range(len(edges) - 1):
+            a, b = edges[j], edges[j + 1]
+            hi = a - BREAK_SIDE if j > 0 else math.inf
+            lo = b + BREAK_SIDE if j < len(edges) - 2 else -math.inf
+            g = solve_ivp(lambda s, z, lo=lo, hi=hi: fun(min(max(s, lo), hi), z), (a, b), y0, **kw)
+            segs.append(g)
+            if g.status != 0:
+                break
+            y0 = g.y[:, -1]
+        return _Joined(segs, dense)
+
+    def _set_breaks(self, sol):
+        """Radii of the EOS breaks inside the star (ascending in r) and their s, from the joined solution."""
+        cuts = self._s_breaks(sol.t[0], sol.t[-1])
+        self.s_breaks = np.array(cuts, float)
+        self.r_breaks = np.array([sol.sol(x)[0] for x in cuts], float) if cuts else np.array([])
 
     def _interior(self, u_c, keep=False):
         """Structure + log-offset scalar from r0 to p = p_frac p_c. None if theta crosses below -1e-3 inside the star; TURNED if theta turns
@@ -192,8 +243,8 @@ class StarLogP(Star):
             return z[4]
         cross.terminal = turn.terminal = True
         turn.direction = -1
-        sol = solve_ivp(self._rhs_su, (math.log(p / (self.p0 * KGEO)), math.log(self.p_frac)), [self.r0, m, Phi, u, w], events=[cross, turn],
-                        method='DOP853', rtol=self.rtol, atol=self.atol, max_step=self.max_step_s, dense_output=keep)
+        sol = self._solve_s(self._rhs_su, math.log(p / (self.p0 * KGEO)), math.log(self.p_frac), [self.r0, m, Phi, u, w], events=[cross, turn],
+                            dense=keep)
         if sol.status < 0:
             raise RuntimeError(f'StarLogP (structure): {sol.message}')
         if sol.status == 1:
@@ -247,6 +298,7 @@ class StarLogP(Star):
             self.u_c, self.thc = u_c, thc_of(u_c)
             self.sol_in = _InteriorSolution(interior)
             self.R_stop, self.M_stop = R, m
+            self._set_breaks(self.sol_in)
             self.theta_match = t_m
             self.decay_mismatch = residual / (self.ma * abs(t_m))
             self.sol_out = self._continue_tail(near, ric)
@@ -365,11 +417,17 @@ class StarLogP(Star):
             rr = r[body]
             # r^2 is nearly linear in s near the centre (r ~ sqrt(-s)): Newton on r^2, started from the interpolation of r^2(s)
             s = np.interp(rr**2, self._rfine**2, self._sfine)
+            s_lo, s_hi = self.sol_in.t[-1], self.sol_in.t[0]
+            if len(self.r_breaks):                              # each radius stays in its own phase (r(s) has a kink at a break)
+                edges = np.concatenate([[self.sol_in.t[0]], self.s_breaks, [self.sol_in.t[-1]]])
+                j = np.searchsorted(self.r_breaks, rr, 'left')
+                s_hi, s_lo = edges[j], edges[j + 1]
+                s = np.clip(s, s_lo, s_hi)
             for _ in range(6):
                 z = self.sol_in.sol(s)
                 p = pc * np.exp(s)
                 dr_ds = p / self._dp_dr(z[0], z[1], p, z[3], z[4])
-                s = np.clip(s - (z[0]**2 - rr**2) / (2 * z[0] * dr_ds), self.sol_in.t[-1], self.sol_in.t[0])
+                s = np.clip(s - (z[0]**2 - rr**2) / (2 * z[0] * dr_ds), s_lo, s_hi)
             z = self.sol_in.sol(s)
             out[:, body] = np.vstack([z[1], pc * np.exp(s), z[2], z[3], z[4]])
         if tail.any():

@@ -9,9 +9,13 @@ The star is integrated against s = ln p (star_logp.py); the nodes follow the sol
   tail (R_stop, r_end]: N_tail nodes clustered toward R_stop (the axion tail, no fluid: ln p = -inf, stored as '-inf').
 R_stop is where p has dropped to 1e-10 p_c (about 9 m before the EOS floor); it is the last interior node and the first of the tail. Consumers use
 TWO cubic splines, one on each side (ln p is not defined in the tail) and `validate_dense` measures exactly that interpolation.
+A piecewise EOS (phases split at breaks of p) puts a node at the radius r_t of every break inside the star; the interior is then interpolated by one
+cubic spline per phase, split at those nodes (the state is continuous there, its r-derivatives jump with eps). At r_t, ln p is the break itself.
 """
 import numpy as np
 from scipy.interpolate import CubicSpline
+
+from .star import KGEO
 
 R_MIN = 1e-3            # km: where the mode integrations start
 
@@ -27,6 +31,9 @@ def table_nodes(st, n_s=4000, n_r=2000, n_geom=200, n_tail=1000, tail_c=4.0):
     r_s = st.sol_in.sol(np.linspace(st.sol_in.t[0], st.sol_in.t[-1], n_s))[0]
     r_in = np.unique(np.concatenate([r_s, np.linspace(R_MIN, st.R_stop, n_r), np.geomspace(R_MIN, 1.0, n_geom), [R_MIN]]))
     r_in = r_in[(r_in >= R_MIN) & (r_in < st.R_stop - 1e-10)]
+    rb = getattr(st, 'r_breaks', np.array([]))
+    if len(rb):                                          # the break radii are nodes; no other node closer than 1e-10 km
+        r_in = np.sort(np.concatenate([r_in[np.min(np.abs(r_in[:, None] - rb[None, :]), axis=1) > 1e-10], rb]))
     r_in = np.append(r_in, st.R_stop)
     r_end = st.r_end if st.nu_a else st.R_stop + 5.0
     u = np.linspace(0, 1, n_tail)[1:]
@@ -40,21 +47,53 @@ def dense_state(st, **kw):
     m, p, Phi, t, tp = st.state_at_r(r)
     with np.errstate(divide='ignore'):
         lnp = np.where(np.arange(len(r)) <= k, np.log(np.where(p > 0, p, 1.0)), -np.inf)
+    for rt, st_ in zip(getattr(st, 'r_breaks', ()), getattr(st, 's_breaks', ())):
+        lnp[np.searchsorted(r, rt)] = st_ + np.log(st.p0 * KGEO)
     return {'r_km': r, 'ln_p': lnp, 'm_km': m, 'Phi': Phi, 'theta': t, 'thetap': tp}, k
 
 
-def split_splines(cols, k, spline=CubicSpline):
-    """The interpolation the consumers use: interior [R_MIN, R_stop] (5 columns) and tail [R_stop, r_end] (4 columns: no ln p)."""
+def break_indices(cols, r_breaks):
+    """Node indices of the break radii (they are nodes of the table)."""
+    r = cols['r_km']
+    idx = [int(np.searchsorted(r, x)) for x in r_breaks]
+    assert all(r[i] == x for i, x in zip(idx, r_breaks)), 'the break radii must be nodes of the table'
+    return idx
+
+
+class PiecewiseSpline:
+    """One spline per phase on [r_j, r_j+1] (the nodes r_j are the table's first node, the break radii and R_stop); a radius equal to a break
+    belongs to the inner piece."""
+
+    def __init__(self, r, Y, cuts, spline=CubicSpline):
+        ends = [0] + list(cuts) + [len(r) - 1]
+        self.rb = np.array([r[i] for i in cuts])
+        self.parts = [spline(r[a:b + 1], Y[a:b + 1], axis=0) for a, b in zip(ends[:-1], ends[1:])]
+
+    def __call__(self, x):
+        x = np.asarray(x, float)
+        j = np.searchsorted(self.rb, x, 'left')
+        out = np.empty(x.shape + (self.parts[0].c.shape[-1],))
+        for q, sp in enumerate(self.parts):
+            sel = j == q
+            if sel.any():
+                out[sel] = sp(x[sel])
+        return out
+
+
+def split_splines(cols, k, spline=CubicSpline, cuts=()):
+    """The interpolation the consumers use: interior [R_MIN, R_stop] (5 columns; one spline per phase when `cuts`, the node indices of the
+    breaks, is not empty) and tail [R_stop, r_end] (4 columns: no ln p)."""
     r = cols['r_km']
     Y = np.column_stack([cols[c] for c in COLUMNS[1:]])
-    return spline(r[:k + 1], Y[:k + 1], axis=0), spline(r[k:], Y[k:, 1:], axis=0)
+    inner = PiecewiseSpline(r[:k + 1], Y[:k + 1], cuts, spline) if len(cuts) else spline(r[:k + 1], Y[:k + 1], axis=0)
+    return inner, spline(r[k:], Y[k:, 1:], axis=0)
 
 
 def validate_dense(st, cols, k, seed=11):
-    """Relative interpolation error of the stored state (the two splines vs the exact state_at_r) at ~28,000 radii (uniform, near the surface,
+    """Relative interpolation error of the stored state (the split splines vs the exact state_at_r) at ~28,000 radii (uniform, near the surface,
     near the centre, around the axion wall, in the tail). Floors: 1e-6 of the column maximum."""
     rng = np.random.default_rng(seed)
-    s_in, s_out = split_splines(cols, k)
+    s_in, s_out = split_splines(cols, k, cuts=break_indices(cols, getattr(st, 'r_breaks', ())))
     R = st.R_stop
     wall = np.linspace(R_MIN, R, 4000)
     rw = wall[np.argmax(np.abs(st.state_at_r(wall)[4]))]

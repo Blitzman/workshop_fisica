@@ -27,6 +27,12 @@ y' = A y with A = A_-1/w^2 + A_0 + w^2 A_1. The background supplies V, dV/dtheta
 The three real coefficient matrices (times r^2, smooth at the centre) are evaluated EXACTLY at the nodes of S1's table and spline-interpolated
 (`tables.py`), so a right-hand-side call costs about 10 us instead of about 520 us. Phi'' is analytic (not a finite difference). The matching radius is `R + 0.7 (r_end - R)`.
 
+**Density discontinuities (2026-12-14).** For a star on a piecewise EOS (`r_breaks_km` in its metadata) the interior has one coefficient table per phase
+(regions `i0`, `i1`, ...; a break node is evaluated with the EOS of each side) and `basis` stops and restarts the integration at every break radius with
+the same state. This is the junction condition for slow conversion: H1, K, W, X, delta theta and delta theta' are continuous, and the matrices hold eps, n,
+c_s^2, Phi'' and dn/dr but no derivative of them. Each density jump adds a discontinuity g-mode below the f-mode; check the node count of f/p roots.
+Benchmark: `tests/test_density_jump.py` (Miniutti et al. 2003, Table 1). Stars without breaks (BSk26) take the old path unchanged (N3 `--quick` byte-identical).
+
 ### Background-only control
 
 With `dyn=False`, the axion condensate remains in the equilibrium profile and

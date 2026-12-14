@@ -621,3 +621,45 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
   - Saltos de ε en los cortes: goteo −2,3 a +1,7 % (BSk, SLy4), APR +7,3 %, DD2 +92 %; corteza–núcleo −0,2 a +8,7 %.
   - R frente a `eos.mr`, sin cambio apreciable respecto al cúbico.
   - La reconstrucción de los consumidores coincide con S1 (≤ 1,9e-15). Pruebas de S1 y LMI: 10 pasan.
+
+## 10. Condiciones de salto en las discontinuidades de densidad (2026-12-14)
+
+- **Premisa (revisada con José).** Conversión lenta: la composición queda congelada durante la oscilación y la interfaz se mueve con el fluido.
+  - Son continuos $\xi^r$ y $\Delta p$ (es decir, W y X), las perturbaciones métricas H1 y K, y δθ y δθ′.
+  - En el artefacto de D2 no aparecen dε/dr ni dn/dr; solo ε, n, $c_s^2$ (saltos finitos), dε/dn = (ε+p)/n (continuo en una transición de equilibrio), Φ″ y θ″ (finitos). No hay términos delta.
+  - La condición de salto es, por tanto, «el mismo vector de estado a ambos lados de $r_t$». H0 y V, algebraicos, saltan solos.
+- **Numérica.**
+  - S1 localiza cada radio de corte $r_t$ (donde $p=p_t$; S1 integra en ln p) y parte la tabla densa de la estrella en él, como ya hace en $r_k$.
+  - El lector común parte allí sus splines.
+  - N3 parte sus tablas de coeficientes de Laurent en cada $r_t$ y reinicia la integración interior en $r_t$ con el mismo estado.
+  - Los cortes del goteo se tratan igual.
+  - Las estrellas BSk26 (sin cortes) no cambian.
+- **Validación externa.** Miniutti, Pons, Berti, Gualtieri y Ferrari (2003, MNRAS 338, 389), tabla 1.
+  - Politropos Γ = 2 con $p=K\rho^\Gamma$ para $\rho>\rho_d+\Delta\rho$ y $K(1+\Delta\rho/\rho_d)^\Gamma\rho^\Gamma$ para $\rho<\rho_d$, con $K(1+\Delta\rho/\rho_d)^2$ = 180 km² y M = 1,4 M☉.
+  - Comprobado: ρ es la densidad de energía. Nuestro modelo sin salto da R = 13,442 km y $\rho_c$ = 0,920e15 g cm⁻³ (tabla: 13,44 y 0,92e15).
+  - Filas de referencia (R km; $\nu_f$, $\nu_{p1}$, $\nu_g$ kHz):
+    - Sin salto: 13,44; 1,666; 4,045.
+    - $\rho_d$ = 7e14 g cm⁻³, Δρ/ρ_d = 0,1: 12,92; 1,792; 4,260; 0,659.
+    - $\rho_d$ = 7e14 g cm⁻³, Δρ/ρ_d = 0,2: 11,83; 2,088; 4,750; 0,987.
+- **Hipótesis.** Con las condiciones de continuidad y las tablas partidas, N3 (sin axión) reproduce R, $\nu_f$, $\nu_{p1}$ y el modo de discontinuidad $\nu_g$ de esas filas dentro de los dígitos publicados (≤ 0,5 %). Sin partir las tablas (splines a través del salto), el resultado depende de la malla y no converge al publicado.
+- **Resultado (2026-12-14).** Hipótesis principal confirmada; la parte de «sin partir no converge» queda refutada a esta precisión.
+  - Implementación:
+    - S1 detiene y reinicia la integración en ln p en cada corte; los radios de corte son nodos de la tabla densa, interpolada con un spline por fase. Los metadatos llevan `r_breaks_km` y `p_breaks_MeV_fm3`.
+    - `common/star_table.py` parte sus splines en esos radios.
+    - N3 tiene una tabla de coeficientes por fase y reinicia la integración en $r_t$ con el mismo estado.
+  - Miniutti et al. 2003, tabla 1, l = 2, M = 1,4 M☉, $\rho_d$ = 7e14 (nuestro valor / publicado):
+    - Sin salto: R = 13,442 / 13,44 km; $\nu_f$ = 1,6659 / 1,666; $\nu_{p1}$ = 4,0451 / 4,045.
+    - Δρ/ρ_d = 0,1: R = 12,923 / 12,92 km, $\rho_c$ = 1,19e15 / 1,19e15; $\nu_f$ = 1,7914 / 1,792 (−3,6e-4); $\nu_{p1}$ = 4,2599 / 4,260; $\nu_g$ = 0,6593 / 0,659.
+    - Δρ/ρ_d = 0,2: R = 11,827 / 11,83 km, $\rho_c$ = 1,77e15 / 1,77e15; $\nu_f$ = 2,0878 / 2,088; $\nu_{p1}$ = 4,7494 / 4,750; $\nu_g$ = 0,9870 / 0,987.
+    - Todo dentro de los dígitos publicados (peor caso −3,6e-4). El modo g de discontinuidad tiene Im ν ~ 1e-8 – 1e-10 kHz: casi no radia, como se espera.
+  - Sin partir las tablas (Δρ/ρ_d = 0,2; splines y DOP853 a través del salto): Re cambia +3,7e-6 (f), −1,0e-5 (p1) y −5,9e-5 (g); Im cambia +3,4e-5, −1,0e-4 y +1,9e-3. Con 4000 u 8000 nodos en s, los mismos cuatro dígitos.
+    - El error de no partir es pequeño (el paso adaptativo absorbe el salto), pero no nulo y peor en el modo g. Se mantiene la versión partida, que es la condición de salto exacta.
+  - Sin cambios para BSk26:
+    - S1: `eos_bsk26.csv` y `star_noaxion.csv` idénticos byte a byte a los de HEAD en esta máquina.
+    - Las estrellas con axión difieren por el ruido conocido de S1: dos ejecuciones de HEAD dan δ_c distinto en 5e-11 para ν_a = 3. El camino sin cortes llama a `solve_ivp` exactamente igual. Se restauraron las salidas confirmadas.
+    - N3 `--quick`: idéntico byte a byte a HEAD.
+  - Pruebas: `pytest tests` (34, incluida la nueva `test_density_jump.py`, unos 8 s) pasan.
+  - Pendiente:
+    - N4 (variables ξ, ΔP, δθ, δθ′: mismo tratamiento).
+    - N1, que está en producción y requiere comparación documentada.
+    - Correr las estrellas CompOSE por N3: cada salto (goteo y corteza–núcleo) añade un modo g de discontinuidad cerca de las búsquedas f/p.
