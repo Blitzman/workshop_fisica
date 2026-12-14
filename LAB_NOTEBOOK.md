@@ -609,3 +609,15 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
   - R frente al `eos.mr` de CompOSE (calculado con la corteza propia y una superficie más baja): −1 a −69 m (DD2 cerca de $M_\mathrm{max}$: −92 m).
   - La reconstrucción de los consumidores coincide con S1 (1,8e-15). Pruebas de S1 y LMI: 10 pasan.
   - Gráfica: `cs2_sly4_outer.png` en el scratchpad de la sesión.
+- **Indicación de José: no usar splines cúbicos** (innecesarios y ruidosos) y comparar con una interpolación lineal en log.
+  - Añadido el tipo `'linear'` a `common/eos_interp.piecewise` (rectas en (ln p, ln ε) y (ln p, ln n) entre filas) y `compose.load(name, kind=...)`, que fija un mismo tipo en todas las fases. El valor por defecto sigue siendo PCHIP en la corteza externa y cúbico en el resto, pendiente de decisión.
+  - Comparación, corteza externa de SLy4 para todas:
+    - Lineal frente a PCHIP: $c_s^2$ con mediana 5e-4–1e-3 y máximo 11–48 % (en las filas irregulares de las tablas); ε ≤ 0,6 % (DD2: 6 % en su hueco del goteo).
+    - Con interpolación lineal, $c_s^2$ salta en cada fila: mediana 0,02–0,7 %, percentil 90 del 0,5–5 %, máximo 19–130 %.
+    - Estrellas con $p_c$ = 60 y 200: lineal frente a PCHIP, ΔM de −5e-4 a +2e-6 M☉ (la mayor, SLy4, la tabla con filas más espaciadas: la cuerda en log subestima ε de forma sistemática, error de segundo orden) y ΔR ≤ 1,8 m. Cúbico frente a PCHIP: ΔM ≤ 4e-7 M☉, ΔR ≤ 0,04 m (el ruido del cúbico no afecta a M y R).
+  - Gráficas: `cs2_linear_vs_pchip_full.png` y `cs2_linear_vs_pchip_zoom.png` en el scratchpad de la sesión.
+- **Decisión de José: PCHIP en todas las fases.** Es ahora el valor por defecto de `compose` (todas las fases, con la corteza externa de SLy4); `kind=` permite forzar 'cubic' o 'linear' para comparar.
+  - Resultado: $c_s^2>0$ en todo el rango, mínimo 3,1e-4.
+  - Saltos de ε en los cortes: goteo −2,3 a +1,7 % (BSk, SLy4), APR +7,3 %, DD2 +92 %; corteza–núcleo −0,2 a +8,7 %.
+  - R frente a `eos.mr`, sin cambio apreciable respecto al cúbico.
+  - La reconstrucción de los consumidores coincide con S1 (≤ 1,9e-15). Pruebas de S1 y LMI: 10 pasan.

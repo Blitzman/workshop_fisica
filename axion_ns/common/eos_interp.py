@@ -1,8 +1,8 @@
 """common: interpolation of a tabulated EOS split into phases (decision of 2026-12-14, lab notebook section 9).
 
 No interpolant uses rows from both sides of a phase transition (nuclei vs uniform matter): each piece (rows with the same `piece` label, consecutive
-in p) gets its own interpolant of ln eps and ln n against ln p, 'cubic' (not-a-knot CubicSpline, as bsk26.EOS) or 'pchip' (monotone, used in the
-outer crust where the change of nucleus makes the cubic overshoot to c_s^2 < 0). Between the last row of one piece and the first row of the next,
+in p) gets its own interpolant of ln eps and ln n against ln p, 'cubic' (not-a-knot CubicSpline, as bsk26.EOS), 'pchip' (monotone, no overshoot:
+used in every phase of the CompOSE tables, S1_star_background/compose.py) or 'linear' (straight lines between rows). Between the last row of one piece and the first row of the next,
 the break is at the midpoint in ln p; below it the lower piece is extrapolated, above it the upper one, each linearly in (ln p, ln eps) and (ln p, ln n)
 from the value and slope of its own end row (one-sided: a cubic extrapolated across a wide gap overshoots, e.g. DD2's crust-core gap, -5.6 % in eps
 instead of -0.9 %). eps and n are therefore discontinuous at a break, and c_s^2 is one-sided (constant across each half of the gap). Breaks are put
@@ -15,7 +15,7 @@ A table without pieces is not handled here: it keeps the single CubicSpline of b
 import numpy as np
 from scipy.interpolate import CubicSpline, PchipInterpolator, PPoly
 
-KINDS = ('cubic', 'pchip')
+KINDS = ('cubic', 'pchip', 'linear')
 
 
 def _line(c, h):
@@ -45,8 +45,13 @@ def piecewise(lp, Y, piece, kinds):
         kind = kinds[labels[k]]
         if len(g) < 2 or kind not in KINDS:
             raise ValueError(f'piece {labels[k]}: {len(g)} rows, kind {kind!r}')
-        f = (CubicSpline if kind == 'cubic' else PchipInterpolator)(lp[g], Y[g], axis=0)
-        x, c = f.x, f.c
+        if kind == 'linear':                        # straight segments between rows: slope (hence c_s^2) one-sided at each row
+            x = lp[g]
+            sl = np.diff(Y[g], axis=0) / np.diff(x)[:, None]
+            c = np.stack([np.zeros_like(sl), np.zeros_like(sl), sl, Y[g][:-1]])
+        else:
+            f = (CubicSpline if kind == 'cubic' else PchipInterpolator)(lp[g], Y[g], axis=0)
+            x, c = f.x, f.c
         if k > 0:                                   # bridge from the previous piece: [x_a, x_t] previous extrapolated, [x_t, x_b] this one
             xa, xb = xs[-1][-1], x[0]
             xt = 0.5 * (xa + xb)

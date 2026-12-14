@@ -8,7 +8,8 @@ Phases (decisions of 2026-12-14, lab notebook section 9): no interpolant uses ro
   * crust-core jump near half nuclear density: the smallest raw dp/deps between consecutive rows with 0.03 < n_b < 0.12 fm^-3, taken as the
     transition when it is distinct (at most JUMP_RATIO times the next smallest). This is how APR (no eos.compo) is split, and it places
     SLy4's row 142, which eos.compo still lists with nuclei, after the jump. BSk22/24/26 and DD2 show no distinct jump: eos.compo alone.
-  * kinds: 'pchip' for the outer crust (the piece below neutron drip, when eos.compo marks it), 'cubic' elsewhere.
+  * kinds: 'pchip' (monotone) in every phase (decision of 2026-12-14: cubic splines add noise where rows are irregular and are not needed).
+    load(..., kind=) forces another kind ('cubic', 'linear') for comparisons.
 
 Common outer crust (decision of 2026-12-14): by default every EOS gets SLy4's outer crust (smoothly varying A, Z: no jumps in composition, so no
 numerical noise from derivatives across them; the outer crust is irrelevant for f- and p-modes). Below its own neutron drip each table is replaced
@@ -87,9 +88,7 @@ def pieces(t):
     piece = np.zeros(len(p), int)
     for s in starts:
         piece[s:] += 1
-    kinds = ['cubic'] * (len(starts) + 1)
-    if ph is not None and starts and p[starts[0] - 1] < DRIP_P:
-        kinds[0] = 'pchip'                              # outer crust
+    kinds = ['pchip'] * (len(starts) + 1)
     return piece, kinds
 
 
@@ -110,7 +109,7 @@ def drip_index(t):
     return int(j[k])                                    # the kink row ends the outer crust
 
 
-def load(name, d=DIR, outer=OUTER):
+def load(name, d=DIR, outer=OUTER, kind=None):
     t = read(name, d)
     piece, kinds = pieces(t)
     src = f'CompOSE {name} (compose.obspm.fr), eos.nb/eos.thermo' + ('/eos.compo' if t['phase'] is not None else '')
@@ -119,11 +118,13 @@ def load(name, d=DIR, outer=OUTER):
     o = read(outer, d)
     jo, jt = drip_index(o), drip_index(t)
     keep = t['p'] > max(t['p'][jt], o['p'][jo])         # own rows above both drips
-    if kinds[0] == 'pchip':                             # the table's own outer-crust piece is replaced
+    if t['p'][piece == 0][-1] < DRIP_P:                 # the table's own outer-crust piece (marked by eos.compo) is replaced
         keep &= piece > 0
     pc = piece[keep] - piece[keep][0] + 1
-    kd = ['pchip'] + kinds[len(kinds) - (pc[-1]):]
+    kd = ['pchip'] * (pc[-1] + 1)
     cat = lambda k: np.concatenate([o[k][:jo + 1], t[k][keep]])
+    if kind is not None:                                # one kind for every piece (comparison of interpolants)
+        kd = [kind] * len(kd)
     return TableEOS(cat('n'), cat('e'), cat('p'), name=f'compose_{name.lower()}_outer{outer.lower()}',
                     source=f'{src}; outer crust (p <= {o["p"][jo]:.4g} MeV fm^-3) from CompOSE {outer}',
                     piece=np.concatenate([np.zeros(jo + 1, int), pc]), kinds=kd)
