@@ -3,17 +3,18 @@ PY ?= python3
 # SymPy simplify is hash-seed dependent (see ../archive/axion_ns/AGENTS.md): fixed for reproducible artifacts. The comment must NOT share the line: make keeps the spaces before a '#' in the value.
 export PYTHONHASHSEED = 0
 
-.PHONY: all R D0 D1 D2 S1 S1-extra S1-witness N1 N1-witness N2 N2-quick N3 N3-quick N4 N4-quick T T-fast report test clean help
+.PHONY: all R D0 D1 D2 D3 S1 S1-extra S1-witness N1 N1-witness N2 N2-quick N3 N3-quick N4 N4-quick T T-fast report test clean help
 
 help:
-	@echo "targets: all R D0 D1 D2 S1 S1-extra S1-witness N1 N1-witness N2 N2-quick N3 N3-quick N4 N4-quick T T-fast report test clean"
+	@echo "targets: all R D0 D1 D2 D3 S1 S1-extra S1-witness N1 N1-witness N2 N2-quick N3 N3-quick N4 N4-quick T T-fast report test clean"
 
-all: R D0 D1 D2 S1 S1-extra N1 N2 N3 N4 T report
+all: R D0 D1 D2 D3 S1 S1-extra N1 N2 N3 N4 T report
 
 R:           ; $(PY) -m R_paper_refs.run
 D0:          ; $(PY) -m D0_derive_action.run
 D1:          ; $(PY) -m D1_derive_radial.run
 D2:          ; $(PY) -m D2_derive_nonradial.run
+D3:          ; $(PY) -m D3_derive_energy.run
 S1:          ; $(PY) -m S1_star_background.run
 S1-witness:  ; $(PY) -m S1_star_background.run --witness
 S1-extra:    ; $(PY) -m S1_star_background.run --extra

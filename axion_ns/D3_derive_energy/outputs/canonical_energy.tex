@@ -1,0 +1,298 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,adjustbox,xcolor,fancyhdr,hyperref}
+\usepackage[margin=16mm]{geometry}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small canonical\_energy.eq.json}\fancyhead[R]{\small sha256 af662f682331cfe6}\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\begin{document}
+{\Large\bfseries Canonical energy density and flux of polar l = 2 perturbations}\par
+\smallskip
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}\textbf{artifact} & canonical\_energy.eq.json\\\textbf{kind} & derived\\\textbf{producer} & D3\_derive\_energy\\\textbf{git} & aa747ae\\\textbf{created} & 2026-12-15T11:17:08Z\\\textbf{content sha256} & af662f682331cfe695102b8ad7aeaefb...\\\textbf{description} & E = sum\_X dL2/dX\_t X\_t - L2 (keys "part/m"), F = sum\_X dL2/dX\_r X\_t (keys "flux:part/m"), with d\_t E + d\_r F = 0 on solutions. For a complex mode X the conserved real quantity is E[Re X] + E[Im X] = sum c Re(conj(x) y). Note: classification of each monomial by field families. Fields (real, functions of t and r): H0, Htr, H2, K, W, calV, T with g\_tt = e\textasciicircum{}\{2Phi0\}(1 + H0 rY), g\_tr = r Htr rY, g\_rr = -e\textasciicircum{}\{2lambda0\}(1 - H2 rY), g\_AB = -r\textasciicircum{}2(1 - K rY) Omega\_AB, a = a0 + f\_a T rY, xi\textasciicircum{}r = e\textasciicircum{}\{-lambda0\} W/r rY, xi\textasciicircum{}theta = -calV/r\textasciicircum{}2 d\_theta rY, rY = (r/R)\textasciicircum{}2 P\_2(cos theta). For e\textasciicircum{}\{-i w t\} modes Htr = -i w H1 and T = delta theta (D2 convention). Key "part/m": coefficient (function of r) of the monomial m (products of X, X\_t, X\_r), after the angular integral (Int P\_2\textasciicircum{}2 dOmega = 4 pi/5). Signature (+,-,-,-), G explicit.\\\end{tabular}
+\par\medskip\hrule\medskip
+
+\textit{Generated from the JSON artifact; do not retype equations from this file. Each expression is the left side of an equation ``$= 0$'' unless stated otherwise.}\par
+
+\medskip\par\noindent{\small Display form (the JSON artifact holds the raw coefficients): $\epsilon$, $p$, $(\epsilon+p) = n_0\,\partial\epsilon/\partial n$, $c_s^2$ from $dp/dn = c_s^2(\epsilon+p)/n_0$, $p' = dp/dr$, $m^*$, $m^{*\prime}$, $m^{*\prime\prime}$ = $m^*(a_0)$ and its derivatives; no field equation is used. Each form was checked to equal the raw coefficient. $c[\dot X\,Y']$ is the coefficient of $\partial_t X\,\partial_r Y$.}\par
+
+\bigskip\par\noindent\textbf{grav/H0\_r*K\_r}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0'\,K'\right]\;=\;\frac{r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H0\_r*H0}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0'\,H_0\right]\;=\;\frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H0\_r*H2}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0'\,H_2\right]\;=\;- \frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H0\_r*K}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0'\,K\right]\;=\;\frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H2\_t*K\_t}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_2}\,\dot{K}\right]\;=\;- \frac{r^{6} e^{- \Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/K\_t*K\_t}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{K}\,\dot{K}\right]\;=\;- \frac{r^{6} e^{- \Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/K\_r*K\_r}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K'\,K'\right]\;=\;- \frac{r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/K\_r*H0}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K'\,H_0\right]\;=\;\frac{r^{5} \left(r \frac{d}{d r} \Phi_{0}{\left(r \right)} + 3\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/K\_r*H2}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K'\,H_2\right]\;=\;\frac{r^{5} \left(r \frac{d}{d r} \Phi_{0}{\left(r \right)} + 1\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/K\_r*K}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K'\,K\right]\;=\;- \frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{10 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H0*H0}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_0\right]\;=\;\frac{r^{4} \left(2 r \frac{d}{d r} \Phi_{0}{\left(r \right)} - 4 e^{2 \lambda_{0}{\left(r \right)}} + 9\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{80 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H0*H2}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_2\right]\;=\;- \frac{r^{4} \left(2 r \frac{d}{d r} \Phi_{0}{\left(r \right)} - 2 e^{2 \lambda_{0}{\left(r \right)}} + 5\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H0*K}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,K\right]\;=\;\frac{r^{4} \left(4 r \frac{d}{d r} \Phi_{0}{\left(r \right)} + 3 e^{2 \lambda_{0}{\left(r \right)}} + 11\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/Htr*Htr}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_{tr}\,H_{tr}\right]\;=\;\frac{r^{6} \left(2 r \frac{d}{d r} \Phi_{0}{\left(r \right)} + e^{2 \lambda_{0}{\left(r \right)}} + 1\right) e^{- \Phi_{0}{\left(r \right)}} e^{- 3 \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H2*H2}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,H_2\right]\;=\;- \frac{r^{4} \left(6 r \frac{d}{d r} \Phi_{0}{\left(r \right)} + 4 e^{2 \lambda_{0}{\left(r \right)}} + 3\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{80 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/H2*K}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,K\right]\;=\;\frac{r^{4} \left(4 r \frac{d}{d r} \Phi_{0}{\left(r \right)} - 3 e^{2 \lambda_{0}{\left(r \right)}} + 3\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{grav/K*K}\quad energy density E, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K\,K\right]\;=\;- \frac{r^{4} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{10 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{pole/H0*H0}\quad energy density E, part pole\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_0\right]\;=\;\frac{r^{4} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{16 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{pole/H0*H2}\quad energy density E, part pole\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_2\right]\;=\;\frac{r^{4} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{8 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{pole/Htr*Htr}\quad energy density E, part pole\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_{tr}\,H_{tr}\right]\;=\;- \frac{r^{6} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{4 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{pole/H2*H2}\quad energy density E, part pole\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,H_2\right]\;=\;\frac{r^{4} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{16 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/T\_t*T\_t}\quad energy density E, part field\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{T}\,\dot{T}\right]\;=\;\frac{2 \pi f_{a}^{2} r^{6} e^{- \Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/T\_r*T\_r}\quad energy density E, part field\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T'\,T'\right]\;=\;\frac{2 \pi f_{a}^{2} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/T\_r*H0}\quad energy density E, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T'\,H_0\right]\;=\;\frac{2 \pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/T\_r*H2}\quad energy density E, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T'\,H_2\right]\;=\;\frac{2 \pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/T\_r*K}\quad energy density E, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T'\,K\right]\;=\;- \frac{4 \pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/T\_r*T}\quad energy density E, part field\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T'\,T\right]\;=\;\frac{8 \pi f_{a}^{2} r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/H0*H0}\quad energy density E, part field\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_0\right]\;=\;- \frac{\pi r^{6} \left(2 V{\left(a_{0}{\left(r \right)} \right)} e^{2 \lambda_{0}{\left(r \right)}} + \left(\frac{d}{d r} a_{0}{\left(r \right)}\right)^{2}\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/H0*H2}\quad energy density E, part field\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_2\right]\;=\;\frac{\pi r^{6} \left(- 2 V{\left(a_{0}{\left(r \right)} \right)} e^{2 \lambda_{0}{\left(r \right)}} + \left(\frac{d}{d r} a_{0}{\left(r \right)}\right)^{2}\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{10 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/H0*K}\quad energy density E, part field\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,K\right]\;=\;- \frac{\pi r^{6} \left(2 V{\left(a_{0}{\left(r \right)} \right)} e^{2 \lambda_{0}{\left(r \right)}} + \left(\frac{d}{d r} a_{0}{\left(r \right)}\right)^{2}\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/H0*T}\quad energy density E, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,T\right]\;=\;\frac{2 \pi f_{a} r^{5} \left(r e^{2 \lambda_{0}{\left(r \right)}} \frac{d}{d a_{0}{\left(r \right)}} V{\left(a_{0}{\left(r \right)} \right)} + 2 \frac{d}{d r} a_{0}{\left(r \right)}\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/Htr*Htr}\quad energy density E, part field\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_{tr}\,H_{tr}\right]\;=\;- \frac{\pi r^{8} \left(- 2 V{\left(a_{0}{\left(r \right)} \right)} e^{2 \lambda_{0}{\left(r \right)}} + \left(\frac{d}{d r} a_{0}{\left(r \right)}\right)^{2}\right) e^{- \Phi_{0}{\left(r \right)}} e^{- 3 \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/H2*H2}\quad energy density E, part field\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,H_2\right]\;=\;\frac{\pi r^{6} \left(- 2 V{\left(a_{0}{\left(r \right)} \right)} e^{2 \lambda_{0}{\left(r \right)}} + 3 \left(\frac{d}{d r} a_{0}{\left(r \right)}\right)^{2}\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/H2*K}\quad energy density E, part field\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,K\right]\;=\;- \frac{\pi r^{6} \left(- 2 V{\left(a_{0}{\left(r \right)} \right)} e^{2 \lambda_{0}{\left(r \right)}} + \left(\frac{d}{d r} a_{0}{\left(r \right)}\right)^{2}\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/H2*T}\quad energy density E, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,T\right]\;=\;- \frac{2 \pi f_{a} r^{5} \left(r e^{2 \lambda_{0}{\left(r \right)}} \frac{d}{d a_{0}{\left(r \right)}} V{\left(a_{0}{\left(r \right)} \right)} - 2 \frac{d}{d r} a_{0}{\left(r \right)}\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/K*T}\quad energy density E, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K\,T\right]\;=\;- \frac{4 \pi f_{a} r^{5} \left(r e^{2 \lambda_{0}{\left(r \right)}} \frac{d}{d a_{0}{\left(r \right)}} V{\left(a_{0}{\left(r \right)} \right)} + 2 \frac{d}{d r} a_{0}{\left(r \right)}\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{field/T*T}\quad energy density E, part field\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T\,T\right]\;=\;\frac{2 \pi f_{a}^{2} r^{4} \left(r^{2} e^{2 \lambda_{0}{\left(r \right)}} \frac{d^{2}}{d a_{0}{\left(r \right)}^{2}} V{\left(a_{0}{\left(r \right)} \right)} + 6 e^{2 \lambda_{0}{\left(r \right)}} + 4\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/W\_t*W\_t}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{W}\,\dot{W}\right]\;=\;\frac{2 \pi (\epsilon+p) r^{4} e^{- \Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/W\_r*W\_r}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W'\,W'\right]\;=\;\frac{2 \pi (\epsilon+p) c^{2}_{s} r^{4} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/W\_r*H0}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W'\,H_0\right]\;=\;- \frac{2 \pi (\epsilon+p) r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/W\_r*H2}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W'\,H_2\right]\;=\;- \frac{2 \pi (\epsilon+p) c^{2}_{s} r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/W\_r*K}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W'\,K\right]\;=\;- \frac{4 \pi (\epsilon+p) c^{2}_{s} r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/W\_r*W}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W'\,W\right]\;=\;\frac{4 \pi r^{3} \left(3 (\epsilon+p) \left(c^{2}_{s}\right)^{2} + (\epsilon+p) c^{2}_{s} r \frac{d}{d r} \lambda_{0}{\left(r \right)} + 2 (\epsilon+p) c^{2}_{s} + c^{2}_{s} p' r + p' r\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4} c^{2}_{s}}$}\par
+\bigskip\par\noindent\textbf{fluid/W\_r*calV}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W'\,\mathcal{V}\right]\;=\;\frac{24 \pi (\epsilon+p) r^{3} \left(c^{2}_{s} + 1\right) e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/W\_r*T}\quad energy density E, part fluid\par
+{\small\textit{note:} axion-fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W'\,T\right]\;=\;- \frac{4 \pi f_{a} m^{*\prime} r^{5} n_{0}{\left(r \right)} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/calV\_t*calV\_t}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{\mathcal{V}}\,\dot{\mathcal{V}}\right]\;=\;\frac{12 \pi (\epsilon+p) r^{4} e^{- \Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/calV\_r*W}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\mathcal{V}'\,W\right]\;=\;\frac{24 \pi (\epsilon+p) r^{3} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H0*H0}\quad energy density E, part fluid\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_0\right]\;=\;- \frac{\pi \epsilon r^{6} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{10 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H0*H2}\quad energy density E, part fluid\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_2\right]\;=\;\frac{\pi p r^{6} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H0*K}\quad energy density E, part fluid\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,K\right]\;=\;\frac{2 \pi p r^{6} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H0*W}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,W\right]\;=\;- \frac{2 \pi r^{4} \left(3 (\epsilon+p) c^{2}_{s} + p' r\right) e^{\Phi_{0}{\left(r \right)}}}{5 R^{4} c^{2}_{s}}$}\par
+\bigskip\par\noindent\textbf{fluid/H0*calV}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,\mathcal{V}\right]\;=\;- \frac{12 \pi (\epsilon+p) r^{4} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H0*T}\quad energy density E, part fluid\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,T\right]\;=\;\frac{2 \pi f_{a} m^{*\prime} r^{6} n_{0}{\left(r \right)} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/Htr*Htr}\quad energy density E, part fluid\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_{tr}\,H_{tr}\right]\;=\;- \frac{2 \pi p r^{8} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H2*H2}\quad energy density E, part fluid\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,H_2\right]\;=\;\frac{\pi r^{6} \left((\epsilon+p) c^{2}_{s} + p\right) e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{10 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H2*K}\quad energy density E, part fluid\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,K\right]\;=\;- \frac{2 \pi r^{6} \left(- (\epsilon+p) c^{2}_{s} + p\right) e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H2*W}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,W\right]\;=\;- \frac{2 \pi r^{4} \left(3 (\epsilon+p) c^{2}_{s} + p' r\right) e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/H2*calV}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,\mathcal{V}\right]\;=\;- \frac{12 \pi (\epsilon+p) c^{2}_{s} r^{4} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/K*K}\quad energy density E, part fluid\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K\,K\right]\;=\;\frac{2 \pi (\epsilon+p) c^{2}_{s} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/K*W}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K\,W\right]\;=\;- \frac{4 \pi r^{4} \left(3 (\epsilon+p) c^{2}_{s} + p' r\right) e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/K*calV}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K\,\mathcal{V}\right]\;=\;- \frac{24 \pi (\epsilon+p) c^{2}_{s} r^{4} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/W*W}\quad energy density E, part fluid\par
+{\small\textit{display:} expanded for typesetting (same expression).}\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W\,W\right]\;=\;\frac{12 \pi (\epsilon+p) r^{2} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}} + \frac{12 \pi p' r^{3} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle - \frac{2 \pi (\epsilon+p) r^{4} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \left(\frac{d}{d r} \lambda_{0}{\left(r \right)}\right)^{2}}{5 R^{4}}$}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle + \frac{2 \pi (\epsilon+p) r^{4} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d^{2}}{d r^{2}} \lambda_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle + \frac{4 \pi (\epsilon+p) r^{3} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} \lambda_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle + \frac{12 \pi p' r^{3} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4} c^{2}_{s}}$}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle + \frac{18 \pi (\epsilon+p) c^{2}_{s} r^{2} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle + \frac{2 \pi (\epsilon+p) r^{4} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d^{2}}{d r^{2}} n_{0}{\left(r \right)}}{5 R^{4} n_{0}{\left(r \right)}}$}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle + \frac{2 \pi p'^{2} r^{4} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 (\epsilon+p) R^{4} c^{2}_{s}}$}\par
+\bigskip\par\noindent\textbf{fluid/W*calV}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W\,\mathcal{V}\right]\;=\;\frac{24 \pi r^{2} \left(c^{2}_{s} + 1\right) \left(3 (\epsilon+p) c^{2}_{s} + p' r\right) e^{\Phi_{0}{\left(r \right)}}}{5 R^{4} c^{2}_{s}}$}\par
+\bigskip\par\noindent\textbf{fluid/W*T}\quad energy density E, part fluid\par
+{\small\textit{note:} axion-fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W\,T\right]\;=\;- \frac{4 \pi f_{a} m^{*\prime} r^{4} \left(3 (\epsilon+p) c^{2}_{s} + p' r\right) n_{0}{\left(r \right)} e^{\Phi_{0}{\left(r \right)}}}{5 (\epsilon+p) R^{4} c^{2}_{s}}$}\par
+\bigskip\par\noindent\textbf{fluid/calV*calV}\quad energy density E, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\mathcal{V}\,\mathcal{V}\right]\;=\;\frac{72 \pi (\epsilon+p) c^{2}_{s} r^{2} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/calV*T}\quad energy density E, part fluid\par
+{\small\textit{note:} axion-fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\mathcal{V}\,T\right]\;=\;- \frac{24 \pi f_{a} m^{*\prime} r^{4} n_{0}{\left(r \right)} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{fluid/T*T}\quad energy density E, part fluid\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T\,T\right]\;=\;\frac{2 \pi f_{a}^{2} m^{*\prime\prime} r^{6} n_{0}{\left(r \right)} e^{\Phi_{0}{\left(r \right)}} e^{\lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/H0\_t*K\_r}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_0}\,K'\right]\;=\;- \frac{r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/H0\_r*K\_t}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0'\,\dot{K}\right]\;=\;- \frac{r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/H0\_t*H0}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_0}\,H_0\right]\;=\;- \frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/H0\_t*H2}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_0}\,H_2\right]\;=\;\frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/H0\_t*K}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_0}\,K\right]\;=\;- \frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/Htr\_t*K\_t}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_{tr}}\,\dot{K}\right]\;=\;\frac{r^{7} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{10 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/K\_t*K\_r}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{K}\,K'\right]\;=\;\frac{r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/K\_t*H0}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{K}\,H_0\right]\;=\;- \frac{r^{5} \left(r \frac{d}{d r} \Phi_{0}{\left(r \right)} + 3\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/K\_t*H2}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{K}\,H_2\right]\;=\;- \frac{r^{5} \left(r \frac{d}{d r} \Phi_{0}{\left(r \right)} + 1\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:grav/K\_t*K}\quad flux F, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{K}\,K\right]\;=\;\frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{10 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:field/T\_t*T\_r}\quad flux F, part field\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{T}\,T'\right]\;=\;- \frac{4 \pi f_{a}^{2} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:field/T\_t*H0}\quad flux F, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{T}\,H_0\right]\;=\;- \frac{2 \pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:field/T\_t*H2}\quad flux F, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{T}\,H_2\right]\;=\;- \frac{2 \pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:field/T\_t*K}\quad flux F, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{T}\,K\right]\;=\;\frac{4 \pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:field/T\_t*T}\quad flux F, part field\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{T}\,T\right]\;=\;- \frac{8 \pi f_{a}^{2} r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:fluid/W\_t*W\_r}\quad flux F, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{W}\,W'\right]\;=\;- \frac{4 \pi (\epsilon+p) c^{2}_{s} r^{4} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:fluid/W\_t*H0}\quad flux F, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{W}\,H_0\right]\;=\;\frac{2 \pi (\epsilon+p) r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:fluid/W\_t*H2}\quad flux F, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{W}\,H_2\right]\;=\;\frac{2 \pi (\epsilon+p) c^{2}_{s} r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:fluid/W\_t*K}\quad flux F, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{W}\,K\right]\;=\;\frac{4 \pi (\epsilon+p) c^{2}_{s} r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:fluid/W\_t*W}\quad flux F, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{W}\,W\right]\;=\;- \frac{4 \pi r^{3} \left(3 (\epsilon+p) \left(c^{2}_{s}\right)^{2} + (\epsilon+p) c^{2}_{s} r \frac{d}{d r} \lambda_{0}{\left(r \right)} + 2 (\epsilon+p) c^{2}_{s} + c^{2}_{s} p' r + p' r\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4} c^{2}_{s}}$}\par
+\bigskip\par\noindent\textbf{flux:fluid/W\_t*calV}\quad flux F, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{W}\,\mathcal{V}\right]\;=\;- \frac{24 \pi (\epsilon+p) r^{3} \left(c^{2}_{s} + 1\right) e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:fluid/W\_t*T}\quad flux F, part fluid\par
+{\small\textit{note:} axion-fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{W}\,T\right]\;=\;\frac{4 \pi f_{a} m^{*\prime} r^{5} n_{0}{\left(r \right)} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{flux:fluid/calV\_t*W}\quad flux F, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{\mathcal{V}}\,W\right]\;=\;- \frac{24 \pi (\epsilon+p) r^{3} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\end{document}

@@ -24,6 +24,7 @@ MODULES = {
     'D0_derive_action': ('Action -> field and background equations', []),
     'D1_derive_radial': ('Radial linearization and toy model (Paper I)', ['D0_derive_action', 'R_paper_refs']),
     'D2_derive_nonradial': ('Cowling and beyond-Cowling equations (Paper II)', ['D0_derive_action', 'R_paper_refs']),
+    'D3_derive_energy': ('Second-order action and canonical energy (polar l = 2)', ['D0_derive_action', 'D2_derive_nonradial']),
     'S1_star_background': ('BSk26 star with condensate: profile tables', []),
     'N1_modes_cowling': ('Cowling modes and gravitational-atom levels', ['S1_star_background', 'R_paper_refs']),
     'N2_modes_fullgr_noaxion': ('Polytrope modes without axion vs the literature (validation of the extended system)', ['D2_derive_nonradial', 'R_paper_refs']),

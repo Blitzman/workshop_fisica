@@ -82,13 +82,15 @@ _HEAD = r'''\documentclass[10pt,a4paper]{article}
 '''
 
 
-def _build_tex(title, header, entries, per_line, max_terms, sha):
+def _build_tex(title, header, entries, per_line, max_terms, sha, preface=''):
     meta = r'\begin{tabular}{@{}lp{0.62\textwidth}@{}}' + ''.join(
         f'\\textbf{{{tex_escape(k)}}} & {tex_escape(v)}\\\\' for k, v in header.items()) + r'\end{tabular}'
     out = [_HEAD % {'title': tex_escape(title), 'meta': meta, 'sha': tex_escape(sha[:16]),
                     'short': tex_escape(header.get('artifact', title))}]
     out.append(r"\textit{Generated from the JSON artifact; do not retype equations from this file. "
                r"Each expression is the left side of an equation ``$= 0$'' unless stated otherwise.}\par" + "\n")
+    if preface:
+        out.append(r'\medskip\par\noindent{\small ' + preface + r'}\par' + '\n')
     for e in entries:
         lines, omitted, expanded = latex_lines(e['expr'], per_line, max_terms)
         sub = f"\\textbf{{{tex_escape(e['key'])}}}"
@@ -100,9 +102,11 @@ def _build_tex(title, header, entries, per_line, max_terms, sha):
         for field in ('ref', 'note'):
             if e.get(field):
                 out.append(f"{{\\small\\textit{{{field}:}} {tex_escape(e[field])}}}\\par")
+        is_eq = e.get('form', 'expr = 0') in ('', 'expr = 0')        # other forms (e.g. 'value') are not equations
         for j, ln in enumerate(lines):
-            tail = r'\;=\;0' if (j == len(lines) - 1 and not omitted) else ''
-            out.append(r'\noindent\adjustbox{max width=\textwidth}{$\displaystyle ' + ln + tail + r'$}\par')
+            tail = r'\;=\;0' if (is_eq and j == len(lines) - 1 and not omitted) else ''
+            head = (e.get('lhs', '') + r'\;=\;') if (not is_eq and j == 0 and e.get('lhs')) else ''
+            out.append(r'\noindent\adjustbox{max width=\textwidth}{$\displaystyle ' + head + ln + tail + r'$}\par')
         if omitted:
             out.append(r'{\small\color{red}\ldots\ %d more terms are in the JSON artifact (not typeset here).}\par' % omitted)
     out.append(r'\end{document}')
@@ -110,7 +114,7 @@ def _build_tex(title, header, entries, per_line, max_terms, sha):
 
 
 def write_equations_pdf(pdf_path, title, header: dict, entries: list, content_sha256: str, per_line=3, max_terms=None,
-                        timeout=900):
+                        timeout=900, preface=''):
     """entries: list of dict(key, expr, label, ref, note). Returns dict(pdf, tex, max_terms_used, ok)."""
     pdf_path = Path(pdf_path)
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
@@ -121,7 +125,7 @@ def write_equations_pdf(pdf_path, title, header: dict, entries: list, content_sh
         attempts += [max(10, max_terms // 3), 10]
     last_err = ''
     for mt in attempts:
-        tex = _build_tex(title, header, entries, per_line, mt, content_sha256)
+        tex = _build_tex(title, header, entries, per_line, mt, content_sha256, preface)
         with tempfile.TemporaryDirectory() as td:
             tf = Path(td) / 'doc.tex'
             tf.write_text(tex, encoding='utf-8')
@@ -139,9 +143,11 @@ def write_equations_pdf(pdf_path, title, header: dict, entries: list, content_sh
     return {'pdf': None, 'tex': None, 'max_terms_used': None, 'ok': False, 'error': last_err}
 
 
-def pdf_from_artifact(pdf_path, meta: dict, exprs: dict, per_line=3, max_terms=None):
-    """Convenience: build the PDF of an artifact given its meta dict (from save_equations) and the expressions."""
-    entries = [{'key': k, 'expr': exprs[k], 'label': v.get('label', ''), 'ref': v.get('ref', ''), 'note': v.get('note', '')}
+def pdf_from_artifact(pdf_path, meta: dict, exprs: dict, per_line=3, max_terms=None, lhs=None, preface=''):
+    """Convenience: build the PDF of an artifact given its meta dict (from save_equations) and the expressions.
+    lhs: optional {key: LaTeX left side}, typeset before entries whose form is not 'expr = 0'."""
+    entries = [{'key': k, 'expr': exprs[k], 'label': v.get('label', ''), 'ref': v.get('ref', ''), 'note': v.get('note', ''),
+                'form': v.get('form', ''), 'lhs': (lhs or {}).get(k, '')}
                for k, v in meta['equations'].items()]
     header = {'artifact': f"{meta['name']}.eq.json", 'kind': meta['kind'], 'producer': meta['producer']['module'],
               'git': str(meta['producer']['git'].get('commit')), 'created': meta['producer']['created'],
@@ -151,4 +157,4 @@ def pdf_from_artifact(pdf_path, meta: dict, exprs: dict, per_line=3, max_terms=N
     if meta.get('description'):
         header['description'] = meta['description']
     return write_equations_pdf(pdf_path, meta.get('title') or meta['name'], header, entries, meta['content_sha256'],
-                               per_line, max_terms)
+                               per_line, max_terms, preface=preface)

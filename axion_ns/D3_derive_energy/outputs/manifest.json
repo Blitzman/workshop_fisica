@@ -1,0 +1,164 @@
+{
+ "schema": "axion-manifest/1",
+ "module": "D3_derive_energy",
+ "producer": {
+  "module": "D3_derive_energy",
+  "script": null,
+  "git": {
+   "commit": "aa747ae",
+   "dirty": true
+  },
+  "created": "2026-12-15T11:17:09Z",
+  "env": {
+   "python": "3.14.10",
+   "platform": "Darwin x86_64",
+   "sympy": "1.14.0",
+   "mpmath": "1.4.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seconds": 92.4,
+ "inputs": [
+  {
+   "name": "background.eq.json",
+   "path": "D0_derive_action/outputs/background.eq.json",
+   "sha256": "51ca7bf4984bd84b4040c602c35c1c7f1cfc63ddd5f6dd5b08dc621a519272f3"
+  },
+  {
+   "name": "fullgr_linear.eq.json",
+   "path": "D2_derive_nonradial/outputs/fullgr_linear.eq.json",
+   "sha256": "165398414391dee7a939bd301bbb2187f3dd863cf9d89a4783120f1f0c695b8a"
+  }
+ ],
+ "artifacts": [
+  {
+   "path": "second_order_lagrangian.eq.json",
+   "sha256": "83e85fd52754edd3d7db39c40918406694bc171bd167f98f228225aa4d3253c7",
+   "bytes": 28876
+  },
+  {
+   "path": "second_order_lagrangian.pdf",
+   "sha256": "3757cf1d30fe64e5c8e273c90cd782ed10471497bf1642436f79fbe80af32d55",
+   "bytes": 254356
+  },
+  {
+   "path": "canonical_energy.eq.json",
+   "sha256": "eaf567df28ea65fd56102c7015b7d8375d5f5efa1665f1ac9d3a7e74582b63c9",
+   "bytes": 32796
+  },
+  {
+   "path": "canonical_energy.pdf",
+   "sha256": "deda1c17b334e9f6702e2c26363d05491deb27b8704a2e67f3ab777e0cab4524",
+   "bytes": 256969
+  }
+ ],
+ "summary": {
+  "n_ok": 20,
+  "n_fail": 0,
+  "n_descriptive": 0
+ },
+ "checks": [
+  {
+   "name": "fluid with comoving coordinates: n = n0 on the background",
+   "ok": true,
+   "note": "n - n0 = 0"
+  },
+  {
+   "name": "EL(T) = c * D2 KG",
+   "ok": true,
+   "note": "c = -4*pi*f_a*r**6*exp(Phi0(r) + lambda0(r))/(5*R**4)"
+  },
+  {
+   "name": "EL(W) = c * D2 FLUID_r",
+   "ok": true,
+   "note": "c = 4*pi*r**5*exp(Phi0(r))/(5*R**4)"
+  },
+  {
+   "name": "EL(calV) = c * D2 FLUID_th",
+   "ok": true,
+   "note": "c = -24*pi*r**4*exp(Phi0(r) + lambda0(r))/(5*R**4)"
+  },
+  {
+   "name": "EL(H0) = c * D2 Ett",
+   "ok": true,
+   "note": "c = r**6*exp(-Phi0(r) + lambda0(r))/(20*G*R**4)"
+  },
+  {
+   "name": "EL(H2) = c * D2 Err",
+   "ok": true,
+   "note": "c = r**6*exp(Phi0(r) - lambda0(r))/(20*G*R**4)"
+  },
+  {
+   "name": "EL(Htr) = c * D2 Etr",
+   "ok": true,
+   "note": "c = -r**7*exp(-Phi0(r) - lambda0(r))/(10*G*R**4)"
+  },
+  {
+   "name": "EL(K) = c * D2 Eang",
+   "ok": true,
+   "note": "c = r**4*exp(Phi0(r) + lambda0(r))/(20*G*R**4)"
+  },
+  {
+   "name": "gravity + polar term: EL(H0) = linearized sqrt(-g) G^{mu nu} (random point)",
+   "ok": true,
+   "note": "-7.07601857696 vs -7.07601857696"
+  },
+  {
+   "name": "control: without the polar term EL(H0) differs",
+   "ok": true,
+   "note": "1.11943 vs -7.07602"
+  },
+  {
+   "name": "gravity + polar term: EL(H2) = linearized sqrt(-g) G^{mu nu} (random point)",
+   "ok": true,
+   "note": "-2.94541485846 vs -2.94541485846"
+  },
+  {
+   "name": "control: without the polar term EL(H2) differs",
+   "ok": true,
+   "note": "1.96848 vs -2.94541"
+  },
+  {
+   "name": "gravity + polar term: EL(Htr) = linearized sqrt(-g) G^{mu nu} (random point)",
+   "ok": true,
+   "note": "-0.0228218505542 vs -0.0228218505542"
+  },
+  {
+   "name": "control: without the polar term EL(Htr) differs",
+   "ok": true,
+   "note": "-0.124561 vs -0.0228219"
+  },
+  {
+   "name": "energy conservation: d_t E + d_r F + sum q_t EL_q = 0 (two random points)",
+   "ok": true,
+   "note": "residual 0.00e+00"
+  },
+  {
+   "name": "fluid kinetic W_t*W_t = Thorne (1969) eq. (5)",
+   "ok": true,
+   "note": "difference 0"
+  },
+  {
+   "name": "fluid kinetic calV_t*calV_t = Thorne (1969) eq. (5)",
+   "ok": true,
+   "note": "difference 0"
+  },
+  {
+   "name": "no W_t*calV_t cross term",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "readable forms = raw coefficients (171 entries, definitions substituted back)",
+   "ok": true,
+   "note": "failures []"
+  },
+  {
+   "name": "control: the check rejects a wrong form (m* treated as constant in E/fluid/T*T)",
+   "ok": true,
+   "note": ""
+  }
+ ]
+}

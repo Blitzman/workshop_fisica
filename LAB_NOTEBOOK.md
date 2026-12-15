@@ -778,3 +778,77 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
     - Este número no mide la importancia dinámica de δθ: incluir δθ baja f un 9–10 % respecto de solo fondo.
     - El acoplamiento entra por el término de materia (n ∂m*/∂θ), no por la energía cinética del campo, que es pequeña porque $f_a^2$ ~ 4e-5 km² en unidades geométricas.
     - Para medir el peso de δθ en el modo haría falta incluir ese término de acoplamiento en la energía. No se ha hecho.
+
+## 13. Energía canónica de los modos (premisa, 2026-12-15; pendiente de revisión con José)
+
+- **Motivación.** La energía cinética del campo, $f_a^2|δθ|^2$, da un peso de 1e-6 a δθ, aunque incluir δθ baja f un 9–10 %. El acoplamiento actúa a través del término de materia: U(θ, n) = E0 (1 − g(θ)) (1 − n/n_c) da a segundo orden un término cruzado U_θn δθ δn con U_θn = E0 g1/n_c. Para medir el peso de cada parte en un modo hace falta la energía conservada del sistema acoplado.
+- **Premisa.**
+  - La energía de un modo es la energía canónica de segundo orden de la acción de D0, $S = \int \sqrt{-g}\,[-R/16\pi G + \tfrac12 (\partial a)^2 - V(a) - ε(n, a)]$, con las perturbaciones de métrica (Regge–Wheeler), el desplazamiento lagrangiano del fluido y δa = f_a δθ. Es la generalización de Friedman (1978) con el campo escalar y su acoplamiento.
+  - Se obtiene de la segunda variación de la acción. Su densidad se separa en cinco partes: fluido (cinética y compresión), campo (cinética, gradiente y masa), acoplamiento (U_θn δθ δn y los términos en q1 δθ′ y q2 δθ), métrica, y un flujo en la superficie.
+  - La parte métrica no es local ni invariante gauge por separado: solo la total tiene sentido. El reparto es una lectura dentro del gauge de Regge–Wheeler.
+- **Advertencia para los QNM.** Un modo cuasinormal crece hacia fuera en el exterior, así que su energía canónica total diverge. La energía se define en el interior más la cola del axión hasta r_m. La pérdida es el flujo de ondas gravitacionales a través de una esfera, y la ambigüedad es de orden |Im ω|/Re ω (1e-4 – 1e-3).
+- **Validación externa propuesta.** Balance de energía: τ = 2E/L_GW, con L_GW tomado de la amplitud de Zerilli, debe reproducir la Im ω publicada sin axión (Lindblom, Mendell e Ipser 1997, tabla I, la estrella del test LMI). Antes de usarlo hay que buscar si algún trabajo publica la energía canónica o el balance de un modo en relatividad general completa.
+- **Organización propuesta (pendiente de José).**
+  - Un módulo nuevo de derivación (D3), que escribe la densidad de energía y el flujo como artefacto `.eq.json` a partir de la acción.
+  - Un módulo numérico que evalúa esa energía en los modos de N3. Los módulos no se importan entre sí: copiaría la maquinaria de modos, como N3 hizo con N1.
+  - Los dos en etapa inicial.
+- **Hipótesis.** Sin axión, el balance τ = 2E/L_GW coincide con la Im ω del test LMI en ≤ 1e-3. Con axión, el término de acoplamiento es una fracción apreciable de la energía potencial de f, del orden del desplazamiento bg → dyn (~10 %).
+
+### 13.1 D3: lagrangiano de segundo orden (prototipo, 2026-12-15)
+
+- **Hipótesis.** El lagrangiano de segundo orden de la acción de D0 (l = 2, polar) tiene como ecuaciones de Euler–Lagrange las ecuaciones lineales de D2 (`fullgr_linear`), una a una con un factor de fondo.
+- **Construcción** (prototipo en el scratchpad, aún no es módulo):
+  - Serie truncada en η hasta η²: métrica de Regge–Wheeler, √(−g), g^{μν} y Γ.
+  - Gravedad con el lagrangiano ΓΓ de Landau–Lifshitz.
+  - Campo a = a0 + η f_a (r/R)^l δθ Y.
+  - Fluido con coordenadas lagrangianas (comóviles), como en Brown, CQG 10, 1579 (1993): n = F(φ) √(g e e)/√(−g). Comprueba n = n0 en el fondo.
+  - Integral angular analítica; forma cuadrática en (q, q_t, q_r) para los siete campos.
+- **Primer resultado: falla para H0, H2 y H_tr.** Las ecuaciones de K, δθ, W y V coincidían con D2, pero las de las tres componentes métricas no; un ajuste numérico con todas las ecuaciones de D2 deja residuos de 1e-3 a 7e-2.
+- **Causa.** La divergencia que el lagrangiano ΓΓ descarta no se anula en la esfera: su componente θ, √(−g) w^θ, contiene g^{φφ}Γ^θ_φφ ∝ cot θ y vale ∝ cos θ en los polos. El término [√(−g) w^θ]₀^π depende de los campos.
+  - Comprobado de forma independiente: añadiendo ese término, la variación del lagrangiano gravitatorio coincide con √(−g) G^{μν} linealizado (cociente 1 a precisión de máquina para H0, H2 y H_tr).
+- **Resultado: hipótesis confirmada.** Con el término de los polos, las siete ecuaciones coinciden con D2 (KG, FLUID_r, FLUID_th, Ett, Err, Etr, Eang), cada una con un único factor de fondo, p. ej. EL(H0) = r⁶ e^{λ−Φ}/(20 G R⁴) · Ett.
+  - BAR se cumple de forma idéntica (n sale de las etiquetas).
+  - El proceso tarda unos 35 s.
+
+### 13.2 Referencias clásicas revisadas (2026-12-15)
+
+- **Brown, CQG 10, 1579 (1993), gr-qc/9304026.** Acción del fluido perfecto relativista con coordenadas lagrangianas (etiquetas comóviles). Es la base de la parte de fluido del lagrangiano de D3 (n a partir de las etiquetas y la métrica). No trata modos ni da números.
+- **Friedman y Schutz, ApJ 221, 937 (1978).** Teoría lagrangiana newtoniana y energía canónica E_c.
+  - Desplazamientos triviales η (ec. 18–22): ∇·(ρη) = 0, η·∇s = 0, ρη^i = ε^{ijk}∇_j s ∇_k f, con (∂_t + £_v) f = 0. No cambian ninguna magnitud euleriana, pero sí E_c; por eso se restringe a desplazamientos canónicos.
+  - Para nuestro caso (estrella no rotante, v = 0): los triviales son independientes del tiempo, es decir de frecuencia cero. Un modo con ω ≠ 0 no contiene parte trivial, así que E_c de los modos de N3 no tiene esa ambigüedad. Hay que comprobarlo cuando se evalúe (la energía no debe cambiar al añadir un η estático).
+  - No da modelos ni números.
+- **Thorne, ApJ 158, 1 (1969), artículo III de la serie.**
+  - Usa el gauge de Regge–Wheeler y las variables W, V, K, H0, H1 (ec. 1a, 1b), las mismas que D2.
+  - Energía de pulsación (ec. 5): E_M = ½ ω² ∫₀^R (ρ + p) e^{(λ−ν)/2} [r⁻² W² + l(l+1) V²] dr, es decir la energía cinética del fluido en la velocidad máxima. Solo la parte de fluido.
+  - Amortiguamiento por balance de energía (ec. 13, 14, 17b): |τ_n| = 2π σ_n⁻¹ (E_M/E_W) en la resonancia de los modos de onda estacionaria. Lo compara con la anchura de la resonancia (17a) y con dδ/dω (17c).
+  - Tabla 2: modelos HW (ρ_c = 3e14 y 6e15 g cm⁻³) y V_γ (ρ_c = 5.15e14 y 3e15 g cm⁻³), con las EOS tabuladas de Hartle y Thorne (1968). Ejemplo: HW con ρ_c = 6e15, M = 0.682 M☉, 2M/R = 0.240; n = 0 tiene T = 0.3109 ms y τ = 0.19 ± 0.02 s.
+  - Las barras de τ son del 10–30 % (la dispersión entre los tres métodos).
+- **Lectura preliminar para la validación.**
+  - Thorne es el precedente directo del test τ = 2E/P y confirma que es un método publicado.
+  - Su tabla es un mal benchmark numérico: las barras son del 10–30 %, hace falta la EOS tabulada de Hartle y Thorne (1968), y su E_M ignora la energía del campo gravitatorio.
+  - Propuesta: comparar τ = 2E/P con la Im ω publicada de la estrella del test LMI (Lindblom, Mendell e Ipser 1997), que es exacta. Como segunda comprobación, la parte cinética de nuestra energía debe coincidir con la ec. 5 de Thorne.
+
+### 13.3 Módulo D3_derive_energy (etapa inicial, 2026-12-15)
+
+- **Qué es.** El prototipo de §13.1 pasado a módulo.
+- **Salidas.**
+  - `second_order_lagrangian.eq.json`: L2 por partes (grav, pole, field, fluid), como coeficientes de fondo de 81 monomios cuadráticos en (X, X_t, X_r).
+  - `canonical_energy.eq.json`: densidad de energía E = Σ ∂L2/∂X_t X_t − L2 (67 monomios) y flujo F = Σ ∂L2/∂X_r X_t (23 monomios).
+  - Cada monomio lleva su clasificación por familias (métrica, fluido, axión).
+- **Comprobaciones** (18, todas OK; el proceso tarda 73 s):
+  - n = n0 en el fondo.
+  - Las siete ecuaciones de Euler–Lagrange coinciden con D2.
+  - Término de los polos: con él, la gravedad da √(−g) G^{μν} linealizado; sin él, no (control).
+  - ∂_t E + ∂_r F + Σ X_t EL_X = 0 de forma idéntica.
+  - La energía cinética del fluido coincide exactamente con la ec. 5 de Thorne (1969).
+- **Acoplamiento fluido–axión en E.** Son tres monomios (W_r T, W T, calV T), todos ∝ n0 m*′ f_a: el término ∂²ε/∂n∂a δn δa = U_θn δθ δn esperado.
+- **Lo que no es validación externa.** La coincidencia con Thorne (ec. 5) es una identidad de la parte cinética; el amortiguamiento no está comprobado.
+- **Pendiente.**
+  - Evaluar E en los modos (N5) y hacer el balance τ = 2E/P con la estrella LMI.
+  - Comprobar que añadir un desplazamiento trivial estático no cambia E (Friedman y Schutz, §13.2).
+- **Formas legibles en los PDF** (2026-12-15).
+  - Abreviaturas: ε, p, (ε+p) = n0 ∂ε/∂n, c_s² (de dp/dn = c_s²(ε+p)/n0), p′, m*, m*′ y m*″. Se mantienen Φ0′, λ0′, a0′ y V(a0), sin usar ecuaciones de campo.
+  - Cada forma se comprueba sustituyendo de vuelta las definiciones (171 coeficientes); un control verifica que la comprobación detecta una forma errónea.
+  - Eliminar Φ0′ y n0′ con TOV alargaba los coeficientes; se descartó.
+  - El JSON guarda los coeficientes exactos.
+  - `common/pdf.py` acepta ahora entradas que no son ecuaciones (sin "= 0") y un párrafo previo; el resto de PDFs no cambia.
