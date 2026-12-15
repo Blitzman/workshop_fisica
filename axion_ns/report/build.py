@@ -30,6 +30,7 @@ MODULES = {
     'N2_modes_fullgr_noaxion': ('Polytrope modes without axion vs the literature (validation of the extended system)', ['D2_derive_nonradial', 'R_paper_refs']),
     'N3_modes_fullgr_axion': ('Modes with the axion and the dynamic metric (beyond Cowling)', ['D2_derive_nonradial', 'S1_star_background', 'R_paper_refs']),
     'N4_modes_radial': ('Radial modes with the condensate (full GR)', ['D0_derive_action', 'D1_derive_radial', 'S1_star_background', 'R_paper_refs']),
+    'N5_mode_energy': ('Mode energy and energy balance (LMI f-mode benchmark)', ['D0_derive_action', 'D2_derive_nonradial', 'D3_derive_energy', 'S1_star_background', 'R_paper_refs']),
     'T_toy_model': ('Toy-model numerics (Paper I Fig. 3, branches)', ['D1_derive_radial']),
 }
 

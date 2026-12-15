@@ -1,0 +1,98 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,adjustbox,xcolor,fancyhdr,hyperref}
+\usepackage[margin=16mm]{geometry}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small symplectic\_energy.eq.json}\fancyhead[R]{\small sha256 57b8d0a14605637b}\fancyfoot[C]{\small\thepage}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\begin{document}
+{\Large\bfseries Surface term of the symplectic energy of polar l = 2 perturbations}\par
+\smallskip
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}\textbf{artifact} & symplectic\_energy.eq.json\\\textbf{kind} & derived\\\textbf{producer} & D3\_derive\_energy\\\textbf{git} & b93d4be\\\textbf{created} & 2026-12-15T12:09:26Z\\\textbf{content sha256} & 57b8d0a14605637b85e1e26a8c69e576...\\\textbf{description} & s = 1/2 sum\_X X dL2/dX\_r (keys "surface:part/m"). Symplectic energy density E\_s = E + d\_r s and flux F\_s = F - d\_t s (E, F: canonical\_energy), so d\_t E\_s + d\_r F\_s = 0 on solutions. Identically, E\_s = 1/2 sum\_X (X\_t dL2/dX\_t - X d\_t dL2/dX\_t) - 1/2 sum\_X X EL\_X: on solutions the symplectic form, without the total derivative - d\_r s that the Noether density E contains (checks). For a complex mode with growth e\textasciicircum{}\{2 Im(w) t\} of quadratic quantities: E\_s(<r) = E(<r) + s(r) - s(r0), F\_s = F - 2 Im(w) s, quadratic forms evaluated as sum c Re(conj(x) y). Fields (real, functions of t and r): H0, Htr, H2, K, W, calV, T with g\_tt = e\textasciicircum{}\{2Phi0\}(1 + H0 rY), g\_tr = r Htr rY, g\_rr = -e\textasciicircum{}\{2lambda0\}(1 - H2 rY), g\_AB = -r\textasciicircum{}2(1 - K rY) Omega\_AB, a = a0 + f\_a T rY, xi\textasciicircum{}r = e\textasciicircum{}\{-lambda0\} W/r rY, xi\textasciicircum{}theta = -calV/r\textasciicircum{}2 d\_theta rY, rY = (r/R)\textasciicircum{}2 P\_2(cos theta). For e\textasciicircum{}\{-i w t\} modes Htr = -i w H1 and T = delta theta (D2 convention). Key "part/m": coefficient (function of r) of the monomial m (products of X, X\_t, X\_r), after the angular integral (Int P\_2\textasciicircum{}2 dOmega = 4 pi/5). Signature (+,-,-,-), G explicit.\\\end{tabular}
+\par\medskip\hrule\medskip
+
+\textit{Generated from the JSON artifact; do not retype equations from this file. Each expression is the left side of an equation ``$= 0$'' unless stated otherwise.}\par
+
+\medskip\par\noindent{\small Display form (the JSON artifact holds the raw coefficients): $\epsilon$, $p$, $(\epsilon+p) = n_0\,\partial\epsilon/\partial n$, $c_s^2$ from $dp/dn = c_s^2(\epsilon+p)/n_0$, $p' = dp/dr$, $m^*$, $m^{*\prime}$, $m^{*\prime\prime}$ = $m^*(a_0)$ and its derivatives; no field equation is used. Each form was checked to equal the raw coefficient. $c[\dot X\,Y']$ is the coefficient of $\partial_t X\,\partial_r Y$.}\par
+
+\bigskip\par\noindent\textbf{surface:grav/H0\_t*Htr}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_0}\,H_{tr}\right]\;=\;- \frac{r^{7} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{80 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/Htr\_t*H0}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_{tr}}\,H_0\right]\;=\;\frac{r^{7} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{80 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/H0\_r*K}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0'\,K\right]\;=\;- \frac{r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/K\_r*H0}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K'\,H_0\right]\;=\;- \frac{r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/H0*H0}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_0\right]\;=\;- \frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/H0*H2}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,H_2\right]\;=\;\frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/H0*K}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,K\right]\;=\;- \frac{r^{5} \left(r \frac{d}{d r} \Phi_{0}{\left(r \right)} + 7\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/Htr\_t*H2}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_{tr}}\,H_2\right]\;=\;\frac{r^{7} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{80 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/Htr\_t*K}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_{tr}}\,K\right]\;=\;\frac{r^{7} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/H2\_t*Htr}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{H_2}\,H_{tr}\right]\;=\;- \frac{r^{7} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{80 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/K\_t*Htr}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[\dot{K}\,H_{tr}\right]\;=\;\frac{r^{7} e^{- \Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/K\_r*K}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K'\,K\right]\;=\;\frac{r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/H2*K}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,K\right]\;=\;- \frac{r^{5} \left(r \frac{d}{d r} \Phi_{0}{\left(r \right)} + 1\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{40 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:grav/K*K}\quad surface term s, part grav\par
+{\small\textit{note:} metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K\,K\right]\;=\;\frac{r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{20 G R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:field/T\_r*T}\quad surface term s, part field\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T'\,T\right]\;=\;- \frac{2 \pi f_{a}^{2} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:field/H0*T}\quad surface term s, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,T\right]\;=\;- \frac{\pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:field/H2*T}\quad surface term s, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,T\right]\;=\;- \frac{\pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:field/K*T}\quad surface term s, part field\par
+{\small\textit{note:} axion-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K\,T\right]\;=\;\frac{2 \pi f_{a} r^{6} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}} \frac{d}{d r} a_{0}{\left(r \right)}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:field/T*T}\quad surface term s, part field\par
+{\small\textit{note:} axion}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[T\,T\right]\;=\;- \frac{4 \pi f_{a}^{2} r^{5} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:fluid/W\_r*W}\quad surface term s, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W'\,W\right]\;=\;- \frac{2 \pi (\epsilon+p) c^{2}_{s} r^{4} e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:fluid/H0*W}\quad surface term s, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_0\,W\right]\;=\;\frac{\pi (\epsilon+p) r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:fluid/H2*W}\quad surface term s, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[H_2\,W\right]\;=\;\frac{\pi (\epsilon+p) c^{2}_{s} r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:fluid/K*W}\quad surface term s, part fluid\par
+{\small\textit{note:} fluid-metric}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[K\,W\right]\;=\;\frac{2 \pi (\epsilon+p) c^{2}_{s} r^{5} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:fluid/W*W}\quad surface term s, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W\,W\right]\;=\;- \frac{2 \pi r^{3} \left(3 (\epsilon+p) \left(c^{2}_{s}\right)^{2} + (\epsilon+p) c^{2}_{s} r \frac{d}{d r} \lambda_{0}{\left(r \right)} + 2 (\epsilon+p) c^{2}_{s} + c^{2}_{s} p' r + p' r\right) e^{\Phi_{0}{\left(r \right)}} e^{- \lambda_{0}{\left(r \right)}}}{5 R^{4} c^{2}_{s}}$}\par
+\bigskip\par\noindent\textbf{surface:fluid/W*calV}\quad surface term s, part fluid\par
+{\small\textit{note:} fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W\,\mathcal{V}\right]\;=\;- \frac{12 \pi (\epsilon+p) r^{3} \left(c^{2}_{s} + 2\right) e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\bigskip\par\noindent\textbf{surface:fluid/W*T}\quad surface term s, part fluid\par
+{\small\textit{note:} axion-fluid}\par
+\noindent\adjustbox{max width=\textwidth}{$\displaystyle c\left[W\,T\right]\;=\;\frac{2 \pi f_{a} m^{*\prime} r^{5} n_{0}{\left(r \right)} e^{\Phi_{0}{\left(r \right)}}}{5 R^{4}}$}\par
+\end{document}

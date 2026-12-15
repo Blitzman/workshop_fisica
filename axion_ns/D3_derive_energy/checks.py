@@ -133,3 +133,25 @@ def thorne_check(E):
         out.append((f'fluid kinetic {key} = Thorne (1969) eq. (5)', d == 0, f'difference {d}'))
     out.append(('no W_t*calV_t cross term', 'W_t*calV_t' not in Ef and 'calV_t*W_t' not in Ef, ''))
     return out
+
+
+def symplectic_check(Q, E, Sf):
+    """E + d_r s = 1/2 sum_q (q_t P_t - q d_t P_t) - 1/2 sum_q q EL_q identically (P_t = dL2/dq_t; time domain, arbitrary
+    fields), with two deliberate mutations of s that the comparison must reject (s -> 0; s with its largest grav monomial dropped)."""
+    q = DV.q
+    L2 = sum((DV.as_expr(Q[p]) for p in DV.PARTS), sp.S(0))
+    Ee = sum((DV.as_expr(E[p]) for p in DV.PARTS), sp.S(0))
+    Pt = {nm: sp.diff(L2, sp.diff(q[nm], t)) for nm in DV.FIELDS}
+    rhs = sum((sp.diff(q[nm], t) * Pt[nm] - q[nm] * sp.diff(Pt[nm], t) - q[nm] * _EL(L2, q[nm])) for nm in DV.FIELDS) / 2
+
+    def resid(S_):
+        se = sum((DV.as_expr(S_[p]) for p in DV.PARTS), sp.S(0))
+        return Ee + sp.diff(se, r) - rhs
+
+    ok = all(_num_equal(resid(Sf), sp.S(0), seed=sd, tol=1e-9)[0] for sd in (11, 12))
+    big = max(Sf['grav'], key=lambda k: sp.count_ops(Sf['grav'][k]))
+    m1 = {p: {} for p in DV.PARTS}
+    m2 = {p: ({k: v for k, v in Sf[p].items() if k != big} if p == 'grav' else Sf[p]) for p in DV.PARTS}
+    rej = [not _num_equal(resid(m), sp.S(0), seed=13, tol=1e-9)[0] for m in (m1, m2)]
+    return [('symplectic energy: E + d_r s = 1/2 sum (q_t P_t - q d_t P_t) - 1/2 sum q EL_q (two random points)', ok, ''),
+            (f'controls: the comparison rejects s = 0 and s without grav/{big}', all(rej), f'rejected {rej}')]

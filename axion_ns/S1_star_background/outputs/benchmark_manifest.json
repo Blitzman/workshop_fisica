@@ -1,0 +1,60 @@
+{
+ "schema": "axion-manifest/1",
+ "module": "S1_star_background_benchmark",
+ "producer": {
+  "module": "S1_star_background_benchmark",
+  "script": null,
+  "git": {
+   "commit": "b93d4be",
+   "dirty": true
+  },
+  "created": "2026-12-15T11:34:36Z",
+  "env": {
+   "python": "3.14.10",
+   "platform": "Darwin x86_64",
+   "sympy": "1.14.0",
+   "mpmath": "1.4.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seconds": 1.7,
+ "inputs": [],
+ "artifacts": [
+  {
+   "path": "eos_polytrope_kappa133460.csv",
+   "sha256": "4663ad10c27367dcc9c291b28c8f74ac08651cc3ba59fa6718c2b0fcd86becaf",
+   "bytes": 251925
+  },
+  {
+   "path": "star_lmi.csv",
+   "sha256": "d18330cb441b8e7f8567c9fed3f446e5670d601a81197fccf2ce4ef2bb3919b3",
+   "bytes": 598786
+  }
+ ],
+ "summary": {
+  "n_ok": 2,
+  "n_fail": 0,
+  "n_descriptive": 0
+ },
+ "checks": [
+  {
+   "name": "LMI (1997) polytrope: M = 1.400000 M_sun, R = 14.4488 km (paper: 1.4, 14.45 km)",
+   "ok": true,
+   "note": "p_c = 45.36531768 MeV/fm^3"
+  },
+  {
+   "name": "Tabla de estado: la spline reproduce la solución dentro de 1e-05 (error 2.7e-11)",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "extra": {
+  "star_lmi": {
+   "p0_MeV_fm3": 45.36531767659619,
+   "M_msun": 1.4000000000023558,
+   "R_km": 14.448833884423399
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "axion-table/1",
+ "name": "lmi_profile",
+ "title": "lmi_profile",
+ "n_rows": 6148,
+ "columns": [
+  {
+   "name": "r_km",
+   "dtype": "float64",
+   "unit": "km",
+   "description": "radius"
+  },
+  {
+   "name": "Es_in",
+   "dtype": "float64",
+   "unit": "arb",
+   "description": "symplectic energy E_s(<r) from r0 = 1e-3 km (D3), angle-integrated"
+  },
+  {
+   "name": "Fs_minus_F0",
+   "dtype": "float64",
+   "unit": "arb",
+   "description": "symplectic flux F_s(r) - F_s(r0)"
+  },
+  {
+   "name": "tau_ratio_sympl",
+   "dtype": "float64",
+   "unit": "1",
+   "description": "2 E_s(<r) |Im w| / (F_s(r) - F_s(r0)); 1 if the balance holds (0 where undefined)"
+  },
+  {
+   "name": "E_noether_in",
+   "dtype": "float64",
+   "unit": "arb",
+   "description": "Noether energy E(<r) (D3 canonical_energy)"
+  },
+  {
+   "name": "tau_ratio_noether",
+   "dtype": "float64",
+   "unit": "1",
+   "description": "2 E(<r) |Im w| / (F(r) - F(r0))"
+  }
+ ],
+ "parameters": {
+  "mode_w_sqrtMR3": [
+   1.2015958238944706,
+   -0.0003944207136645173
+  ]
+ },
+ "producer": {
+  "module": "N5_mode_energy",
+  "script": "run.py",
+  "git": {
+   "commit": "b93d4be",
+   "dirty": true
+  },
+  "created": "2026-12-15T12:13:34Z",
+  "env": {
+   "python": "3.14.10",
+   "platform": "Darwin x86_64",
+   "sympy": "1.14.0",
+   "mpmath": "1.4.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "inputs": [],
+ "csv_sha256": "be86596e23d5fee5c4620b0d9600ae8a2dd57eb1af02d8b6e921b8fae43187c2"
+}

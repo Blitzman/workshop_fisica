@@ -1,0 +1,46 @@
+# N5_mode_energy: energy of a mode and its energy balance (polar l = 2)
+
+**Stage: initial** (new line of work, premise in `LAB_NOTEBOOK.md` §13–14). Set by José; see the root `AGENTS.md`, Module Stages.
+
+## Run
+```bash
+python -m S1_star_background.run --benchmark   # once: the LMI (1997) polytrope star (S1 outputs star_lmi, eos_polytrope_kappa133460)
+python -m N5_mode_energy.run                   # from axion_ns/ (about 80 s, of which 75 s is symbolic preparation)
+```
+Outputs go to `N5_mode_energy/outputs/` (override with `--out`). Upstream artifacts are read from the sibling `outputs/` folders
+(override with the `--*-dir` options).
+
+## Contract
+Reads:
+- D0 `background`: the background equations. They give the higher background derivatives (third derivative of Phi0, second of lambda0, n0 and theta0) numerically.
+- D2 `fullgr_extended`: the mode system, H0 and V algebraic.
+- D3 `canonical_energy` and `symplectic_energy`.
+- S1 `eos_polytrope_kappa133460.csv` and `star_lmi.csv`.
+- R `literature_modes.ref.json` (LMI97).
+
+| artifact | content |
+|---|---|
+| `lmi_balance.json` | the l = 2 f-mode of the LMI star; tau_bal = 2 E(<R)/(F(R) - F(r0)) for the symplectic and the Noether energy against 1/\|Im w\| and LMI's published value; the symplectic energy split by part and by field family; fluid kinetic fraction; where the local symplectic density is negative; checks |
+| `lmi_profile.csv` | r, E_s(<r), F_s(r) - F_s(r0), 2 E_s(<r) \|Im w\|/(F_s(r) - F_s(r0)), the Noether E(<r) and its ratio |
+
+**Method.**
+- Eigenfunctions come from N3's solver, copied into `modes.py`, `tables.py`, `systems.py` and `background.py` (modules never import each other). N3 is untouched; the copy has no Numba path.
+- Field map to D3: Htr = -i w H1, H2 = H0, calV = V, T = delta theta.
+- H0 and V come from D2's algebraic relations. Their r-derivatives are symbolic, with y' from the mode system; nothing is differentiated numerically.
+- The energy also needs d c_s^2/dp (D3 contains n0''). For the polytrope it is exactly 1/eps. For tabulated EOS it is not provided yet.
+- Quadratic forms of the complex mode are evaluated as sum c Re(conj(x) y): the form on Re X plus the form on Im X.
+- Quadratic quantities grow as e^{2 Im(w) t}, so 2 Im(w) E(<r) + F(r) - F(r0) = 0. The symplectic pair is E_s(<r) = E(<r) + s(r) - s(r0) and F_s = F - 2 Im(w) s.
+
+**Checks (in the manifest).**
+- The mode matches LMI Table I.
+- The table follows the polytrope relation.
+- Symplectic balance at R: tau equals 1/|Im w| to within 1e-3.
+- tau against LMI's published value, within 2 %.
+- Symplectic balance for r >= 0.2 R, within 1e-3.
+- E_s(<R) > 0.
+- Noether balance, within 1e-3.
+
+Caveats:
+- The Noether energy E(<R) is negative (about -20 E_s) because of the surface term -d_r s. It obeys the balance but is not the mode's energy (notebook §14).
+- The local symplectic density is not required to be positive. On the LMI f-mode it is negative in the outer 0.6 % of the radius.
+- The split by part and family is a reading in Regge-Wheeler gauge; only the total is gauge invariant.

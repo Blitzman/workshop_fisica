@@ -5,10 +5,10 @@
   "module": "D3_derive_energy",
   "script": null,
   "git": {
-   "commit": "aa747ae",
+   "commit": "b93d4be",
    "dirty": true
   },
-  "created": "2026-12-15T11:17:09Z",
+  "created": "2026-12-15T12:09:26Z",
   "env": {
    "python": "3.14.10",
    "platform": "Darwin x86_64",
@@ -19,7 +19,7 @@
    "matplotlib": "3.11.2"
   }
  },
- "seconds": 92.4,
+ "seconds": 100.5,
  "inputs": [
   {
    "name": "background.eq.json",
@@ -35,27 +35,37 @@
  "artifacts": [
   {
    "path": "second_order_lagrangian.eq.json",
-   "sha256": "83e85fd52754edd3d7db39c40918406694bc171bd167f98f228225aa4d3253c7",
-   "bytes": 28876
+   "sha256": "52062ffde179f2fd30e35696041b4bd64a70b3043e672a26f027e40d772ab804",
+   "bytes": 29079
   },
   {
    "path": "second_order_lagrangian.pdf",
-   "sha256": "3757cf1d30fe64e5c8e273c90cd782ed10471497bf1642436f79fbe80af32d55",
-   "bytes": 254356
+   "sha256": "df3141aa35d24f6dbe07322979cd118fa702b5a8d136f9c4dbbf70159468c1ce",
+   "bytes": 254354
   },
   {
    "path": "canonical_energy.eq.json",
-   "sha256": "eaf567df28ea65fd56102c7015b7d8375d5f5efa1665f1ac9d3a7e74582b63c9",
-   "bytes": 32796
+   "sha256": "0a953eb88d764313e48c87e650faceb66baabc922e3da5ba7ec5a05d81bb3644",
+   "bytes": 32999
   },
   {
    "path": "canonical_energy.pdf",
-   "sha256": "deda1c17b334e9f6702e2c26363d05491deb27b8704a2e67f3ab777e0cab4524",
-   "bytes": 256969
+   "sha256": "bb5ddc18220f9ef298b6b2c7f8477b359cf504e4b885be06d07155b8fb16f4a0",
+   "bytes": 256964
+  },
+  {
+   "path": "symplectic_energy.eq.json",
+   "sha256": "0d3d1c2c10c4cb2afde6f4b340a81169d09290902628a3c0b2e79b2e55f286a7",
+   "bytes": 11449
+  },
+  {
+   "path": "symplectic_energy.pdf",
+   "sha256": "692f76302f1f42782ebadc0a5e34419d4a52bd7992e1479f89b15d14375f4d7c",
+   "bytes": 238366
   }
  ],
  "summary": {
-  "n_ok": 20,
+  "n_ok": 22,
   "n_fail": 0,
   "n_descriptive": 0
  },
@@ -103,37 +113,47 @@
   {
    "name": "gravity + polar term: EL(H0) = linearized sqrt(-g) G^{mu nu} (random point)",
    "ok": true,
-   "note": "-7.07601857696 vs -7.07601857696"
+   "note": "-15.3010675652 vs -15.3010675652"
   },
   {
    "name": "control: without the polar term EL(H0) differs",
    "ok": true,
-   "note": "1.11943 vs -7.07602"
+   "note": "-5.90194 vs -15.3011"
   },
   {
    "name": "gravity + polar term: EL(H2) = linearized sqrt(-g) G^{mu nu} (random point)",
    "ok": true,
-   "note": "-2.94541485846 vs -2.94541485846"
+   "note": "-3.37255014862 vs -3.37255014862"
   },
   {
    "name": "control: without the polar term EL(H2) differs",
    "ok": true,
-   "note": "1.96848 vs -2.94541"
+   "note": "2.1631 vs -3.37255"
   },
   {
    "name": "gravity + polar term: EL(Htr) = linearized sqrt(-g) G^{mu nu} (random point)",
    "ok": true,
-   "note": "-0.0228218505542 vs -0.0228218505542"
+   "note": "-0.0115574467614 vs -0.0115574467614"
   },
   {
    "name": "control: without the polar term EL(Htr) differs",
    "ok": true,
-   "note": "-0.124561 vs -0.0228219"
+   "note": "-0.125282 vs -0.0115574"
   },
   {
    "name": "energy conservation: d_t E + d_r F + sum q_t EL_q = 0 (two random points)",
    "ok": true,
    "note": "residual 0.00e+00"
+  },
+  {
+   "name": "symplectic energy: E + d_r s = 1/2 sum (q_t P_t - q d_t P_t) - 1/2 sum q EL_q (two random points)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "controls: the comparison rejects s = 0 and s without grav/H0*K",
+   "ok": true,
+   "note": "rejected [True, True]"
   },
   {
    "name": "fluid kinetic W_t*W_t = Thorne (1969) eq. (5)",
@@ -151,7 +171,7 @@
    "note": ""
   },
   {
-   "name": "readable forms = raw coefficients (171 entries, definitions substituted back)",
+   "name": "readable forms = raw coefficients (197 entries, definitions substituted back)",
    "ok": true,
    "note": "failures []"
   },

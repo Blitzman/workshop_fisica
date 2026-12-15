@@ -1,0 +1,52 @@
+{
+ "schema": "axion-table/1",
+ "name": "eos_polytrope_kappa133460",
+ "title": "Equation of state polytrope_kappa133460",
+ "n_rows": 4000,
+ "columns": [
+  {
+   "name": "n_fm3",
+   "dtype": "float64",
+   "unit": "fm^-3",
+   "description": "baryon number density"
+  },
+  {
+   "name": "eps_MeV_fm3",
+   "dtype": "float64",
+   "unit": "MeV fm^-3",
+   "description": "total energy density"
+  },
+  {
+   "name": "p_MeV_fm3",
+   "dtype": "float64",
+   "unit": "MeV fm^-3",
+   "description": "pressure"
+  }
+ ],
+ "parameters": {
+  "name": "polytrope_kappa133460",
+  "source": "p = kappa eps^2, kappa = 133460 cgs (kappa / G = 199.961 km^2)",
+  "p_min_MeV_fm3": 1e-16,
+  "note": "monotonic-in-p rows; consumers rebuild CubicSpline(ln p, ln eps), (ln p, ln n) exactly as eos_table.TableEOS does"
+ },
+ "producer": {
+  "module": "S1_star_background",
+  "script": "run.py",
+  "git": {
+   "commit": "b93d4be",
+   "dirty": true
+  },
+  "created": "2026-12-15T11:34:35Z",
+  "env": {
+   "python": "3.14.10",
+   "platform": "Darwin x86_64",
+   "sympy": "1.14.0",
+   "mpmath": "1.4.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "inputs": [],
+ "csv_sha256": "4663ad10c27367dcc9c291b28c8f74ac08651cc3ba59fa6718c2b0fcd86becaf"
+}

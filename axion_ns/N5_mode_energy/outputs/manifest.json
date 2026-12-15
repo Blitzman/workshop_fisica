@@ -1,0 +1,114 @@
+{
+ "schema": "axion-manifest/1",
+ "module": "N5_mode_energy",
+ "producer": {
+  "module": "N5_mode_energy",
+  "script": null,
+  "git": {
+   "commit": "b93d4be",
+   "dirty": true
+  },
+  "created": "2026-12-15T12:13:34Z",
+  "env": {
+   "python": "3.14.10",
+   "platform": "Darwin x86_64",
+   "sympy": "1.14.0",
+   "mpmath": "1.4.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seconds": 76.7,
+ "inputs": [
+  {
+   "name": "background.eq.json",
+   "path": "D0_derive_action/outputs/background.eq.json",
+   "sha256": "51ca7bf4984bd84b4040c602c35c1c7f1cfc63ddd5f6dd5b08dc621a519272f3"
+  },
+  {
+   "name": "fullgr_extended.eq.json",
+   "path": "D2_derive_nonradial/outputs/fullgr_extended.eq.json",
+   "sha256": "646f3ffebc06a76317eeb25e8229dad7bb9101a39897496079ed5374f301abe8"
+  },
+  {
+   "name": "canonical_energy.eq.json",
+   "path": "D3_derive_energy/outputs/canonical_energy.eq.json",
+   "sha256": "af662f682331cfe695102b8ad7aeaefb2b4e1ab134d6cbd8689e6128c0a6d093"
+  },
+  {
+   "name": "eos_polytrope_kappa133460.csv",
+   "path": "S1_star_background/outputs/eos_polytrope_kappa133460.csv",
+   "sha256": "4663ad10c27367dcc9c291b28c8f74ac08651cc3ba59fa6718c2b0fcd86becaf"
+  },
+  {
+   "name": "star_lmi.csv",
+   "path": "S1_star_background/outputs/star_lmi.csv",
+   "sha256": "d18330cb441b8e7f8567c9fed3f446e5670d601a81197fccf2ce4ef2bb3919b3"
+  },
+  {
+   "name": "literature_modes.ref.json",
+   "path": "R_paper_refs/outputs/literature_modes.ref.json",
+   "sha256": "db2d71796683a0da4913c8a191131972e045635ecac417b170868ce79fc46f9f"
+  },
+  {
+   "name": "symplectic_energy.eq.json",
+   "path": "D3_derive_energy/outputs/symplectic_energy.eq.json",
+   "sha256": "57b8d0a14605637b85e1e26a8c69e57653eb2e04f9fd42c62ed417e58ea24676"
+  }
+ ],
+ "artifacts": [
+  {
+   "path": "lmi_balance.json",
+   "sha256": "9a9871059120297f156a61504393e035046560cdf399986f7373545a473a6ee1",
+   "bytes": 2442
+  },
+  {
+   "path": "lmi_profile.csv",
+   "sha256": "be86596e23d5fee5c4620b0d9600ae8a2dd57eb1af02d8b6e921b8fae43187c2",
+   "bytes": 767549
+  }
+ ],
+ "summary": {
+  "n_ok": 7,
+  "n_fail": 0,
+  "n_descriptive": 0
+ },
+ "checks": [
+  {
+   "name": "mode = LMI Table I: w = 1.201596, |Im| 3.9442e-04 (5e-5 in Re, 2 % in Im)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "polytrope: c_s^2 = 2 p / eps on the table (so d c_s^2/dp = 1/eps), max relative deviation 4.0e-13",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "symplectic: tau_bal(R) = 2 E_s(<R) / F_s(R) = 9.684722e+04 km vs 1/|Im w| = 9.684647e+04 km (ratio 1.000008; 1e-3)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "symplectic: tau_bal(R) vs LMI published 1/|Im w| = 9.670444e+04 km (ratio 1.0015; 2 %)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "symplectic: balance inside the star, max |tau_bal(r) |Im w| - 1| = 1.24e-05 for r >= 0.2 R (1e-3)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "symplectic energy positive: E_s(<R) = 1.044802e-10 > 0 (normalisation arbitrary)",
+   "ok": true,
+   "note": "E_s(<r) is largest at r = 0.9943 R, 5.6e-04 above E_s(<R)"
+  },
+  {
+   "name": "Noether (same mode): tau_bal(R) ratio 1.000000, inside max deviation 6.20e-07 (1e-3); E(<R) / E_s(<R) = -19.957 (the surface term, not checked)",
+   "ok": true,
+   "note": ""
+  }
+ ]
+}

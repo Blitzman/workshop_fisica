@@ -4,6 +4,7 @@ Reads : D0 outputs/background.eq.json        (background rules, for the comparis
         D2 outputs/fullgr_linear.eq.json     (linear equations; the Euler-Lagrange equations of L2 must reproduce them)
 Writes: outputs/second_order_lagrangian.eq.json   L2 of the action of D0, polar l = 2, by part (grav, pole, field, fluid)
         outputs/canonical_energy.eq.json          energy density E and flux F (d_t E + d_r F = 0), by part
+        outputs/symplectic_energy.eq.json         surface term s: symplectic energy E_s = E + d_r s, flux F_s = F - d_t s
         outputs/manifest.json
 The derivation itself reads nothing; D0 and D2 are read only by the checks.
 """
@@ -72,17 +73,19 @@ def main(argv=None):
     E, F = {}, {}
     for p in DV.PARTS:
         E[p], F[p] = DV.canonical_energy(Q[p])
+    Sf = {p: DV.surface_term(Q[p]) for p in DV.PARTS}
     print(f'  monomials: L2 {sum(map(len, Q.values()))}, E {sum(map(len, E.values()))}, F {sum(map(len, F.values()))}'
-          f'  ({tm.seconds()} s)', flush=True)
+          f', s {sum(map(len, Sf.values()))}  ({tm.seconds()} s)', flush=True)
 
     res = report('D3: segundo orden de la acción y energía canónica',
                  C.background_check(n_bg) + C.d2_checks(Q, FL.eq, B.eq) + C.pole_checks(Q)
-                 + C.conservation_check(Q, E, F) + C.thorne_check(E))
+                 + C.conservation_check(Q, E, F) + C.symplectic_check(Q, E, Sf) + C.thorne_check(E))
     # readable forms for the PDFs, each checked against the raw coefficient by substituting the definitions back
     print('  readable forms for the PDFs ...', flush=True)
     raw = {**{f'L/{p}/{k}': c for p in DV.PARTS for k, c in Q[p].items()},
            **{f'E/{p}/{k}': c for p in DV.PARTS for k, c in E[p].items()},
-           **{f'F/{p}/{k}': c for p in DV.PARTS for k, c in F[p].items()}}
+           **{f'F/{p}/{k}': c for p in DV.PARTS for k, c in F[p].items()},
+           **{f'S/{p}/{k}': c for p in DV.PARTS for k, c in Sf[p].items()}}
     shown = {k: DS.readable(c) for k, c in raw.items()}
     bad = [k for k in raw if not DS.check(raw[k], shown[k])]
     k0 = 'E/fluid/T*T'
@@ -92,12 +95,22 @@ def main(argv=None):
          not DS.check(raw[k0], sp.S(0)), '')])
     checks = [{'name': n_, 'ok': ok} for n_, ok, _ in res]
     arts = []
-    pre = {'second_order_lagrangian': 'L', 'canonical_energy': 'E'}
+    pre = {'second_order_lagrangian': 'L', 'canonical_energy': 'E', 'symplectic_energy': 'S'}
     for name, D, title, what in [
             ('second_order_lagrangian', {p: Q[p] for p in DV.PARTS},
              'Second-order Lagrangian of polar l = 2 perturbations, from the action', 'L2'),
-            ('canonical_energy', None, 'Canonical energy density and flux of polar l = 2 perturbations', None)]:
-        if D is None:
+            ('canonical_energy', None, 'Canonical energy density and flux of polar l = 2 perturbations', None),
+            ('symplectic_energy', {p: Sf[p] for p in DV.PARTS}, 'Surface term of the symplectic energy of polar l = 2 perturbations',
+             'surface term s')]:
+        if name == 'symplectic_energy':
+            ent = {'surface:' + k: v for k, v in _entries(D, what).items()}
+            desc = ('s = 1/2 sum_X X dL2/dX_r (keys "surface:part/m"). Symplectic energy density E_s = E + d_r s and flux '
+                    'F_s = F - d_t s (E, F: canonical_energy), so d_t E_s + d_r F_s = 0 on solutions. Identically, '
+                    'E_s = 1/2 sum_X (X_t dL2/dX_t - X d_t dL2/dX_t) - 1/2 sum_X X EL_X: on solutions the symplectic form, '
+                    'without the total derivative - d_r s that the Noether density E contains (checks). For a complex mode with '
+                    'growth e^{2 Im(w) t} of quadratic quantities: E_s(<r) = E(<r) + s(r) - s(r0), F_s = F - 2 Im(w) s, '
+                    'quadratic forms evaluated as sum c Re(conj(x) y). ' + CONV)
+        elif D is None:
             ent = {**_entries(E, 'energy density E'), **{'flux:' + k: v for k, v in _entries(F, 'flux F').items()}}
             desc = ('E = sum_X dL2/dX_t X_t - L2 (keys "part/m"), F = sum_X dL2/dX_r X_t (keys "flux:part/m"), with '
                     'd_t E + d_r F = 0 on solutions. For a complex mode X the conserved real quantity is E[Re X] + E[Im X] '
@@ -111,7 +124,9 @@ def main(argv=None):
         arts.append(out / f'{name}.eq.json')
         if not args.no_pdf:
             def disp(k):
-                return shown[f'F/{k[5:]}'] if k.startswith('flux:') else shown[f'{pre[name]}/{k}']
+                if k.startswith('flux:'):
+                    return shown[f'F/{k[5:]}']
+                return shown[f'S/{k[8:]}'] if k.startswith('surface:') else shown[f'{pre[name]}/{k}']
             pr = pdf_from_artifact(out / f'{name}.pdf', meta, {k: disp(k) for k in ent}, per_line=2, max_terms=30,
                                    lhs={k: _lhs(k) for k in ent}, preface=DISPLAY_NOTE)
             print(f'  pdf {name}: ok={pr["ok"]}', flush=True)

@@ -256,6 +256,21 @@ def canonical_energy(Q):
     return E, F
 
 
+def surface_term(Q):
+    """s = 1/2 sum_q q dL/dq_r, as {monomial: coefficient}. With it the symplectic energy and flux are
+    E_s = E + d_r s and F_s = F - d_t s (so d_t E_s + d_r F_s = d_t E + d_r F = 0 on solutions), and identically
+    E_s = 1/2 sum_q (q_t dL/dq_t - q d_t dL/dq_t) - 1/2 sum_q q EL_q (Euler's theorem for the quadratic L; checks.symplectic_check):
+    on solutions E_s is the symplectic form, with no total r-derivative, whereas the Noether density E contains - d_r s."""
+    S_ = {}
+    for key, c in Q.items():
+        m = mono(key)
+        dens = sp.Rational(1, 2) * sum(sp.Symbol(nm) * sp.diff(m, sp.Symbol(nm + '_r')) for nm in FIELDS)
+        for mon, k in sp.Poly(sp.expand(c * dens), *USYMS).terms():
+            fk = '*'.join(str(u) for u, kk in zip(USYMS, mon) for _ in range(kk))
+            S_[fk] = S_.get(fk, 0) + k
+    return {k: sp.simplify(v) for k, v in S_.items() if sp.simplify(v) != 0}
+
+
 def as_expr(D):
     """sum of coefficient * monomial in terms of the internal time-domain fields."""
     return sp.Add(*[c * mono(k) for k, c in D.items()]).xreplace(BACK)

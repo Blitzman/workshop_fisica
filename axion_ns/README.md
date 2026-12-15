@@ -15,7 +15,8 @@ D0_derive_action ───────────────► D1_derive_radi
                                                     N2_modes_fullgr_noaxion (validation of the extended system vs LMI / Yoshida-Kojima)
                                   N3_modes_fullgr_axion (beyond Cowling, with the axion: reads D2 + S1 + R tables, N1 optionally)
                                   N4_modes_radial (radial modes: reads D0 + D1 equations, S1 tables and extra stars, R's Paper I tables)
-                                  D3_derive_energy (second-order action and canonical energy, polar l = 2: checked against D2)
+                                  D3_derive_energy (second-order action, canonical and symplectic energy, polar l = 2: checked against D2)
+                                  N5_mode_energy (energy of a mode and its balance: reads D0 + D2 + D3, S1's LMI star, R tables)
                                        report (reads the manifests of all)
 ```
 Every legacy step is now ported except step 17 (the Font et al. comparison, dropped by decision) and the pieces listed as not ported in `MIGRATION.md`.

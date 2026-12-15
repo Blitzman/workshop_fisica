@@ -852,3 +852,45 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
   - Eliminar Φ0′ y n0′ con TOV alargaba los coeficientes; se descartó.
   - El JSON guarda los coeficientes exactos.
   - `common/pdf.py` acepta ahora entradas que no son ecuaciones (sin "= 0") y un párrafo previo; el resto de PDFs no cambia.
+
+## 14. N5: energía de los modos y balance de energía en la estrella LMI (2026-12-15)
+
+- **Acordado con José.**
+  - N5 copia el resolvedor de N3 (modes, tables, systems y background; solo SciPy).
+  - El benchmark es el balance exacto τ = 2E(<r)/F(r) de la ley de conservación de D3, comparado con la Im ω publicada por LMI (1997).
+- **Estrella.** `python -m S1_star_background.run --benchmark` (nuevo, `benchmark.py`) escribe la polítropa LMI (`eos_polytrope_kappa133460`, `star_lmi`): M = 1.400000 M☉, R = 14.4488 km. No toca las demás salidas de S1.
+- **Numérica.**
+  - H0 y V son algebraicos; sus derivadas son simbólicas (regla de la cadena).
+  - Las derivadas del estado salen de y′ = Ay.
+  - Las derivadas de fondo de orden superior (Φ‴, λ″, n″, θ″) salen de las ecuaciones de fondo de D0 (Rules) como funciones numéricas aparte. Sustituirlas en las expresiones daba 1.7 millones de operaciones para V′.
+  - Nada de las autofunciones se deriva numéricamente.
+  - La energía necesita además dc_s²/dp (D3 contiene n0″, que depende de ε0‴(n)). Para la polítropa es exacta (1/ε). Para EOS tabuladas está pendiente de decidir con José (sería una derivada numérica de la EOS).
+- **Resultados (preliminares).** El proceso tarda 77 s.
+  - El modo f da w = 1.201596 − 3.9442e-4 i √(M/R³) (LMI: 1.2016, −3.95e-4).
+  - Balance en R: 2E(<R)|Im ω|/F(R) = 1 + 4e-7. Dentro de la estrella (r ≥ 0.2R) se cumple a 6e-7.
+  - Comparado con LMI: τ_bal/τ_LMI = 1.0015, que es la diferencia entre nuestra Im ω y la publicada.
+  - **Hipótesis de §13 confirmada:** el balance reproduce la Im ω publicada (≤ 1e-3 respecto a la nuestra; 0.15 % respecto a LMI).
+- **Inesperado.** La energía de Noether de D3 integrada da E(<R) < 0, y la cinética del fluido es solo el 2.8 % de |E|.
+  - **Causa.** La densidad de Noether contiene una derivada total: E_Noether = E_sympl − ∂_r s, con s = ½ Σ q ∂L/∂q_r y E_sympl = ½ Σ (q_t ∂L/∂q_t − q ∂_t ∂L/∂q_t) (teorema de Euler más las ecuaciones de campo).
+  - E_sympl es la forma simpléctica, el análogo relativista de ⟨ξ̇, Aξ̇⟩ + ⟨ξ, Cξ⟩ de Friedman y Schutz.
+  - **Diagnóstico** (fuera del módulo):
+    - E_sympl(<R) > 0 y crece de forma monótona; E_sympl = 0.909 × 2K_fluido (el 9 % restante sería la parte métrica).
+    - Su balance se cumple a 1e-5 (integración por trapecios).
+    - El término de superficie s(R) − s(r0) vale unas 21 veces E_sympl: el signo negativo es un artefacto del reparto de derivadas totales en L2, no física.
+  - **Pendiente de José:** qué energía publica N5 (la simpléctica, la de Noether o ambas) y si E_sympl se deriva en D3 como artefacto.
+
+### 14.1 Energía simpléctica en D3 y N5 (2026-12-15)
+
+- **Decisión de José.** Usar la energía simpléctica y derivarla en D3.
+- **D3.** Nuevo artefacto `symplectic_energy.eq.json` (+ PDF) con el término de superficie s = ½ Σ X ∂L2/∂X_r (26 monomios). Las definiciones son E_s = E + ∂_r s y F_s = F − ∂_t s.
+  - **Check nuevo** (exacto, en dos puntos aleatorios): E + ∂_r s = ½ Σ (X_t P_t − X ∂_t P_t) − ½ Σ X EL_X.
+  - **Controles:** el check rechaza s = 0 y s sin el monomio grav/H0*K.
+  - Pasan los 22 checks. Las ecuaciones de L2, E y F son idénticas a las del commit b93d4be; solo cambian los metadatos. D3 tarda 101 s.
+- **N5.** Usa E_s y deja la de Noether como segundo balance. Escribe `outputs/lmi_balance.json` y `lmi_profile.csv`. Tarda 77 s.
+  - **Balance simpléctico:** 2E_s(<R)|Im ω|/F_s(R) = 1 + 8e-6; dentro (r ≥ 0.2R) se cumple a 1.2e-5. La diferencia con Noether (4e-7) es la regla de Simpson acumulada frente a s puntual.
+  - **Comparado con LMI:** τ/τ_LMI = 1.0015.
+  - **Positividad:** E_s(<R) > 0, y la fracción cinética del fluido es 0.55 (≈ ½, como un oscilador).
+  - **Reparto** (gauge de Regge–Wheeler, solo orientativo): fluido 0.75, polo 0.20, grav 0.05.
+- **Observación.** La densidad local E_s es negativa en el 0.6 % exterior del radio: E_s(<r) alcanza su máximo en r = 0.9943R, 5.6e-4 por encima de E_s(<R).
+  - Yo había puesto como check que E_s(<r) fuera no decreciente. Lo cambié a E_s(<R) > 0, porque el resultado tipo Friedman–Schutz se refiere a la integral, no a la densidad.
+  - Queda pendiente entender esa capa (¿términos métricos cerca de ε → 0?).

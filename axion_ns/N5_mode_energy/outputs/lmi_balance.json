@@ -1,0 +1,84 @@
+{
+ "star": {
+  "M_km": 2.0673375674502936,
+  "R_km": 14.448833884423399,
+  "M_msun": 1.4000423719294293,
+  "eos": "polytrope_kappa133460"
+ },
+ "mode": {
+  "nu_kHz": [
+   1.5009137839127582,
+   -0.000492671057961144
+  ],
+  "w_sqrtMR3": [
+   1.2015958238944706,
+   -0.0003944207136645173
+  ],
+  "lmi": {
+   "re_w": 1.2016,
+   "im_w": 0.000395
+  }
+ },
+ "tau_km": {
+  "symplectic_R": 96847.22400102408,
+  "noether_R": 96846.42957195829,
+  "exact_1_over_Im_w": 96846.46747837275,
+  "lmi": 96704.43751571454
+ },
+ "max_dev_inside_0.2R": {
+  "symplectic": 1.2379258614747535e-05,
+  "noether": 6.202738211946723e-07
+ },
+ "noether_over_symplectic_R": -19.9574783370302,
+ "symplectic_density_negative_layer": {
+  "max_at_r_over_R": 0.9943364382076969,
+  "max_over_total_minus_1": 0.0005602753681275274,
+  "negative_steps_below_r_max": 0
+ },
+ "energy_by_part": {
+  "grav": 0.05453440060599092,
+  "pole": 0.19635453884688356,
+  "field": 0.0,
+  "fluid": 0.7491129499238925
+ },
+ "energy_by_family": {
+  "metric": 0.2504619998824938,
+  "axion": 0.0,
+  "axion-metric": 0.0,
+  "fluid": 1.3901726929160352,
+  "fluid-metric": -0.640632803421767,
+  "axion-fluid": 0.0
+ },
+ "fluid_kinetic_fraction": 0.5498460109212099,
+ "note": "energies: symplectic E_s, as fractions of E_s(<R) (terms by the trapezoid rule; E_s(<R) by cumulative Simpson). fluid_kinetic_fraction ~ 1/2 for a fluid oscillator (the form on Re X plus the form on Im X counts the kinetic and potential amplitudes once each).",
+ "checks": [
+  {
+   "name": "mode = LMI Table I: w = 1.201596, |Im| 3.9442e-04 (5e-5 in Re, 2 % in Im)",
+   "ok": true
+  },
+  {
+   "name": "polytrope: c_s^2 = 2 p / eps on the table (so d c_s^2/dp = 1/eps), max relative deviation 4.0e-13",
+   "ok": true
+  },
+  {
+   "name": "symplectic: tau_bal(R) = 2 E_s(<R) / F_s(R) = 9.684722e+04 km vs 1/|Im w| = 9.684647e+04 km (ratio 1.000008; 1e-3)",
+   "ok": true
+  },
+  {
+   "name": "symplectic: tau_bal(R) vs LMI published 1/|Im w| = 9.670444e+04 km (ratio 1.0015; 2 %)",
+   "ok": true
+  },
+  {
+   "name": "symplectic: balance inside the star, max |tau_bal(r) |Im w| - 1| = 1.24e-05 for r >= 0.2 R (1e-3)",
+   "ok": true
+  },
+  {
+   "name": "symplectic energy positive: E_s(<R) = 1.044802e-10 > 0 (normalisation arbitrary)",
+   "ok": true
+  },
+  {
+   "name": "Noether (same mode): tau_bal(R) ratio 1.000000, inside max deviation 6.20e-07 (1e-3); E(<R) / E_s(<R) = -19.957 (the surface term, not checked)",
+   "ok": true
+  }
+ ]
+}
