@@ -1,0 +1,9 @@
+# Fixed mass and f-mode universal relations (work plan step 5, 2026-12-15)
+
+Exploratory, not part of N3's run or contract; N3's `outputs/` and `compiled/` are only read. Lab notebook section 16. Preliminary, not externally validated with the axion.
+
+| script | what | output |
+|---|---|---|
+| (S1) `python -m S1_star_background.run --fixed-mass 1.4` | BSk26 stars of 1.4 M_sun without axion and for each nu_a (3-15 kHz; none at 2.8) | `S1_star_background/outputs_fixedmass/` (untracked, 71 s) |
+| `fmode.py` | l = 2 f-mode (Numba): six CompOSE EOSs at 1.2-1.8 M_sun, and the S1 fixed-mass stars (dyn and bg) | `fmode.jsonl` (21 s, 12 cores) |
+| `analysis.py` | AK98-form fits on the 24 no-axion stars, scatter, deviations of the axion stars | `relations.json`, `table.md`, `fmode_relations.png` |

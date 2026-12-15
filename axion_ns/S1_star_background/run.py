@@ -9,6 +9,8 @@ interpolation checked at 1e-5. Stars are solved in increasing nu_a and each seed
 Reads : nothing (BSk26 analytic fits are in bsk26.py).
         --extra: only the extra stars of N4 (extra.py) into outputs_extra/ (untracked)
         --benchmark: only the literature benchmark stars (benchmark.py: the LMI 1997 polytrope) into outputs/
+        --fixed-mass M: only BSk26 stars of total mass M (M_sun), without axion and for each --nu-a (fixed_mass.py), into
+                        outputs_fixedmass/ (untracked)
 Writes: outputs/eos_bsk26.csv(+.meta.json)          BSk26 EOS table
         outputs/star_noaxion.csv(+.meta.json)       reference star without axion (p_c = 100 MeV/fm^3), dense state table
         outputs/star_nua<nu>.csv(+.meta.json)       star with condensate for each nu_a (kHz); default: the 12 values of
@@ -50,6 +52,9 @@ def main(argv=None):
     ap.add_argument('--max-step', type=float, default=0.25, help='max integrator step (km)')
     ap.add_argument('--extra', action='store_true', help='only the extra stars N4 needs (extra.py), into outputs_extra/ (not tracked by git)')
     ap.add_argument('--benchmark', action='store_true', help='only the benchmark stars from the literature (benchmark.py): star_lmi')
+    ap.add_argument('--fixed-mass', type=float, default=None,
+                    help='only BSk26 stars of this total mass (M_sun) for each --nu-a and without axion (fixed_mass.py), into outputs_fixedmass/')
+    ap.add_argument('--procs', type=int, default=6, help='--fixed-mass only: parallel processes (default %(default)d)')
     ap.add_argument('--n-s', type=int, default=4000, help='table nodes uniform in ln p')
     ap.add_argument('--n-r', type=int, default=2000, help='table nodes uniform in r')
     ap.add_argument('--n-tail', type=int, default=1000, help='table nodes in the axion tail')
@@ -63,6 +68,11 @@ def main(argv=None):
     if args.benchmark:
         from .benchmark import run_benchmark
         return run_benchmark(out, args.tol)
+    if args.fixed_mass is not None:
+        from .fixed_mass import run_fixed_mass
+        nus = [float(x) for x in args.nu_a.split(',') if x]
+        return run_fixed_mass(HERE / 'outputs_fixedmass' if args.out == str(HERE / 'outputs') else args.out, args.fixed_mass, nus, kw,
+                              args.tol, args.procs)
     nus = [6.0] if args.witness else [float(x) for x in args.nu_a.split(',') if x]
 
     arts, res, stars = [], [], {}

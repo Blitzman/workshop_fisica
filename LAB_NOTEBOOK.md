@@ -1167,3 +1167,46 @@ las cinco filas con el vector singular mínimo es 1,38·10⁻⁸.
 Los controles de fila omitida no son ese mismo residuo (T' llega
 a 1,95·10⁻⁷ para C). Pendientes caracterización modal y errores
 comunes a los contornos. N6 permanece inicial. Se añade strategy.html.
+
+## 16. Paso 5: masa fija y relaciones universales del modo f (2026-12-15)
+
+- **Pregunta (disparador b del plan de trabajo).** A masa gravitacional fija, ¿aleja el condensado de axiones el modo f (l = 2, RG completa) de las relaciones universales más que la dispersión entre EOS sin axiones?
+- **Relaciones.** Andersson y Kokkotas (1998): $\nu_f$ frente a $\sqrt{M/R^3}$ y $1/\tau_f$ frente a $M^3/R^4$ (forma $\tau^{-1} = (M^3/R^4)\,[a + b\,M/R]$). Los coeficientes se ajustan aquí sobre las seis EOS CompOSE sin axión (BSk22, BSk24, BSk26, SLy4, DD2, APR); no se usan los coeficientes publicados.
+- **Estrellas.**
+  - Con axión: BSk26 analítica (la de la secuencia de S1, sin cortes) a M = 1,4 M☉, para los 12 ν_a de la secuencia (2,8–15 kHz). Disparo en $p_c$ con brentq, como `S1_star_background/benchmark.py`. Se fija la masa total (al final de la cola, incluida la energía del campo); se anota también la masa en R.
+  - Sin axión: las seis estrellas CompOSE de 1,4 M☉ de §11 (raíces ya calculadas en `explore_compose/scan_noaxion.jsonl`) y la BSk26 analítica sin axión a 1,4 M☉ como control (debe caer dentro de la dispersión).
+- **Método.** N3 en el eje real (Muller, integrador Numba), con δθ (dyn) y solo fondo (bg). Nada nuevo en lo numérico: el disparo en $p_c$ es el de la estrella LMI.
+- **Hipótesis H16.1.** A 1,4 M☉, la desviación del modo f dyn respecto de los ajustes supera la dispersión entre EOS en algún intervalo de ν_a.
+  - Razonamiento previo: el fondo solo actúa como una EOS más blanda y debería seguir la relación (bg dentro de la dispersión). El acoplamiento con δθ baja f un 9–10 % respecto de bg a $p_c$ fija (§12), lo que no es un efecto de EOS y podría sacar f de la relación.
+  - Se refuta si la desviación dyn queda dentro de la dispersión para todos los ν_a.
+- **Estrellas (2026-12-15).** `python -m S1_star_background.run --fixed-mass 1.4` (nuevo, opcional; `outputs_fixedmass/`, fuera de git; 71 s con 12 procesos). Masa total fijada a 1e-10 M☉.
+  - Con condensado existen las estrellas de 1,4 M☉ de 3 a 15 kHz ($p_c$ = 94,6 a 80,4 MeV fm⁻³; R = 11,62 km a 3 kHz y 11,37–11,29 km de 4 a 15 kHz, frente a 11,75 km sin axión).
+  - A 2,8 kHz no hay estrella de 1,4 M☉ con θ_c ≥ 0,3: al bajar $p_c$ el condensado desaparece (θ_c = 0,43 a $p_c$ = 90, M = 1,47) antes de que la masa llegue a 1,4.
+  - La energía del campo en la cola es del 0,2–0,6 % de M (M en R = 1,3917–1,3975 M☉).
+- **Modos f (2026-12-15).** `N3_modes_fullgr_axion/explore_fixedmass/fmode.py` (Numba, 21 s): las seis EOS CompOSE a 1,2, 1,4, 1,6 y 1,8 M☉ (24 estrellas) y las estrellas de S1 a 1,4 M☉. Todas las raíces convergen; las de 1,4 M☉ sin axión reproducen §11.
+- **Ajustes sobre las 24 estrellas sin axión** (`analysis.py`, `relations.json`, `table.md`, `fmode_relations.png`):
+  - $\nu_f$ = 0,3504 + 1,9369 $\sqrt{\bar M/\bar R^3}$ kHz; dispersión relativa rms 2,08 % (máx. 4,73 %; 1,74 % solo a 1,4 M☉).
+  - $1/\tau_f$ = $(\bar M^3/\bar R^4)$(22,495 − 15,045 $\bar M/\bar R$) s⁻¹; dispersión rms 3,14 % (máx. 4,95 %; 1,34 % a 1,4 M☉). Los coeficientes de amortiguamiento quedan cerca de los de AK98 que recuerdo (22,85 y −14,65; sin verificar con el artículo).
+  - Control: la BSk26 analítica sin axión cae a +0,66σ y +0,43σ, como la BSk26 de CompOSE.
+- **Estrellas con axión a 1,4 M☉, f acoplado (δθ), desviación en unidades de σ (rms):**
+
+  | ν_a (kHz) | R (km) | $\nu_f$ (kHz) | $\tau_f$ (ms) | Δν/σ | Δτ/σ |
+  |---|---|---|---|---|---|
+  | sin axión (BSk26) | 11,751 | 1,8968 | 199,3 | +0,66 | +0,43 |
+  | 3 | 11,623 | 1,9557 | 179,6 | +1,51 | −1,92 |
+  | 4 | 11,367 | 2,0714 | 145,2 | +3,03 | −6,20 |
+  | 5 | 11,335 | 2,0684 | 144,9 | +2,78 | −6,08 |
+  | 6 | 11,326 | 2,0528 | 148,3 | +2,35 | −5,41 |
+  | 8 | 11,320 | 2,0219 | 156,2 | +1,56 | −3,97 |
+  | 10 | 11,312 | 1,9987 | 162,8 | +0,94 | −2,74 |
+  | 12 | 11,302 | 1,9815 | 167,9 | +0,47 | −1,76 |
+  | 15 | 11,285 | 1,9632 | 173,6 | −0,07 | −0,61 |
+
+  - Solo fondo (bg): +1,9σ a +10,4σ en $\nu_f$ y −2,9σ a −19,4σ en $\tau_f$ (ν_a = 3 a 15 kHz).
+- **Resultado de H16.1: confirmada, con matices.**
+  - Obtenemos que el amortiguamiento es la señal más clara: $\tau_f$ queda por debajo del ajuste más de 2σ (6,3 %) de 4 a 11 kHz, con un máximo de −6,2σ (−19 %) a 4 kHz, frente a un residuo máximo entre EOS del 5 %.
+  - La frecuencia se sale menos: +2,3σ a +3,0σ entre 4 y 6 kHz (+4,9 a +6,3 %), del orden del residuo máximo entre EOS (4,7 %). Por encima de unos 8 kHz vuelve a la relación.
+  - Con ν_f ≈ 2 kHz < ν_a el canal escalar está cerrado: el amortiguamiento es gravitacional, y el condensado lo aumenta.
+  - Refutado el razonamiento previo: el fondo solo no se comporta como una EOS más (se sale aún más que el acoplado). El condensado aporta energía y gradientes del campo y una cola exterior, no solo una ε(p) distinta. δθ devuelve la mayor parte del desplazamiento.
+  - Limitaciones: seis EOS nucleónicas (sin hiperones ni quarks: la dispersión real será mayor); una sola EOS con axión (BSk26 analítica); prueba de masa y radio conocidos, no un problema inverso con ν y τ observados; sin barrido en (m_a, f_a). Nada de esto está validado externamente con axión.
+- **Familia w a igual masa (argumento, sin calcular modos w).** Con la forma de AK98 para w₁, $\nu_w \propto (1/\bar R)(20,92 - 9,14\,\bar M/\bar R)$ (coeficientes de memoria, sin verificar), el cambio de M y R a $p_c$ fija (4 kHz) da +6,0 %, como el +5,8 % medido: el desplazamiento de w se explica por M y R. A 1,4 M☉ la misma fórmula da +1,3 % a 4 kHz (+0,4 % a 3 kHz, +1,6 % a 15 kHz): el +5,8 % uniforme no sobreviviría a igual masa; quedaría en torno al 1–1,5 %.
