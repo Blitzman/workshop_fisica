@@ -33,3 +33,8 @@ The star is integrated against ln p (start at r = 10 m from the centre series, s
 Consumers interpolate the columns with cubic splines (not-a-knot), as TWO splines split at the node `R_stop` (`r_k_km` in the metadata; the tail has no ln p), and the interior is split again at every node of `r_breaks_km` when the EOS has breaks (see above). S1 measures exactly that interpolation against the exact state (`StarLogP.state_at_r`) at ~28,000 radii and fails its own check above 1e-5 (the achieved error is in the metadata; m, Phi and theta' are judged against max(|value|, 1% of the column maximum) because they vanish at the centre). Everything else is computed by the consumer from the state and `eos_bsk26.csv`. Options: `--shoot-tol` (Brent xtol in u_c), `--match` and `--tail` (in reduced Compton wavelengths 1/m_a), `--rtol`. The legacy outward-bisection solver in r (`star.Star`) is kept as the physics base class and as a reference.
 
 Note for N3/N4: their matching radius `R + 0.7 (r_end - R)` follows `r_end`, which is now R + 15/m_a for every star (previously 12-14 /m_a, set by where the outward shooting turned). At a fixed matching radius the new and previous tables give the same modes to ~1e-7; see the lab notebook (2026-11-20) for the effect of the moved radius.
+
+For N6 only, `python -m S1_star_background.benchmark_aks DIRECTORY`
+writes star_aks.csv and eos_polytrope_kappa66743.csv with metadata to
+a separate directory. Andersson et al. (1995), eq. 3 and model 4, use
+energy density, K = 100 km² and central mass density 10¹⁶ g/cm³.

@@ -17,6 +17,7 @@ D0_derive_action ───────────────► D1_derive_radi
                                   N4_modes_radial (radial modes: reads D0 + D1 equations, S1 tables and extra stars, R's Paper I tables)
                                   D3_derive_energy (second-order action, canonical and symplectic energy, polar l = 2: checked against D2)
                                   N5_mode_energy (energy of a mode and its balance: reads D0 + D2 + D3, S1's LMI star, R tables)
+                                  N6_modes_strongly_damped (polar resonances, initial, reads D2 + S1 and N3 cache)
                                        report (reads the manifests of all)
 ```
 Every legacy step is now ported except step 17 (the Font et al. comparison, dropped by decision) and the pieces listed as not ported in `MIGRATION.md`.
@@ -115,6 +116,13 @@ The legacy passed both; the results do not depend on the computer, so this is no
 against the matrix compiled without it); the roundoff difference, amplified by the amplitude-minimum method, is the likely cause, but that has not been tested. What was measured before: the compiled
 matrices equal the legacy ones to 1e-15, one Cowling evaluation agrees to 3e-14 (1.6x faster), the LMI f-mode agrees with LMI and the legacy code within the repo's tolerances (2.7x faster), and
 loosening rtol breaks the amplitude method (`MIGRATION.md`, item 11).
+
+## N6: strongly damped polar modes
+
+The [N6 contract](N6_modes_strongly_damped/CONTRACT.md) lists the coupled
+solver and the earlier finite-radius controls. Open the standalone
+[illustrated summary](N6_modes_strongly_damped/strategy.html) locally for
+the equations, contour construction and preliminary convergence results.
 
 ## Known limitations
 

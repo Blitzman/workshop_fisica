@@ -894,3 +894,276 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
 - **Observación.** La densidad local E_s es negativa en el 0.6 % exterior del radio: E_s(<r) alcanza su máximo en r = 0.9943R, 5.6e-4 por encima de E_s(<R).
   - Yo había puesto como check que E_s(<r) fuera no decreciente. Lo cambié a E_s(<R) > 0, porque el resultado tipo Friedman–Schutz se refiere a la integral, no a la densidad.
   - Queda pendiente entender esa capa (¿términos métricos cerca de ε → 0?).
+
+## 15. Modos polares w y axiónicos (2026-12-15)
+
+Premisa inicial. BSk26 analítica de S1, p_c = 100
+MeV/fm³, l = 2, sin axión y con ν_a = 4 kHz. Hipótesis H15.1:
+la extracción sobre el eje real de N3 pierde sensibilidad a la entrante
+para amortiguamientos de kHz. H17 y H23 son advertencias radiales, no
+resultados polares. Probar primero la condición saliente de Zerilli por
+continuación compleja en vacío, con un único control publicado (Andersson
+et al., gr-qc/9503014, tabla 1, modelo 4, Mω = 0,471 − 0,056i en nuestra
+convención). Después buscar w en BSk26 y ensayar el determinante de las
+tres restricciones con el condensado. Semillas de Cowling de R, Paper II
+tabla III, sin presuponer identificación. Exigir estabilidad frente al
+radio y al contorno, rango y residuos independientes de ambos canales.
+No se ha probado aún la aproximación de vacío en la cola.
+
+José aprueba N6 (inicial) y el método anterior. H15.2: con la EOS de
+la ec. 3 (κ = 100 km², ρc = 10¹⁶ g/cm³) se recuperan R ≈ 6,465 km
+y ambas componentes de la frecuencia tabulada a la precisión de redondeo.
+Comparar dos ángulos del rayo. En BSk26 buscar candidatos w sin axión
+y probar la sensibilidad de los candidatos acoplados al corte de la cola.
+
+H15.2 confirmada para Mω: 0,4706070923 − 0,05616167964i para
+70°/40 y 55°/55 desde semillas distintas. M = 1,29990 Msol,
+R = 6,46563 km (0,63 m por encima del valor citado). En BSk26
+11−5i y 18−7i kHz acaban cerca del eje real con residuos GW de
+0,069 y 0,797. Se rechazan. H15.3: en la zona profunda las semillas
+regulares casi paralelas y la propagación hasta r_m pueden impedir
+resolver las dos ondas. Examinar los valores singulares y la pérdida
+de independencia de las filas en las semillas antes de aceptar ceros.
+
+H15.3 parcial: las filas normalizadas no son casi paralelas en las
+semillas de Cowling (σ_min = 0,096 y 0,387 a fracción 0,7), pero los
+dos términos de la fila GW se cancelan hasta 4,5·10⁻⁹ y 3,7·10⁻¹⁰.
+El candidato 11,97117−2,36065i cambia al resembrar a fracción 0,6.
+H15.4: si no es sólo un cambio de cuenca de Müller, a frecuencia fija
+se perderá el rango deficiente al desplazar ligeramente el corte.
+Medir también el residuo de cada canal imponiendo las otras dos filas.
+
+**Resultados preliminares.** H15.1 respaldada por la escala analítica:
+a 40 longitudes de onda la razón saliente/entrante se multiplica por
+exp(160π |Im ν|/Re ν) en la aproximación plana. No se repitió N3.
+En BSk26 sin axión, semillas 10,4−6,3i y 17−8i kHz dan candidatos w
+10,57901636−6,315778806i y 19,36194457−7,973023405i kHz.
+Con 55°/55 en vez de 70°/40 y otras semillas, Re coincide a las cifras
+mostradas e Im difiere en 10⁻⁹ kHz en ambos casos (relativo <2·10⁻¹⁰).
+Residuos GW a las frecuencias redondeadas 1,05·10⁻¹¹ y 1,34·10⁻¹².
+No hay recuento ni identificación por eigenfunciones.
+
+H15.4 confirmada. A ν_a = 4 kHz la semilla a0 da 11,97117474−2,36064778i
+kHz, con cambios de 1,4·10⁻⁷ y 1,8·10⁻⁷ kHz al cambiar de contorno.
+A frecuencia fija σ_min pasa de 3,23·10⁻⁸ a 0,0117 al aumentar r_m
+en sólo 0,895 km (0,700 → 0,705). Los residuos por fila GW y escalar
+suben de ≈4,6·10⁻⁸ a 0,017 y 0,016. A fracción 0,6 se obtiene
+11,88181662−2,53322466i (cambios de 0,08936 y 0,17258 kHz, 0,75 %
+y 7,31 %). Se rechaza como identificación física. Las semillas a1
+(55°/55) y del primer candidato w (70°/40) no convergen en 40 iteraciones.
+Falta separar truncación de cola y pérdida de precisión en el transporte
+real. No se ha extendido la búsqueda a otras estrellas con condensado.
+
+### 15.1. Contorno de Paper II (aprobado por José)
+
+H15.5: con Q de A6 para cada canal sobre su propio rayo de fase real
+(A8–A9) se recupera el control w sin axión y los logaritmos salientes
+del método directo a igual radio. Usar A11 lejos del umbral. H15.6:
+al acortar la cola real a 1/m_a se reduce el problema de cancelación.
+A ν_a = 4 kHz buscar desde a0 y a1 y contrastar con 0,5/m_a (tabla III).
+Comparar Re e Im por separado y comprobar los residuos de ambas filas.
+La dispersión publicada de Cowling no es una tolerancia para GR.
+
+H15.5: Mω = 0,47060693 − 0,05615999i (longitud 40), compatible con
+tabla 1. Para las dos semillas de Cowling y ambos cortes el error
+relativo máximo de los logaritmos respecto al rayo directo cae de
+3,14·10⁻⁵ a 1,23·10⁻⁶ al pasar de 40 a 240 radianes. Usamos 240.
+H15.7: si la elección del radio domina sobre la del rayo, las raíces
+con el método directo al mismo radio cambiarán mucho menos que al
+variar el corte. Comprobar también si la semilla w ordinaria converge
+a un candidato distinto con el corte corto.
+
+H15.6 confirmada sólo para la cancelación. A 1/m_a las razones de normas
+||a-b||/(||a||+||b||) GW de las semillas son 3,60·10⁻³ y 2,02·10⁻⁴,
+frente a 4,5·10⁻⁹ y 3,7·10⁻¹⁰ con el corte largo. Resultados exploratorios
+en kHz (semilla, corte a 1/m_a, control a 0,5/m_a reiniciado cerca del
+candidato nominal):
+- a0: 10,879339−3,920660i → 10,536661−3,987444i. Cambian Re en
+  −0,34268 (−3,15 %) e Im en −0,06678 (|Im| +1,70 %).
+- a1: 22,212795−4,500942i → 22,517511−4,991482i. Cambian Re en
+  +0,30472 (+1,37 %) e Im en −0,49054 (|Im| +10,90 %).
+Residuos de onda GW y escalar < 10⁻⁹ en las cuatro soluciones.
+No se ha demostrado continuidad de rama. θ de equilibrio en ambos
+cortes 0,1664 y 0,4027. El paso a vacío sigue siendo incierto.
+
+H15.7 confirmada en estos candidatos: al mismo corte nominal el método
+directo cambia Re en −0,0483 y +0,0683 Hz (4,4 y 3,1 ppm en módulo)
+e Im en −0,0417 y +0,0293 Hz (10,6 y 6,5 ppm). Refutada la expectativa
+de una raíz distinta desde 10,579−6,316i: converge al segundo candidato.
+No se asigna carácter axiónico o w. No se extendió la secuencia.
+
+### 15.2. Corte a dos longitudes y autofunciones
+
+José pide extender el control a R+2/m_a. H15.8: si los candidatos
+son estables al reducir el condensado residual, al pasar de 1 a 2
+las diferencias deberían disminuir frente a las de 0,5 a 1.
+H15.9: si se sigue el mismo modo, se esperan perfiles complejos
+interiores más semejantes entre cortes que entre candidatos. Examinar
+ξ^r/R, δθ y K con los factores radiales restituidos, solapamientos
+por campo y sensibilidad a la combinación de semillas. No son energías.
+
+H15.8 refutada para estos candidatos. R+2/m_a = 35,22853 km,
+θ₀ = 0,03643. A = 11,18711644−3,45260528i y B = 22,12690612−3,85571048i
+kHz. Respecto a 1/m_a, ΔRe = +307,78 y −85,89 Hz (+2,83 y −0,39 %),
+ΔIm = +468,05 y +645,23 Hz (|Im| baja 11,94 y 14,34 %).
+Las dos componentes reales cambian menos, pero ambas imaginarias más.
+Residuos de onda GW/escalar < 1,4·10⁻¹¹ en el nuevo corte.
+
+H15.9 apoyada por δθ y K, con matices para ξ. Perfiles de N6.profiles,
+normalización δθ(R)=1. Al intercambiar la condición de radiación usada
+junto con X(R)=0, diferencia máxima por campo relativa al pico < 9·10⁻⁸.
+Solapamientos complejos absolutos normalizados en dr (ξ^r/R, δθ, K
+con factores radiales), entre 1 y 2: A (0,950, 0,9995, 0,9986),
+B (0,981, 0,9966, 0,9963). A frente a B en 2 (0,727, 0,452, 0,407).
+Entre 0,5 y 2 la similitud del desplazamiento de A baja a 0,751.
+En 2, |δθ| de B alcanza 1,132 a 0,517R y el de A culmina en R.
+Compatible con dos familias distintas, sin determinar carácter dominante
+ni convergencia del amortiguamiento.
+
+### 15.3. Diagnóstico del empalme (etapa 1)
+
+H15.10: en la matriz exterior verificada, los bloques cruzados
+métrica–escalar tienen términos de primer orden al escalar θ₀ y θ₀'
+juntos. Los bloques diagonales no cambian a ese orden. Examinar también
+la proyección sobre las ondas radiativas antes de inferir una reflexión.
+H15.11: si domina la truncación, las variaciones con el corte superarán
+las diferencias entre rayos aun donde el rango numérico sea suficiente.
+Si se pierde independencia, registrar por separado ese límite. Usar
+los tres cortes medidos, completar 0,75, 1,25, 1,5, 2,5, 3, 4 y 5 y
+vigilar cambios de rama mediante los perfiles, sin presuponer monotonía.
+
+Control H15.10: al aplicar directamente el operador de onda a las filas
+Z y r³T del sistema 4×4, los términos de orden cero deben anularse
+y los de orden uno coincidir con la proyección por bloques. El control
+debe detectar la supresión o el cambio de signo de cada fuente.
+
+H15.12: la excursión de A hasta 12,856 kHz a d=1,5 y el retorno
+a 11,187 a d=2 podrían corresponder a ceros distintos seleccionados
+por la semilla. Control localizado: usar en 1,5 la semilla de 2 en
+lugar de la de 1,25, con el mismo Müller y los mismos parámetros.
+
+H15.10 confirmada en las variables de N6. En orden (H1,K,T,T') las
+entradas (1,3),(1,4),(2,3),(2,4),(4,1),(4,2) son lineales, con
+índices desde 1. Al proyectar sobre Z y u=r³T se anula la fuente en
+∂_*u pero queda en la ecuación de Z el coeficiente asintótico
+8π f_a² m_a² θ₀ multiplicando a u, además de correcciones subdominantes.
+En la de u quedan términos en Z y ∂_*Z. Control exacto por derivación
+de las cuatro columnas, vacío y orden uno, cuatro mutaciones rechazadas.
+Esto no demuestra cuánto de la variación de las raíces explica el corte.
+
+H15.11: sin meseta en los diez cortes d=0,5 a 5. En d=4→5 las
+diferencias Re,Im son (+105,6,+137,0) Hz en A y (+178,0,+176,5) Hz
+en B (+0,92 %,−4,61 % y +0,79 %,−5,48 % en Re y magnitud de Im).
+Discrepancia máxima de los dos métodos de vacío al mismo corte 0,396 Hz.
+La condición de las columnas normalizadas crece de 127 a 3,36·10⁵ y de
+252 a 2,98·10⁶. Segundo valor singular de las filas normalizadas ≥0,118.
+El error compartido de propagación no queda acotado por los dos rayos.
+Los solapamientos escalares en 5 respecto a 1 son 0,997 y 0,981,
+los de desplazamiento 0,729 y 0,181.
+
+H15.12 confirmada en cuanto a multiplicidad: en 1,5 desde 1,25 sale
+12,856436−3,970396i y desde 2 sale 11,089863−3,449304i kHz.
+Ambos se reproducen con el método directo. No unir los puntos como
+rama verificada ni asignar carácter. Sin cambios en D2 ni en las cachés.
+
+### 15.4. Continuación compleja del equilibrio (etapa 2)
+
+José aprueba estudiar el fondo sin resolver todavía las perturbaciones.
+H15.13: continuar la estrategia de S1 (vacío no lineal hasta
+Re(r)=R+5/m_a, S=θ'/θ de Schwarzschild integrado hacia dentro a
+partir de 30 longitudes adicionales y transporte de ln θ) debe
+reproducir la tabla sobre el eje real y mantener pequeño el salto
+de pendiente al girar 35°, 40° y 45°. Comparar el salto con el
+defecto registrado por S1 y controlar la masa y el lapso asintóticos.
+H15.14: si se fija la rama decreciente desde el extremo lejano y se
+ajusta allí la amplitud compleja al valor de θ en el punto de giro,
+la solución no lineal debería cerrar también en θ', m y Φ sin
+ajustarlos. Verificar la independencia del extremo y de la trayectoria.
+
+H15.13 confirmada dentro de la precisión del fondo de S1 para ν_a=4 kHz.
+A 0°, 35°, 40° y 45° desde R el salto |Δ(θ'/θ)|/m_a en x=5 es
+(5,209, 5,340, 5,538, 5,574)·10⁻⁷. x=m_a Re(r−R). En x=15,
+|θ| cae a 7,41·10⁻⁹–1,08·10⁻⁸, |m−M_total| < 8·10⁻¹⁵ km y
+|Φ−ln(F_total)/2| < 10⁻¹⁴. Frente a la tabla S1 en 151 puntos reales
+la diferencia relativa máxima de θ y θ' es 1,47 y 1,65·10⁻⁷.
+A igual radio complejo, girando desde R a 35° o desde R+0,5/m_a
+al ángulo que llega al mismo punto, la diferencia relativa de θ crece
+de 1,15·10⁻¹¹ en x=2 a 1,28·10⁻⁷ en x=15. El empalme deja un
+defecto y no constituye una continuación analítica exacta.
+
+José aprueba el disparo no lineal hacia dentro de H15.14. Mantener
+M_total y la normalización asintótica de Φ de S1, imponer en el extremo
+la pendiente decreciente de Riccati y ajustar sólo un factor complejo de
+la amplitud allí, con el perfil partido como estimación inicial. Comparar
+extremos x=12 y 15 y dos orígenes para los mismos puntos complejos.
+
+H15.14 confirmada en las pruebas del fondo exterior (17,3 s).
+Integración no lineal desde x=15 con DOP853 y tolerancias de S1.
+La secante compleja corrige la amplitud inicial en menos de 2,8·10⁻⁷
+respecto a la estimación partida. Sólo se ajusta θ en el origen del
+rayo. Al girar desde R a 0°, 35°, 40° y 45°, los errores relativos en
+m, Φ y θ' allí son <6·10⁻¹⁵, <1,7·10⁻¹³ y <5,2·10⁻¹².
+En los 151 puntos por rayo decrece |θ| y Re(1−β sin²(θ/2)) ≥ 0,725.
+En el eje real el máximo desacuerdo con S1 en θ y θ' alcanza
+2,58·10⁻⁷, comparable a la corrección del empalme lineal de S1.
+Al mover el extremo de 15 a 12 (0° y 40°), las cuatro variables
+cambian menos de 1,2·10⁻¹³ en términos relativos en el tramo común.
+Al comparar las mismas intersecciones desde R y R+0,5/m_a, las
+diferencias relativas en θ y θ' se mantienen por debajo de 1,16·10⁻¹¹
+hasta x=15, frente a 1,28·10⁻⁷ en el esquema partido. En el segundo
+origen el error relativo en θ' es 2,11·10⁻¹¹. Son controles internos
+de la continuación, no validación de frecuencias ni de flujos.
+Se propone usar el fondo no lineal en la etapa 3. No se ha iniciado.
+
+### 15.5. Exterior acoplado en el plano complejo
+
+José aprueba etapa 3 y comprobaciones. H15.15: el determinante de
+tres columnas sin axión debe reproducir el control AKS para la rama
+w. H15.16: a 4 kHz con condensado, las cinco columnas deben recuperar
+los modos fluidos radiantes y dar ceros menos sensibles al giro y al
+extremo que al corte de §15.3. Usar DOP853 y Müller, dos columnas
+independientes con normalización de fase común a los componentes de
+cada columna, sin alterar su dirección. Comprobar rango, residuos,
+ángulos 35/40/45°, inicio 0/0,5/1 y extremos 12/15. Las semillas
+A y B no identifican por sí solas modos físicos.
+
+H15.17: las semillas de los dos w ordinarios podrían llevar a otros
+ceros del sistema acoplado. Ensayar ambas sin asignar etiquetas.
+Contrastar además p2 de N3 y comprobar por separado las dos filas
+de onda en las raíces A y B imponiendo las otras cuatro condiciones.
+
+H15.17: dos ceros distintos de A y B desde las semillas w ordinarias.
+Aplicar también a ellos las variantes de H15.16, sin inferir su
+naturaleza a partir de las semillas. El primer caso a 35° queda cerca
+del límite de decaimiento del escalar. Vigilar el cambio con el extremo.
+
+H15.15 confirmada: el nuevo empalme da Mω=0,4706070923−0,0561616796i
+para el modelo 4, tabla 1 de gr-qc/9503014, coherente con ambas
+componentes publicadas. BSk26 sin axión: 10,57901636−6,31577880i
+y 19,36194457−7,97302341i kHz. El evaluador complejo del exterior
+sobre dos puntos reales reproduce la matriz de referencia en esos puntos.
+
+H15.16: p1 y p2 radiantes a 4 kHz recuperados con diferencias frente
+a N3 (Hz, nueva menos N3) (−0,0000863,−0,0000491) y (+0,0002593,
++0,0002879) en Re e Im, relativas en módulo (1,20·10⁻⁸,1,88·10⁻⁴)
+y (2,39·10⁻⁸,1,06·10⁻⁴). Sin ajustar las tolerancias. Las semillas
+de Cowling llevan a A=10,12245749−3,84784929i y B=22,52932091−5,60154401i
+kHz. Cambiando un parámetro cada vez (35 y 45 grados frente a 40,
+extremo 12 frente a 15, giros desde 0,5 y 1 frente a la superficie,
+factores 2i y −1/2), los rangos máximos menos mínimos Re,Im son
+(16,3 y 13,9) y (43,1 y 10,7) µHz, relativos (1,61 y 3,62)·10⁻⁹
+y (1,91 y 1,92)·10⁻⁹. Residuos relativos de empalme al omitir y
+reconstruir H1 y T' a partir de las otras cuatro filas: (1,12·10⁻⁸,
+8,62·10⁻¹⁰) y (3,55·10⁻⁸,2,20·10⁻¹⁰). No son controles independientes
+del modelo asintótico. Dispersión interna, no estimación del error total.
+
+H15.17 confirmada para ceros distintos, sin identificación modal.
+C = 11,19598863−6,89737861i, D = 20,47872199−8,57160784i kHz.
+Las seis variantes más el nominal dan intervalos Re e Im en µHz
+(637,415) y (463,454), relativos (5,69 y 6,02)·10⁻⁸ y
+(2,26 y 5,29)·10⁻⁸. En los 28 casos la condición de las columnas
+exteriores normalizadas es ≤2,23 y el máximo residuo relativo de
+las cinco filas con el vector singular mínimo es 1,38·10⁻⁸.
+Los controles de fila omitida no son ese mismo residuo (T' llega
+a 1,95·10⁻⁷ para C). Pendientes caracterización modal y errores
+comunes a los contornos. N6 permanece inicial. Se añade strategy.html.

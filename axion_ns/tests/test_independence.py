@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODULES = ['R_paper_refs', 'D0_derive_action', 'D1_derive_radial', 'D2_derive_nonradial', 'D3_derive_energy',
            'S1_star_background',
-           'N1_modes_cowling', 'N2_modes_fullgr_noaxion', 'N3_modes_fullgr_axion', 'N4_modes_radial', 'N5_mode_energy', 'T_toy_model', 'report']
+           'N1_modes_cowling', 'N2_modes_fullgr_noaxion', 'N3_modes_fullgr_axion', 'N4_modes_radial', 'N5_mode_energy', 'N6_modes_strongly_damped', 'T_toy_model', 'report']
 THIRD = {'numpy', 'scipy', 'sympy', 'mpmath', 'matplotlib', 'numba'}   # numba: optional (N3 --integrator numba)
 
 
