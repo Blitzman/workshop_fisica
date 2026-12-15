@@ -1,0 +1,30 @@
+BSK22: R = 12.318 km, crust-core break 11.449 km, drip 11.911 km
+  f_bg      1.9932 -1.23e-03  nodes  0 (core  0)  crust weight  0.030  axion share 0.0e+00  (max |Im W| 4.6e-05)
+  f_dyn     1.7971 -7.75e-04  nodes  0 (core  0)  crust weight  0.028  axion share 6.9e-07  delta-theta nodes 0  (max |Im W| 2.3e-05)
+  p1_bg     6.6766 -3.13e-05  nodes  1 (core  1)  crust weight  0.131  axion share 0.0e+00  (max |Im W| 1.5e-04)
+  p1_dyn    6.5921 -1.95e-05  nodes  1 (core  1)  crust weight  0.130  axion share 7.0e-07  delta-theta nodes 1  (max |Im W| 3.7e-05)
+BSK24: R = 11.945 km, crust-core break 11.125 km, drip 11.577 km
+  f_bg      2.0717 -1.36e-03  nodes  0 (core  0)  crust weight  0.024  axion share 0.0e+00  (max |Im W| 2.8e-04)
+  f_dyn     1.8634 -8.44e-04  nodes  0 (core  0)  crust weight  0.023  axion share 7.2e-07  delta-theta nodes 0  (max |Im W| 2.5e-05)
+  p1_bg     7.2753 -6.92e-06  nodes  1 (core  1)  crust weight  0.117  axion share 0.0e+00  (max |Im W| 1.0e-04)
+  p1_dyn    7.1987 -1.91e-04  nodes  1 (core  1)  crust weight  0.116  axion share 5.7e-07  delta-theta nodes 1  (max |Im W| 5.7e-05)
+BSK26: R = 11.282 km, crust-core break 10.549 km, drip 10.973 km
+  f_bg      2.2448 -1.59e-03  nodes  0 (core  0)  crust weight  0.025  axion share 0.0e+00  (max |Im W| 1.1e-04)
+  f_dyn     2.0347 -1.01e-03  nodes  0 (core  0)  crust weight  0.024  axion share 8.2e-07  delta-theta nodes 0  (max |Im W| 2.9e-05)
+  p1_bg     7.4733 +3.95e-06  nodes  1 (core  1)  crust weight  0.124  axion share 0.0e+00  (max |Im W| 1.1e-04)
+  p1_dyn    7.4035 -5.50e-04  nodes  1 (core  1)  crust weight  0.123  axion share 3.7e-07  delta-theta nodes 1  (max |Im W| 1.3e-04)
+SLY4: R = 11.226 km, crust-core break 10.592 km, drip 10.921 km
+  f_bg      2.2729 -1.61e-03  nodes  0 (core  0)  crust weight  0.011  axion share 0.0e+00  (max |Im W| 5.4e-04)
+  f_dyn     2.0707 -1.05e-03  nodes  0 (core  0)  crust weight  0.011  axion share 8.2e-07  delta-theta nodes 0  (max |Im W| 2.1e-05)
+  p1_bg     7.2425 +1.88e-06  nodes  1 (core  1)  crust weight  0.063  axion share 0.0e+00  (max |Im W| 1.3e-04)
+  p1_dyn    7.1749 -3.39e-04  nodes  1 (core  1)  crust weight  0.063  axion share 3.7e-07  delta-theta nodes 1  (max |Im W| 6.8e-05)
+DD2: R = 12.449 km, crust-core break 11.482 km, drip 11.973 km
+  f_bg      1.9628 -1.20e-03  nodes  0 (core  0)  crust weight  0.042  axion share 0.0e+00  (max |Im W| 2.0e-04)
+  f_dyn     1.7609 -7.41e-04  nodes  0 (core  0)  crust weight  0.039  axion share 6.8e-07  delta-theta nodes 0  (max |Im W| 2.2e-05)
+  p1_bg     6.8734 -4.27e-05  nodes  1 (core  1)  crust weight  0.246  axion share 0.0e+00  (max |Im W| 1.2e-04)
+  p1_dyn    6.7886 -1.12e-05  nodes  1 (core  1)  crust weight  0.243  axion share 6.7e-07  delta-theta nodes 1  (max |Im W| 2.7e-05)
+APR: R = 10.940 km, crust-core break 10.184 km, drip 10.655 km
+  f_bg      2.3464 -1.72e-03  nodes  0 (core  0)  crust weight  0.030  axion share 0.0e+00  (max |Im W| 9.5e-05)
+  f_dyn     2.1357 -1.11e-03  nodes  0 (core  0)  crust weight  0.029  axion share 8.8e-07  delta-theta nodes 0  (max |Im W| 2.3e-05)
+  p1_bg     7.7542 +5.29e-06  nodes  1 (core  1)  crust weight  0.191  axion share 0.0e+00  (max |Im W| 8.8e-05)
+  p1_dyn    7.6864 -9.17e-04  nodes  1 (core  1)  crust weight  0.189  axion share 3.0e-07  delta-theta nodes 1  (max |Im W| 1.7e-04)

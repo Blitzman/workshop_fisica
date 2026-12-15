@@ -767,3 +767,14 @@ With the same sequential sweep at 3, 6, 12, 24 and 48 kHz and the two shooting t
   - **Identificación.** Desde la semilla sin axión, el p1 de solo fondo de BSk22, BSk24 y DD2 fue a raíces de 10,9–11,7 kHz que no son p1. Resembrado en el p1 acoplado, cae 0,07–0,08 kHz por encima de él, como en las otras tres EOS. En BSk22 y DD2, el p1 dyn necesitó una semilla desplazada +8 %. Las autofunciones de las raíces con axión no se han comprobado.
   - No está validado externamente. Los decay_mismatch van de 4e-5 a 4e-3: ruido del disparo con PCHIP, que no afecta a los modos (ver arriba).
   - Scripts y datos: `axion_ns/N3_modes_fullgr_axion/explore_compose/`.
+- **Autofunciones de las raíces con axión (2026-12-15).** Script `explore_compose/eigen_axion.py`, salida `eigen_axion.txt` y `.json`.
+  - Método: las semillas se combinan como en `modes.incoming`. Con δθ: tres semillas y producto vectorial de X(R) y de δθ′ − L δθ en r_m. Solo fondo: dos semillas y X(R) = 0. Perfiles con SciPy y t_eval por segmentos.
+  - Identificación confirmada en las seis EOS, con y sin δθ:
+    - f: 0 nodos de W, 1–4 % del peso radial en la corteza.
+    - p1: 1 nodo de W en el núcleo, 6–25 % en la corteza.
+    - δθ tiene los mismos nodos que W: 0 en f, 1 en p1.
+    - Con y sin δθ, la parte de fluido de la autofunción es casi la misma (el peso en la corteza cambia menos de un 0,3 en la tercera cifra). Las raíces resembradas de p1 bg (BSk22, BSk24, DD2) son p1.
+  - El peso de la energía cinética del campo, $f_a^2 |δθ|^2$ con los pesos de N4, es de 3e-7 a 9e-7 del total radial.
+    - Este número no mide la importancia dinámica de δθ: incluir δθ baja f un 9–10 % respecto de solo fondo.
+    - El acoplamiento entra por el término de materia (n ∂m*/∂θ), no por la energía cinética del campo, que es pequeña porque $f_a^2$ ~ 4e-5 km² en unidades geométricas.
+    - Para medir el peso de δθ en el modo haría falta incluir ese término de acoplamiento en la energía. No se ha hecho.
