@@ -24,7 +24,21 @@ Reads: nothing (BSk26 analytic fits in `bsk26.py`).
 
 **Breaks of a piecewise EOS (2026-12-14).** `StarLogP` stops and restarts the ln p integration at every break p_t of the EOS with the same state (slow conversion: r, m, Phi, theta, theta' continuous), the right-hand side of each segment seeing only its own phase; it records `r_breaks` and `s_breaks`. The dense table has a node at every break radius (ln p there is the break itself) and is interpolated by one spline per phase; the metadata carry `r_breaks_km` and `p_breaks_MeV_fm3`, and `dense.interpolation` says so. Stars without breaks (BSk26) are unchanged. N3 uses the breaks (junction conditions, lab notebook section 10); N4 refuses stars with breaks, and N1 does not use them, so stars on CompOSE EOSs are valid only for N3. `eos_table.polytrope_energy` is used only by `tests/test_lmi_polytrope.py`, `eos_table.polytrope_jump` (Miniutti et al. 2003, eq. 10) only by `tests/test_density_jump.py`.
 
-**Fixed-mass stars (2026-12-15).** `--fixed-mass M` (`fixed_mass.py`, opt-in) writes only BSk26 stars of total gravitational mass M (M_total with the condensate, field energy of the tail included) without axion and for each `--nu-a`, p_c by Brent on the mass as `--benchmark`, into `outputs_fixedmass/` (not tracked by git): `star_m14_noaxion`, `star_m14_nua<nu>` (+ meta), `eos_bsk26.csv`, `manifest.json` (a nu_a with no condensate at that mass is listed under `missing`). `--procs` sets the pool (71 s on 12 cores for M = 1.4). No other S1 output is touched. Used by `N3_modes_fullgr_axion/explore_fixedmass/` (lab notebook section 16).
+**Fixed-mass stars (2026-12-15).** `--fixed-mass M` (`fixed_mass.py`, opt-in) writes only BSk26 stars of total gravitational mass M (M_total with the condensate, field energy of the tail included) without axion and for each `--nu-a`, p_c by Brent on the mass as `--benchmark`, into `outputs_fixedmass/` (tracked since 2026-12-16, 4 MB, because committed N5 and N6 results read it): `star_m14_noaxion`, `star_m14_nua<nu>` (+ meta), `eos_bsk26.csv`, `manifest.json` (a nu_a with no condensate at that mass is listed under `missing`). `--procs` sets the pool (71 s on 12 cores for M = 1.4). No other S1 output is touched. Used by `N3_modes_fullgr_axion/explore_fixedmass/` (lab notebook section 16), N5 (`f_m14_*`) and N6 `budget.py`.
+
+**Stars at background rtol 1e-11 (2026-12-16).** `outputs_rtol11/` (tracked, 7 MB) holds the stars of N6's error budget (lab notebook §23), with the nominal file names: `star_noaxion`, `star_nua4,5,11,12,15` (p_c = 100) and `star_m14_noaxion`, `star_m14_nua4,15`. Written by `--nu-a 4,5,11,12,15 --rtol 1e-11 --out DIR` and then `--fixed-mass 1.4 --nu-a 4,15 --rtol 1e-11 --out DIR`; the second run overwrote `manifest.json`, which therefore lists only the fixed-mass stars.
+
+**Index of stored stars (2026-12-16).**
+
+| folder | stars | command | time | tracked | read by |
+|---|---|---|---|---|---|
+| `outputs/` | BSk26, p_c = 100: no axion and the 12 nu_a of Paper II; LMI benchmark | `python -m S1_star_background.run` | 24 s | yes | N1-N6, T |
+| `outputs_intermediate/` | BSk26, p_c = 100, nine intermediate nu_a | ordinary run with `--nu-a ... --out` | about 20 s | yes | N6 sweep |
+| `outputs_fixedmass/` | BSk26 at M_total = 1.4: no axion, nu_a = 4, 6, 10, 15 | `--fixed-mass 1.4 --nu-a 4,6,10,15` | 39 s | yes | N5 `f_m14_*`, N6 budget, explore_fixedmass |
+| `outputs_rtol11/` | the error-budget stars at background rtol 1e-11 | see above | under 1 min | yes | N6 budget (`star11`) |
+| `outputs_extra/` | N4's extra stars | `--extra` (`make S1-extra`) | about 2 min | no (18 MB) | N4 checks |
+| (none) | CompOSE stars of explore_compose and explore_fixedmass | rebuilt by those scripts; p_c in `explore_fixedmass/compose_stars.json` | about 5 s each from the recorded p_c | catalogue only | N3 explorations |
+
 
 **Intermediate nu_a stars (2026-12-16).** `outputs_intermediate/` (tracked, 8 MB) holds the same BSk26 sequence at nu_a = 4.25, 4.5, 4.75, 12.25, 12.5, 12.75, 13.5, 14, 14.5 kHz, written by the ordinary run with `--out`: `python -m S1_star_background.run --nu-a 4.25,4.5,4.75,12.25,12.5,12.75,13.5,14,14.5 --out S1_star_background/outputs_intermediate` (26 s). Not part of the contracted `outputs/`; read by `N6_modes_strongly_damped/sweep.py` (lab notebook section 18) to refine branch tracking. Regenerating reproduces the tables to relative 1e-14 (not byte for byte).
 

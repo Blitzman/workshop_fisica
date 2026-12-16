@@ -1702,3 +1702,46 @@ José pide empezar el piloto de la hoja de ruta.
 
 **Decisión (José, 2026-12-16).** No se amplían los controles ordinarios: bastan las seis EOS que ya tenemos (BSk22, BSk24, BSk26, SLy4, DD2, APR). No se descargan tablas nuevas de CompOSE.
 - Consecuencia para §21 y §24: la malla ordinaria a 1,4 M☉ no baja de R = 11,14 km. Las inversiones que salgan de ella (APR con condensado a 10 kHz) se anotan sin citar sesgo.
+
+## 25. Piloto a otras masas (2026-12-16)
+
+José pide ampliar el piloto de §24 a otras masas.
+- **Configuración:** las mismas cuatro EOS (BSk26 tabulada, DD2, SLy4, APR) y ν_a = 4, 6, 10 kHz, a M_total = 1,2, 1,6 y 1,8 M☉. Es el rango de la malla ordinaria de §16; no se extrapola.
+- **Método:** el de §24, sin cambios. Controles: las estrellas ordinarias de `fmode.jsonl` de la misma EOS y masa; residuos frente a ajustes que excluyen la propia EOS.
+- **H25.1.** Hay condensado (θ_c ≥ 0,3) en todas las combinaciones, como en §24.
+- **H25.2.** El acortamiento de τ_f frente a la ordinaria de la misma EOS y masa se mantiene en todas las masas, pero su tamaño cambia con la compacidad.
+  - Con la misma ν_a, una estrella más masiva es más compacta y el condensado pesa relativamente menos en su estructura. Se espera que el efecto disminuya al aumentar M.
+  - El residuo condicionado a ν, si es una propiedad del condensado, debe mantener el signo en todas las masas.
+
+**Resultados del §25 (preliminares).** `pilot.py --masses 1.2,1.6,1.8`; 36 estrellas añadidas a `pilot.jsonl`, tabla completa en `pilot.md`.
+- Ejecución: 33 estrellas en unos 30 min en 12 núcleos (la estimación de 8–10 min se quedó corta; cada estrella tardó 90–195 s con la CPU llena).
+- **Búsqueda de p_c:** tres estrellas (APR, BSk26 y SLy4 a 1,8 M☉ y 10 kHz) no se acotaron al principio. La búsqueda solo subía p_c desde la estrella ordinaria, pero aquí el condensado *aumenta* M_total a p_c fijo (SLy4: 1,8115 M☉ al p_c ordinario). Se corrigió solo el sentido de la búsqueda (baja cuando la primera estrella ya pesa demasiado); el método no cambia. Repetidas en 80 s.
+- **H25.1 confirmada:** las 48 estrellas tienen condensado (θ_c = 2,50–3,14) y M_total en la masa pedida a 1e-9.
+- Resumen (rango sobre las cuatro EOS; τ/τ_ord frente a la ordinaria de la misma EOS y masa; Mahalanobis ordinario máximo 2,3):
+
+| M (M☉) | ν_a | τ/τ_ord − 1 % | τ dado ν y M % | Mahalanobis |
+|---|---|---|---|---|
+| 1,2 | 4 | −27 a −31 | −5,7 a −12,2 | 6,8–7,3 |
+| 1,2 | 6 | −29 a −36 | −6,3 a −15,4 | 6,6–8,2 |
+| 1,2 | 10 | −22 a −29 | −2,7 a −13,2 | 4,0–5,6 |
+| 1,4 | 4 | −26 a −28 | −8,5 a −12,5 | 5,6–6,2 |
+| 1,4 | 6 | −24 a −31 | −7,6 a −14,1 | 5,0–6,4 |
+| 1,4 | 10 | −17 a −24 | −3,7 a −11,5 | 2,7–4,0 |
+| 1,6 | 4 | −22 a −26 | −12,2 a −13,4 | 5,1–5,6 |
+| 1,6 | 6 | −19 a −26 | −10,9 a −13,6 | 4,3–5,3 |
+| 1,6 | 10 | −13 a −19 | −7,1 a −10,6 | 2,5–3,2 |
+| 1,8 | 4 | −18 a −24 | −14,8 a −22,0 | 5,5–7,4 |
+| 1,8 | 6 | −15 a −22 | −14,2 a −19,2 | 5,0–6,6 |
+| 1,8 | 10 | −10 a −15 | −10,9 a −14,9 | 3,4–5,4 |
+
+- **H25.2 confirmada en parte:**
+  - El acortamiento de τ_f frente a la ordinaria disminuye con la masa, como se esperaba (a 4 kHz, de −30 % a 1,2 M☉ a −19 % a 1,8 M☉), y con ν_a.
+  - El residuo condicionado a ν y M es negativo en las 48 estrellas, pero **no** disminuye con la masa: crece de −3 a −15 % (1,2 M☉) a −11 a −22 % (1,8 M☉). Sin explicación por ahora; puede influir que a 1,6–1,8 M☉ los ajustes se acerquen al borde de la malla ordinaria.
+  - Todas las estrellas con condensado quedan fuera de la envolvente ordinaria (Mahalanobis ≥ 2,5); las más próximas, a 10 kHz y 1,4–1,6 M☉.
+  - La inversión de (ν, τ) no tiene solución, o cae fuera de la malla, en casi todas las estrellas por encima de 1,4 M☉ y en BSk26, SLy4 y APR a 1,2 M☉. No se cita sesgo de masa salvo en DD2 a 1,2–1,4 M☉ (+2 % a +23 %).
+- **Almacenamiento de estrellas (José, 2026-12-16):**
+  - `S1_star_background/outputs_fixedmass/` pasa a estar en git (4 MB): resultados de N5 y N6 ya commiteados dependen de él.
+  - Las estrellas a rtol 1e-11 del presupuesto de errores (§23) pasan del scratchpad a `S1_star_background/outputs_rtol11/` (6,9 MB, en git); `budget.py` las lee por defecto.
+  - Las estrellas de CompOSE no se guardan: `explore_fixedmass/compose_stars.json` (`catalogue.py`) guarda p_c de las 72 (24 ordinarias, 48 con condensado). `fmode.py` y `pilot.py` reconstruyen cada estrella en un solo disparo. Comprobado con BSk26 a 10 kHz y 1,2 M☉: p_c y la raíz f idénticos bit a bit, 5,8 s frente a 94 s.
+  - `outputs_extra/` sigue fuera de git (18 MB, 2 min, solo lo usa N4).
+  - Índice de todas las estrellas guardadas en el CONTRACT de S1.

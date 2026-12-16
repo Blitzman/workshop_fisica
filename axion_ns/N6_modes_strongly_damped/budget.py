@@ -1,9 +1,9 @@
-"""Numerical error budget of representative roots (LAB_NOTEBOOK §23). Usage: python -m N6_modes_strongly_damped.budget --fine DIR [--jobs N]
+"""Numerical error budget of representative roots (LAB_NOTEBOOK §23). Usage: python -m N6_modes_strongly_damped.budget [--fine DIR] [--jobs N]
 
 Each root is recomputed with the Stage 3 exterior (`closed.Channel`) under one change at a time:
   nominal  rtol 1e-10 (interior, coupled exterior), vacuum far wave 1e-11, x_end = 15, S1 star at its default background tolerance;
   rtol11   integration tolerances divided by 10;   rtol12   divided by 100;
-  star11   S1 star regenerated with background rtol 1e-11 (DIR: same file names), which changes the interpolated background, the
+  star11   S1 star regenerated with background rtol 1e-11 (DIR, default S1 outputs_rtol11/: same file names), which changes the interpolated background, the
            Laurent table nodes and the complex continuation of the equilibrium;
   end12    far endpoint x_end = 12.
 Writes outputs_budget/budget.jsonl and budget.md. Preliminary.
@@ -106,7 +106,7 @@ def run(job):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--fine', required=True, help='folder with S1 stars at background rtol 1e-11 (same names as the nominal ones)')
+    ap.add_argument('--fine', default=str(S1 / 'outputs_rtol11'), help='folder with S1 stars at background rtol 1e-11 (same names as the nominal ones)')
     ap.add_argument('--jobs', type=int, default=10)
     ap.add_argument('--only', default=None, help='comma-separated labels')
     args = ap.parse_args(argv)

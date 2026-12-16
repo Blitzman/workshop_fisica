@@ -1,0 +1,124 @@
+{
+ "schema": "axion-table/1",
+ "name": "star_nua5",
+ "title": "Background profile (TOV + Klein-Gordon): dense state table from the ln p integration",
+ "n_rows": 7197,
+ "columns": [
+  {
+   "name": "r_km",
+   "dtype": "float64",
+   "unit": "km",
+   "description": "areal radius (node)"
+  },
+  {
+   "name": "ln_p",
+   "dtype": "float64",
+   "unit": "1",
+   "description": "natural log of the pressure in geometric units (km^-2); -inf in the fluid-free tail"
+  },
+  {
+   "name": "m_km",
+   "dtype": "float64",
+   "unit": "km",
+   "description": "gravitational mass inside r (G=c=1)"
+  },
+  {
+   "name": "Phi",
+   "dtype": "float64",
+   "unit": "1",
+   "description": "lapse potential, Phi(r0) = 0 unshifted (add Phi_shift from the metadata)"
+  },
+  {
+   "name": "theta",
+   "dtype": "float64",
+   "unit": "rad",
+   "description": "axion field a/f_a"
+  },
+  {
+   "name": "thetap",
+   "dtype": "float64",
+   "unit": "km^-1",
+   "description": "dtheta/dr"
+  }
+ ],
+ "parameters": {
+  "nu_a_kHz": 5.0,
+  "p0_MeV_fm3": 100.0,
+  "E0_geo_km2": 2.662759868359869e-06,
+  "E0_MeV_fm3": 2.0114011643856005,
+  "nc_fm3": 0.04022802328771201,
+  "beta": 0.88,
+  "sigma_N_MeV": 50.0,
+  "eps": 0.1,
+  "m_pi_MeV": 134.98,
+  "f_pi_MeV": 92.1,
+  "ma_per_km": 0.1047922510975841,
+  "fa2_geo": 5.3345322397573256e-05,
+  "theta_c": 3.1024098755939904,
+  "R_km": 11.352640014863212,
+  "M_km": 2.1457115560686604,
+  "M_msun": 1.453074827158534,
+  "Phi_shift": -0.4886343577052168,
+  "r_end_km": 154.49299479197146,
+  "M_total_km": 2.157754872669036,
+  "r_k_km": 11.352640014863212,
+  "KGEO": 1.3238333135663823e-06,
+  "MSUN_km": 1.4766696910334391,
+  "CKMS": 299792.458,
+  "HBARC_MeV_fm": 197.3269804593025,
+  "p_min_MeV_fm3": 9.124572027595528e-10,
+  "integrator": {
+   "variable": "ln p (structure, scalar as u = ln(pi - theta)), r (vacuum tail)",
+   "method": "DOP853",
+   "rtol": 1e-11,
+   "atol": 1e-30,
+   "max_step_km": 0.25,
+   "max_step_s": 0.25,
+   "start_r_km": 0.01,
+   "p_frac": 1e-10,
+   "shoot_tol": 1e-12,
+   "shooting": "Brent in u_c = ln(delta_c), decaying-branch match at r_match_km"
+  },
+  "delta_c": 0.03918277799580279,
+  "r_match_km": 59.06609160723263,
+  "match_lambda": 5.0,
+  "tail_lambda": 15.0,
+  "theta_match": 0.0010190954745775513,
+  "decay_mismatch": -1.1267049857620715e-07,
+  "dense": {
+   "n_rows": 7197,
+   "n_interior": 6198,
+   "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+   "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+   "interp_err": {
+    "p": 7.237801469437706e-10,
+    "m": 3.931860722373087e-13,
+    "Phi": 4.381245738115962e-12,
+    "theta": 1.195351261442242e-08,
+    "theta_p": 1.7165770812567e-08
+   },
+   "interp_max_err": 1.7165770812567e-08,
+   "interp_tol": 1e-05
+  }
+ },
+ "producer": {
+  "module": "S1_star_background",
+  "script": "run.py",
+  "git": {
+   "commit": "67e751d",
+   "dirty": true
+  },
+  "created": "2026-12-16T08:35:27Z",
+  "env": {
+   "python": "3.14.10",
+   "platform": "Darwin x86_64",
+   "sympy": "1.14.0",
+   "mpmath": "1.4.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "inputs": [],
+ "csv_sha256": "ab323503101c1a3b573dd79e6314443563780e9002852b6d61eb748b1c0e8122"
+}

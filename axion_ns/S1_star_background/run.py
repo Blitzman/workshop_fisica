@@ -10,7 +10,7 @@ Reads : nothing (BSk26 analytic fits are in bsk26.py).
         --extra: only the extra stars of N4 (extra.py) into outputs_extra/ (untracked)
         --benchmark: only the literature benchmark stars (benchmark.py: the LMI 1997 polytrope) into outputs/
         --fixed-mass M: only BSk26 stars of total mass M (M_sun), without axion and for each --nu-a (fixed_mass.py), into
-                        outputs_fixedmass/ (untracked)
+                        outputs_fixedmass/ (tracked)
 Writes: outputs/eos_bsk26.csv(+.meta.json)          BSk26 EOS table
         outputs/star_noaxion.csv(+.meta.json)       reference star without axion (p_c = 100 MeV/fm^3), dense state table
         outputs/star_nua<nu>.csv(+.meta.json)       star with condensate for each nu_a (kHz); default: the 12 values of

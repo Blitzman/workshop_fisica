@@ -58,6 +58,6 @@ python -m N5_mode_energy.flux --star S1_star_background/outputs/star_nua5.csv --
   - the steps of E_s and F_s at R;
   - the family split of F_s (metric, axion, cross) at radii in the tail;
   - `normalisation`: W(R), the surface radial displacement ξ^r(R) = e^{−λ(R)} W(R)/R, E_s(<R⁻), F_s(r_m), and E_s and F_s divided by |ξ^r(R)|², to compare stars at a common normalisation.
-- Fixed-mass f-mode files (`f_m14_*`) read the untracked stars of `S1_star_background/outputs_fixedmass/`. Regenerate them with `python -m S1_star_background.run --fixed-mass 1.4 --nu-a 4,6,10,15 --out S1_star_background/outputs_fixedmass` (about 40 s).
+- Fixed-mass f-mode files (`f_m14_*`) read the stars of `S1_star_background/outputs_fixedmass/` (tracked since 2026-12-16). They were made with `python -m S1_star_background.run --fixed-mass 1.4 --nu-a 4,6,10,15 --out S1_star_background/outputs_fixedmass` (about 40 s).
 - Acceptance for `flux.py` (José, 2026-12-16): balance within 2e-3 inside the star (r ≥ 0.2R) and through the exterior. The LMI checks of `run.py` above keep 1e-3.
 - Results in lab notebook §19 and §22. Preliminary; the split with the axion is not externally validated.

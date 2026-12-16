@@ -1,0 +1,143 @@
+{
+ "schema": "axion-manifest/1",
+ "module": "S1_star_background_fixed_mass",
+ "producer": {
+  "module": "S1_star_background_fixed_mass",
+  "script": null,
+  "git": {
+   "commit": "67e751d",
+   "dirty": true
+  },
+  "created": "2026-12-16T08:25:43Z",
+  "env": {
+   "python": "3.14.10",
+   "platform": "Darwin x86_64",
+   "sympy": "1.14.0",
+   "mpmath": "1.4.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seconds": 38.9,
+ "inputs": [],
+ "artifacts": [
+  {
+   "path": "S1_star_background/outputs_fixedmass/eos_bsk26.csv",
+   "sha256": "7e23e39e47c7e62bec309f1f5f29a5d23a84db5a44dcb72a78bb90497c512fc8",
+   "bytes": 251923
+  },
+  {
+   "path": "S1_star_background/outputs_fixedmass/star_m14_noaxion.csv",
+   "sha256": "98c2b1b93eb488d9ea97710c7ebbe4a110e8a8906a774bfb57d1e5f99a156207",
+   "bytes": 597760
+  },
+  {
+   "path": "S1_star_background/outputs_fixedmass/star_m14_nua4.csv",
+   "sha256": "f64d3026d06f207035af83ab53c30c7b0e11723ae01a2b7c93448ce881915e2f",
+   "bytes": 825686
+  },
+  {
+   "path": "S1_star_background/outputs_fixedmass/star_m14_nua6.csv",
+   "sha256": "4633191784bc6173bf99b396a3e79fc0f73273578a636403f9d67b389141a30b",
+   "bytes": 825935
+  },
+  {
+   "path": "S1_star_background/outputs_fixedmass/star_m14_nua10.csv",
+   "sha256": "4e48957f6c025fadd9093a8fc2d6fabec7f233e727b3e51f418df487ba0e464e",
+   "bytes": 825040
+  },
+  {
+   "path": "S1_star_background/outputs_fixedmass/star_m14_nua15.csv",
+   "sha256": "d25733c3112f473e4a23a8cb9e7adf471420e1c359fe0a0dc2027ec657513afb",
+   "bytes": 825975
+  }
+ ],
+ "summary": {
+  "n_ok": 2,
+  "n_fail": 0,
+  "n_descriptive": 0
+ },
+ "checks": [
+  {
+   "name": "Estrellas a masa fija M = 1.4 M_sun: 5 de 5 (peor |M - 1.4| = 2.0e-10 M_sun)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Tablas de estado: la spline reproduce la solución dentro de 1e-05 (peor 3.7e-08)",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "extra": {
+  "mass_msun": 1.4,
+  "mass_definition": "M_total (m at r_end) with the condensate; M_stop without axion",
+  "stars": {
+   "noaxion": {
+    "p0_MeV_fm3": 78.0487547207859,
+    "M_msun": 1.3999999999988288,
+    "M_total_msun": 1.3999999999988288,
+    "R_km": 11.750579691871447,
+    "trials": 10,
+    "seconds": 1.3,
+    "interp_max_err": 1.1306821910666427e-08
+   },
+   "4": {
+    "p0_MeV_fm3": 94.559805607,
+    "M_msun": 1.3917341739926539,
+    "M_total_msun": 1.4000000000203077,
+    "R_km": 11.36689924965777,
+    "trials": 9,
+    "seconds": 38.5,
+    "interp_max_err": 3.699408665182334e-08,
+    "theta_c": 2.963253594092705,
+    "delta_c": 0.17833905949708792,
+    "decay_mismatch": 5.5564522352839834e-09
+   },
+   "6": {
+    "p0_MeV_fm3": 88.18656186931345,
+    "M_msun": 1.3930281190509113,
+    "M_total_msun": 1.4000000002042363,
+    "R_km": 11.32638848900113,
+    "trials": 9,
+    "seconds": 36.8,
+    "interp_max_err": 3.3336734854913825e-08,
+    "theta_c": 3.1281170783259173,
+    "delta_c": 0.013475575263875968,
+    "decay_mismatch": -1.6790041259575493e-06
+   },
+   "10": {
+    "p0_MeV_fm3": 82.87139441214174,
+    "M_msun": 1.3958580020125582,
+    "M_total_msun": 1.4000000000183208,
+    "R_km": 11.311924712829866,
+    "trials": 9,
+    "seconds": 29.4,
+    "interp_max_err": 1.4503947303975776e-08,
+    "theta_c": 3.1414750495794346,
+    "delta_c": 0.00011760401035873909,
+    "decay_mismatch": -1.2102808425040833e-10
+   },
+   "15": {
+    "p0_MeV_fm3": 80.4069932753808,
+    "M_msun": 1.3974820016118306,
+    "M_total_msun": 1.3999999999992137,
+    "R_km": 11.285138450111232,
+    "trials": 8,
+    "seconds": 26.9,
+    "interp_max_err": 1.539798582004958e-08,
+    "theta_c": 3.1415923386616176,
+    "delta_c": 3.1492817552377635e-07,
+    "decay_mismatch": 1.0561449270749296e-09
+   }
+  },
+  "missing": {},
+  "nu_a_list": [
+   4.0,
+   6.0,
+   10.0,
+   15.0
+  ]
+ }
+}

@@ -4,7 +4,7 @@ For the universal-relation study (work plan step 5; lab notebook section 16). Th
 benchmark.py for the LMI polytrope. The mass held fixed is the total gravitational mass: M_total (m at r_end, field energy of the tail
 included) for a star with the condensate, M_stop for the star without axion (they are equal there). Each p_c trial shoots theta_c as usual.
 
-Writes into outputs_fixedmass/ (NOT tracked by git; about 0.8 MB per star):
+Writes into outputs_fixedmass/ (tracked since 2026-12-16: committed N5 and N6 results read these stars; about 0.8 MB per star):
     eos_bsk26.csv, star_m<M>_noaxion.csv and star_m<M>_nua<nu>.csv (+ .meta.json), e.g. star_m14_nua6.csv for M = 1.4,
     manifest.json (p_c, M, M_total, R, theta_c per star; nu_a for which no condensate exists at that mass).
 The main outputs/ of S1 are not touched.
@@ -73,7 +73,6 @@ def _solve(job):
 def run_fixed_mass(out_dir, mass, nus, kw, tol, procs):
     out_dir, tm = Path(out_dir), Timer()
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / '.gitignore').write_text('*\n!.gitignore\n')
     write_eos(out_dir, MODULE)
     jobs = [(nu, mass, kw, out_dir, tol) for nu in [None] + sorted(nus)]
     with get_context('fork').Pool(max(1, min(procs, len(jobs)))) as pool:

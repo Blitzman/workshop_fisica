@@ -5,7 +5,7 @@
   * the S1 fixed-mass stars (`python -m S1_star_background.run --fixed-mass 1.4`, outputs_fixedmass/): analytic BSk26 without axion
     (control) and with the condensate for each nu_a, f with delta theta (dyn) and background only (bg), seeded from N3's committed
     p_c = 100 roots (outputs/modes_axion.csv, read only).
-Numba integrator (lab notebook section 11). Usage: fmode.py [--procs N] > fmode.jsonl   (about 1 minute on 12 cores)
+Numba integrator (lab notebook section 11). Usage: fmode.py [--procs N] [--search] > fmode.jsonl   (about 1 minute on 12 cores)
 """
 import argparse, csv, json, sys, tempfile, time
 from multiprocessing import get_context
@@ -22,12 +22,14 @@ from N3_modes_fullgr_axion.tables import LaurentTables
 from S1_star_background import compose as CP, star as S
 from S1_star_background.export import write_eos, write_star
 from S1_star_background.star_logp import StarLogP
+import catalogue as CAT
 
 MASSES = (1.2, 1.4, 1.6, 1.8)
 FM = ROOT / 'S1_star_background' / 'outputs_fixedmass'
 SCAN = {r['eos']: r for r in (json.loads(l) for l in open(HERE.parent / 'explore_compose' / 'scan_noaxion.jsonl') if l.startswith('{'))}
 N3REF = {float(r['nu_a_kHz']): r for r in csv.DictReader(open(HERE.parent / 'outputs' / 'modes_axion.csv')) if r['mode'] == 'f'}
 FLAT = None
+CATALOGUE = {}                                         # compose_stars.json (catalogue.py): skip the mass search when present
 
 
 def x_of(M, R):
@@ -49,7 +51,8 @@ def compose_job(name, M):
     t0 = time.time()
     eos = CP.load(name)
     star = lambda q: StarLogP(None, p0=q, eos=eos, p_frac=CP.surface_p_frac(eos, q))
-    p0 = brentq(lambda q: star(q).M_stop / S.MSUN - M, 5, 1500, xtol=1e-8, rtol=1e-10)
+    k = CAT.key(name, None, M)
+    p0 = CATALOGUE[k]['p_c'] if k in CATALOGUE else brentq(lambda q: star(q).M_stop / S.MSUN - M, 5, 1500, xtol=1e-8, rtol=1e-10)
     d = Path(tempfile.mkdtemp())
     write_eos(d, 'test', eos)
     write_star(d, star(p0), 'star', 'test')
@@ -91,7 +94,10 @@ def main():
     global FLAT
     ap = argparse.ArgumentParser()
     ap.add_argument('--procs', type=int, default=12)
+    ap.add_argument('--search', action='store_true', help='ignore compose_stars.json and search p_c on the mass')
     args = ap.parse_args()
+    global CATALOGUE
+    CATALOGUE = {} if args.search else CAT.load()
     MD.use_integrator('numba')
     FLAT = compile_flat(load_ext(ROOT / 'D2_derive_nonradial' / 'outputs')[0])
     man = json.load(open(FM / 'manifest.json'))['extra']
