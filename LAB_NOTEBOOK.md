@@ -1745,3 +1745,60 @@ José pide ampliar el piloto de §24 a otras masas.
   - Las estrellas de CompOSE no se guardan: `explore_fixedmass/compose_stars.json` (`catalogue.py`) guarda p_c de las 72 (24 ordinarias, 48 con condensado). `fmode.py` y `pilot.py` reconstruyen cada estrella en un solo disparo. Comprobado con BSk26 a 10 kHz y 1,2 M☉: p_c y la raíz f idénticos bit a bit, 5,8 s frente a 94 s.
   - `outputs_extra/` sigue fuera de git (18 MB, 2 min, solo lo usa N4).
   - Índice de todas las estrellas guardadas en el CONTRACT de S1.
+
+## 26. Solapamiento con la muestra ordinaria y soporte de los ajustes (2026-12-16)
+
+Primera tarea de la hoja de ruta revisada (workplan §3, punto 1). Solo análisis de datos ya calculados (`fmode.jsonl`, `pilot.jsonl`); sin estrellas ni modos nuevos.
+- **Estrellas:** las 48 con condensado de §24–25 y las tres de BSk26 analítica a 1,4 M☉.
+- **Ajustes:** para cada estrella, el que excluye su EOS (para BSk26, toda la familia BSk) y, como sensibilidad, el que excluye la familia BSk.
+- **Soporte de un ajuste:** la envolvente convexa en (M, R) de sus estrellas de entrenamiento, no la malla entera.
+- **Tres puntos marcados por separado** dentro o fuera de ese soporte:
+  - el radio real (M, R) de la estrella;
+  - el radio deducido de la frecuencia a masa conocida, (M, R_ν);
+  - la inversión conjunta (M_inv, R_inv).
+- **Cuánto déficit sobrevive:** el residuo de τ dado ν y M se compara con la distribución de las ordinarias excluidas, usando solo las estrellas cuyo (M, R_ν) cae dentro del soporte. El resultado se da por masa y por EOS.
+- **H26.1.** El aumento del déficit condicionado a 1,6–1,8 M☉ (§25) se debe en buena parte a la extrapolación. Muchas de esas estrellas tienen (M, R_ν) fuera del soporte, porque el condensado sube ν y por tanto baja R_ν. Dentro del soporte el déficit sigue negativo, pero es menor y casi independiente de la masa.
+- **H26.2.** Ninguna ordinaria excluida tiene un residuo de τ dado ν y M tan negativo como el de las estrellas con condensado dentro del soporte. Si alguna llega, hay solapamiento y el déficit no basta para distinguirlas.
+
+**Resultados del §26 (preliminares).** `explore_fixedmass/overlap.py`, 1 s; salidas `overlap.json` y `overlap.md`. `joint.md` sale idéntico.
+- **Soporte de los ajustes:**
+  - En las ordinarias excluidas, solo 13 de 24 tienen (M, R_ν) dentro del soporte. Fuera quedan todas las de APR y DD2 y las de 1,2 M☉ de BSk22, BSk24 y SLy4.
+  - El residuo de τ dado ν y M de las ordinarias va de −6,3 % a +7,4 %, y dentro del soporte de −5,7 % a +5,3 %.
+  - En las ordinarias compactas fuera del soporte, el residuo deriva con la masa: APR pasa de +7,4 % (1,2 M☉) a −5,9 % (1,8 M☉), SLy4 de +5,3 % a −5,7 % y BSk26 de +4,5 % a −3,0 %.
+- **Estrellas con condensado:**
+  - Solo 14 de 48 tienen (M, R_ν) dentro del soporte de su ajuste: 10 de DD2 y 4 de BSk26. Con el ajuste de sensibilidad sin la familia BSk entran además APR y SLy4 a 1,8 M☉ y 10 kHz. El condensado sube ν, así que R_ν cae por debajo de los radios de entrenamiento en APR, SLy4 y BSk26 a masa baja.
+  - Las 14 tienen un residuo condicionado (−7,1 % a −17,3 %) por debajo del mínimo ordinario dentro del soporte (−5,7 %).
+- **H26.2 confirmada.** Ninguna ordinaria excluida llega al déficit de las estrellas con condensado dentro del soporte.
+- **H26.1 refutada en su mecanismo; el fondo se confirma.**
+  - El aumento con la masa no viene de que más estrellas queden fuera del soporte. Viene de la deriva del propio ajuste para EOS compactas, que también tienen sus ordinarias.
+  - Restando a cada estrella con condensado el residuo de la ordinaria de su misma EOS y masa (el mismo ajuste), la diferencia es plana en masa: mediana −11,2 %, −12,0 %, −12,2 % y −12,1 % a 1,2, 1,4, 1,6 y 1,8 M☉, con rango total de −5,8 % a −16,3 %.
+  - Esa diferencia es negativa en las 48 estrellas. Por ν_a: mediana −14,0 % (4 kHz), −13,4 % (6 kHz) y −9,4 % (10 kHz). Por EOS: APR y SLy4 −13,3 %, BSk26 −12,9 %, DD2 −8,9 %.
+  - DD2, casi todo dentro del soporte, ya era plana sin restar nada (−10,6 % a −15,4 %).
+- **Conclusión provisional:** la señal es un déficit de unos 9–14 % en τ_f dado ν y M, sin dependencia clara de la masa. El aumento hacia 1,8 M☉ de §25 es un artefacto de la forma de los ajustes. El déficit sigue sin ser una significancia de detección.
+- **Pendiente (workplan §3, punto 1):** propagar las incertidumbres observacionales al solapamiento antes de decidir la carta. Hacen falta valores supuestos de σ_ν, σ_τ y σ_M; José debe fijarlos.
+
+**§26b. Incertidumbres observacionales (José, 2026-12-16).** Valores supuestos por José: σ_ν = 1 %, σ_τ = 10 % y σ_M = 5 % (relativos, gaussianos, independientes).
+- **Estadístico:** el residuo r de τ dado ν y M, con el ajuste que excluye la EOS de la estrella.
+- **Error de r:** combina tres términos en cuadratura:
+  - la medida de τ;
+  - la propagación lineal de σ_ν y σ_M a través de τ_pred(ν, M), con derivadas numéricas sobre el propio ajuste;
+  - la dispersión intrínseca de las ordinarias excluidas (rms de leave-one-EOS-out, 3,97 %).
+- Se calcula z = r / σ_r con r en bruto y con la diferencia emparejada, y se comprueba con un Monte Carlo de 1e4 realizaciones por estrella. Se da también el número de estrellas independientes con el mismo z que haría falta para llegar a 3σ combinando, N = (3/z)².
+- Solo es un análisis: no cambia ningún método numérico de los módulos.
+- **H26.3.** Con estos errores, ninguna estrella sola se distingue: |z| < 2 en todas. σ_r queda en torno al 12–14 %, dominado por σ_τ y por la sensibilidad de τ_pred a ν (∂ln τ/∂ln ν del orden de −4). Para llegar a 3σ harían falta del orden de 5 a 15 estrellas.
+
+**Resultados del §26b (preliminares).** `overlap.py`, sección «Observational uncertainties» de `overlap.md`; 1 s más.
+- **Sensibilidades del ajuste a masa conocida** (48 estrellas de CompOSE):
+  - ∂ln τ_pred/∂ln ν va de −2,7 a +0,04 (mediana −1,8), no −4 como suponía la H26.3: a M fija, R_ν compensa parte de la dependencia en ν.
+  - ∂ln τ_pred/∂ln M va de −1,1 a +1,0 (mediana −0,5).
+- **σ_r = 10,8–12,3 %** (mediana 11,4 %). En la varianza, σ_τ pesa un 77 % (mediana), la dispersión intrínseca un 12 %, M un 8 % y ν un 3 %.
+- **z con r en bruto:** de −1,84 a −0,23 (mediana −0,98). Ninguna de las 51 estrellas llega a |z| = 2.
+  - Las de z mayor son SLy4 y APR a 1,8 M☉ y 4 kHz (r ≈ −22 %, z = −1,8). Su r incluye la deriva del ajuste de §26.
+  - El Monte Carlo, en ln(τ_obs/τ_pred), da z algo mayores, hasta −2,16 para esas dos estrellas: |z_mc − z| ≤ 0,31 por la no linealidad. P(r < 0) va de 0,60 a 0,99 (mediana 0,86).
+  - Las 14 estrellas dentro del soporte: z de −1,57 a −0,64, mediana −1,12.
+- **z con la diferencia emparejada**, cota optimista que supone la EOS conocida y no tiene término intrínseco: de −1,55 a −0,50, mediana −1,13.
+- **Estrellas independientes para 3σ combinando**, N = (3/z)² con la mediana de cada ν_a:
+  - en bruto, unas 8 a 4 y 6 kHz y unas 19 a 10 kHz;
+  - con la diferencia emparejada, unas 5, 6 y 11.
+- **H26.3 confirmada en lo esencial:** ninguna estrella sola se distingue con estos errores (|z| < 2 en el cálculo lineal) y harían falta del orden de 5–20 estrellas. Lo que domina es σ_τ, no la frecuencia.
+- **Consecuencia para la carta (workplan §2b):** con σ_τ = 10 % el déficit no da una señal en una sola estrella. Aun con σ_τ = 3 %, una estrella con r = −12 % (mediana dentro del soporte) da z ≈ −2,0. Con σ_τ → 0 queda un suelo de σ_r ≈ 5 % (dispersión intrínseca, M y ν) y z ≈ −2,4. Una sola estrella no basta con estos supuestos; haría falta una población. Esto es una estimación de orden de magnitud con errores supuestos, no un modelo de detección.
