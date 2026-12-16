@@ -1433,3 +1433,8 @@ José autoriza el paso 3 y todas las ejecuciones necesarias.
 - **Raíz sin identificar.** El seguimiento de p2 hacia abajo saltó a otra raíz poco amortiguada y dominada por el escalar: 11,7386 − 0,00046i (3 kHz) y 11,5553 − 0,00029i (2,8 kHz), cuando p2 está en 10,158 en N3.
   - El criterio de salto (1 kHz) es demasiado laxo para modos poco amortiguados.
   - Esa raíz no está en las tablas de N3, que solo siguen f, p1 y p2. Pendiente de identificar.
+
+**Estrellas intermedias en el repositorio (2026-12-16).** Las nueve estrellas de ν_a intermedio (4,25, 4,5, 4,75, 12,25, 12,5, 12,75, 13,5, 14 y 14,5 kHz) están ahora en `S1_star_background/outputs_intermediate/`, con seguimiento en git (8 MB).
+- Se regeneraron con la orden de S1 que figura en el CONTRACT y coinciden con las copias de trabajo usadas en §18 a 1e-14 relativo.
+- `sweep.py` las busca allí automáticamente.
+- `outputs/` de S1 no cambia.

@@ -37,8 +37,17 @@ def pick_angle(w, ma, branch, tol=0.15):
     return None
 
 
-def root(folder, nu_a, seed, branch, fn, eos='eos_bsk26.csv'):
-    st = StarTable(folder / eos, folder / f'star_nua{name(nu_a)}.csv')
+def star(folders, nu_a, eos='eos_bsk26.csv'):
+    """The star of this nu_a from the first folder that has it (with that folder's EOS table)."""
+    for folder in folders:
+        f = folder / f'star_nua{name(nu_a)}.csv'
+        if f.exists():
+            return StarTable(folder / eos, f)
+    raise FileNotFoundError(f'no star_nua{name(nu_a)}.csv in {[str(x) for x in folders]}')
+
+
+def root(folders, nu_a, seed, branch, fn):
+    st = star(folders, nu_a)
     angle = pick_angle(modes.omega_of(seed), st.ma, branch)
     if angle is None:
         return {'nu_a': nu_a, 'branch': branch, 'error': 'no ray angle'}
@@ -67,11 +76,13 @@ def main(argv=None):
     ap.add_argument('--stars', type=float, nargs='+', default=STARS)
     ap.add_argument('--branch', choices=['open', 'closed', 'auto'], default='open')
     ap.add_argument('--margin', type=float, default=0.3, help='kHz around threshold where both branches are tried')
-    ap.add_argument('--folder', default=None, help='S1 output folder (default S1 outputs/)')
+    ap.add_argument('--folder', default=None,
+                    help='S1 output folder searched first; then S1 outputs/ and outputs_intermediate/ (the extra nu_a stars)')
     ap.add_argument('--out', required=True)
     args = ap.parse_args(argv)
     from pathlib import Path
-    folder = Path(args.folder) if args.folder else ROOT / 'S1_star_background/outputs'
+    s1 = ROOT / 'S1_star_background'
+    folder = ([Path(args.folder)] if args.folder else []) + [s1 / 'outputs', s1 / 'outputs_intermediate']
     fn = matrices()
     up = sorted(x for x in args.stars if x >= args.start)
     down = sorted((x for x in args.stars if x < args.start), reverse=True)

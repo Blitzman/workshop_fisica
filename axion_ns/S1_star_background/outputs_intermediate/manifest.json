@@ -1,0 +1,356 @@
+{
+ "schema": "axion-manifest/1",
+ "module": "S1_star_background",
+ "producer": {
+  "module": "S1_star_background",
+  "script": null,
+  "git": {
+   "commit": "2e6f9f8",
+   "dirty": true
+  },
+  "created": "2026-12-16T07:31:07Z",
+  "env": {
+   "python": "3.14.10",
+   "platform": "Darwin x86_64",
+   "sympy": "1.14.0",
+   "mpmath": "1.4.1",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seconds": 26.2,
+ "inputs": [],
+ "artifacts": [
+  {
+   "path": "S1_star_background/outputs_intermediate/eos_bsk26.csv",
+   "sha256": "7e23e39e47c7e62bec309f1f5f29a5d23a84db5a44dcb72a78bb90497c512fc8",
+   "bytes": 251923
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_noaxion.csv",
+   "sha256": "8c3f843fa0ef6e0a4159c47f398d21b93077e216b5c2a97e8181b78ebe17dd52",
+   "bytes": 596348
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua4.25.csv",
+   "sha256": "0be8f5ac5d4d80dc96187f802dd0223aa81ccead332c98fd7526e3b5604c026e",
+   "bytes": 825318
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua4.5.csv",
+   "sha256": "627aeeaaef796d1f8ec24230f85cf0e1253377d47b827990a5af62d2d72b071c",
+   "bytes": 825577
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua4.75.csv",
+   "sha256": "30d197d86b943d51a9150f36b2db4fc239efa66c4740abd426cd71a00c74c857",
+   "bytes": 825523
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua12.25.csv",
+   "sha256": "8e7449524e720bb2eb74794e4144d2eca51a34c79046535e021db69b872238c0",
+   "bytes": 824954
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua12.5.csv",
+   "sha256": "0ec966b9ca72d0f3094afe6b0d40543379bb13906136e046f18b527e8db5e540",
+   "bytes": 825002
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua12.75.csv",
+   "sha256": "782b1395bf212f41c287c508efd9448a7f55d3cd70e59063923447479da69d96",
+   "bytes": 825195
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua13.5.csv",
+   "sha256": "b5ab37959ca68b4023dc2eb80d8980a08256febfb3290518087f2ca9264e1cc3",
+   "bytes": 825133
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua14.csv",
+   "sha256": "2bf870e27ec71166f229af6eb0f54f1b4ccbd3c052f514d9748b3d9d7350668b",
+   "bytes": 825231
+  },
+  {
+   "path": "S1_star_background/outputs_intermediate/star_nua14.5.csv",
+   "sha256": "19ef3008530f39fba3054b73cec17844e749564d2e27268a1828cf568361daa9",
+   "bytes": 825289
+  }
+ ],
+ "summary": {
+  "n_ok": 2,
+  "n_fail": 0,
+  "n_descriptive": 1
+ },
+ "checks": [
+  {
+   "name": "Fondo BSk26 sin axión, p_c = 100 MeV/fm^3: M = 1.536 M_sun, R = 11.71 km (Paper I: 1.53 M_sun, 11.7 km)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Tablas de estado: la spline cúbica reproduce la solución del integrador dentro de 1e-05 (peor caso 2.9e-08, 10 estrellas, peor: 4.25)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "Umbral del condensado: a 2.5 kHz no hay condensado con theta_c >= 0.3 (no se excluye theta_c < 0.3) y sí lo hay a 2.8 kHz (Paper I: desaparece por debajo de ~2.8 kHz)",
+   "ok": null,
+   "note": "nu_a = 2.8 no calculado en esta ejecución (descriptivo)"
+  }
+ ],
+ "extra": {
+  "stars": {
+   "noaxion": {
+    "M_msun": 1.535931322512015,
+    "R_km": 11.706896533045803,
+    "seconds": 0.4,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 5.3419224592586e-09,
+     "m": 1.0299595244148799e-11,
+     "Phi": 1.866163548842818e-11,
+     "theta": 0.0,
+     "theta_p": 0.0
+    },
+    "interp_max_err": 5.3419224592586e-09,
+    "interp_tol": 1e-05
+   },
+   "4.25": {
+    "M_msun": 1.4342148499953438,
+    "R_km": 11.362041038337681,
+    "theta_c": 3.0299619782842115,
+    "delta_c": 0.11163067530558152,
+    "r_match_km": 67.49551349994876,
+    "theta_match": 0.0008418437177200608,
+    "decay_mismatch": -1.683699924458102e-07,
+    "trials": 35,
+    "seconds": 4.2,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 2.9952858215447928e-09,
+     "m": 1.001047782857464e-11,
+     "Phi": 1.4206521734516285e-11,
+     "theta": 1.1482697541167018e-08,
+     "theta_p": 2.9302099989044557e-08
+    },
+    "interp_max_err": 2.9302099989044557e-08,
+    "interp_tol": 1e-05
+   },
+   "4.5": {
+    "M_msun": 1.4408394146647396,
+    "R_km": 11.35661184520211,
+    "theta_c": 3.063706258122969,
+    "delta_c": 0.077886395466824,
+    "r_match_km": 64.37155805894591,
+    "theta_match": 0.0009055104832154366,
+    "decay_mismatch": 2.51511523104434e-07,
+    "trials": 27,
+    "seconds": 3.6,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 1.5656010455021673e-09,
+     "m": 1.0464919186958677e-11,
+     "Phi": 1.4666888951871126e-11,
+     "theta": 1.1521240904395506e-08,
+     "theta_p": 2.453398980982303e-08
+    },
+    "interp_max_err": 2.453398980982303e-08,
+    "interp_tol": 1e-05
+   },
+   "4.75": {
+    "M_msun": 1.447166587863874,
+    "R_km": 11.35381473595519,
+    "theta_c": 3.0865809773872535,
+    "delta_c": 0.05501167620253974,
+    "r_match_km": 61.578500622659845,
+    "theta_match": 0.0009643399095557731,
+    "decay_mismatch": -1.6339574222202966e-10,
+    "trials": 19,
+    "seconds": 2.7,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 1.6910028634612665e-09,
+     "m": 9.416550141461472e-12,
+     "Phi": 1.1094074587154829e-11,
+     "theta": 1.1709017693773302e-08,
+     "theta_p": 2.053158413852388e-08
+    },
+    "interp_max_err": 2.053158413852388e-08,
+    "interp_tol": 1e-05
+   },
+   "12.25": {
+    "M_msun": 1.5211955584534904,
+    "R_km": 11.358671832595643,
+    "theta_c": 3.141588871366779,
+    "delta_c": 3.7822230142106103e-06,
+    "r_match_km": 30.83355003356276,
+    "theta_match": 0.0018086572068549403,
+    "decay_mismatch": 2.1614374484915157e-09,
+    "trials": 25,
+    "seconds": 2.8,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 3.029276321387985e-09,
+     "m": 6.503042078772168e-12,
+     "Phi": 1.2662516251697795e-11,
+     "theta": 1.4874585117414433e-08,
+     "theta_p": 2.9116677326316354e-10
+    },
+    "interp_max_err": 1.4874585117414433e-08,
+    "interp_tol": 1e-05
+   },
+   "12.5": {
+    "M_msun": 1.5220814008461983,
+    "R_km": 11.357990102231055,
+    "theta_c": 3.141589900107942,
+    "delta_c": 2.7534818511582223e-06,
+    "r_match_km": 30.443370739178825,
+    "theta_match": 0.0018215864010147854,
+    "decay_mismatch": 2.533075150483007e-09,
+    "trials": 20,
+    "seconds": 2.3,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 1.3609060609386499e-09,
+     "m": 6.949844540917196e-12,
+     "Phi": 1.4857048952129775e-11,
+     "theta": 1.4968405570320894e-08,
+     "theta_p": 2.917148591508781e-10
+    },
+    "interp_max_err": 1.4968405570320894e-08,
+    "interp_tol": 1e-05
+   },
+   "12.75": {
+    "M_msun": 1.522929911614983,
+    "R_km": 11.357274415035153,
+    "theta_c": 3.1415906492774393,
+    "delta_c": 2.0043123537847233e-06,
+    "r_match_km": 30.06843190223885,
+    "theta_match": 0.0018339941345451483,
+    "decay_mismatch": 7.842020606858078e-10,
+    "trials": 20,
+    "seconds": 2.3,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 4.1006648297364925e-09,
+     "m": 7.288229155166572e-12,
+     "Phi": 1.540919394199013e-11,
+     "theta": 1.5026611748122102e-08,
+     "theta_p": 2.935512647526228e-10
+    },
+    "interp_max_err": 1.5026611748122102e-08,
+    "interp_tol": 1e-05
+   },
+   "13.5": {
+    "M_msun": 1.5252732015183808,
+    "R_km": 11.354948238058935,
+    "theta_c": 3.1415918810867596,
+    "delta_c": 7.725030337240942e-07,
+    "r_match_km": 29.026596975973536,
+    "theta_match": 0.0018683101949880851,
+    "decay_mismatch": -1.8322000253108929e-09,
+    "trials": 20,
+    "seconds": 2.6,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 2.427601306418099e-09,
+     "m": 6.400642657225638e-12,
+     "Phi": 1.5621100188674613e-11,
+     "theta": 1.5105841808479398e-08,
+     "theta_p": 2.9554805768718824e-10
+    },
+    "interp_max_err": 1.5105841808479398e-08,
+    "interp_tol": 1e-05
+   },
+   "14": {
+    "M_msun": 1.526685803583386,
+    "R_km": 11.353270057285128,
+    "theta_c": 3.1415922447118363,
+    "delta_c": 4.0887795686631294e-07,
+    "r_match_km": 28.393788483131353,
+    "theta_match": 0.001888966551964755,
+    "decay_mismatch": -3.256727740205323e-09,
+    "trials": 20,
+    "seconds": 2.4,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 6.714390802969951e-09,
+     "m": 6.209536037233127e-12,
+     "Phi": 1.4938371982542294e-11,
+     "theta": 1.5158084401804607e-08,
+     "theta_p": 2.975951498436379e-10
+    },
+    "interp_max_err": 1.5158084401804607e-08,
+    "interp_tol": 1e-05
+   },
+   "14.5": {
+    "M_msun": 1.5279938956808945,
+    "R_km": 11.351507775056538,
+    "theta_c": 3.141592437278982,
+    "delta_c": 2.163108110988629e-07,
+    "r_match_km": 27.80442211725289,
+    "theta_match": 0.0019080153225964015,
+    "decay_mismatch": 8.912461274564e-10,
+    "trials": 20,
+    "seconds": 2.4,
+    "n_rows": 7197,
+    "n_interior": 6198,
+    "nodes": "uniform in ln p + uniform in r + geometric near the centre",
+    "interpolation": "two cubic splines (not-a-knot), split at R_stop; the tail has no ln p",
+    "interp_err": {
+     "p": 1.7148967311528853e-09,
+     "m": 5.675841462190983e-12,
+     "Phi": 7.93670553756152e-12,
+     "theta": 1.520987767326513e-08,
+     "theta_p": 2.986517235237521e-10
+    },
+    "interp_max_err": 1.520987767326513e-08,
+    "interp_tol": 1e-05
+   }
+  },
+  "condensate_exists": {
+   "2.5": false
+  },
+  "nu_a_list": [
+   4.25,
+   4.5,
+   4.75,
+   12.25,
+   12.5,
+   12.75,
+   13.5,
+   14.0,
+   14.5
+  ],
+  "witness": false
+ }
+}
