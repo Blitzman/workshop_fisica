@@ -1648,3 +1648,57 @@ Cambio relativo máximo sobre las cuatro variaciones (Re / Im):
   - w1 a 15 kHz, con sv2 = 3,7e-5, cambia solo 1,5e-7: el mal condicionamiento de la matriz no se traduce en error de la raíz con estas variaciones.
 - **Comparación entre métodos.** f a 4 kHz en N6 nominal frente a N5/N3: ΔRe = 9e-9 kHz y ΔIm = 6e-10 kHz (5e-7 relativo).
 - **No cubierto:** la densidad de nodos de las tablas de Laurent y la forma asintótica en el extremo lejano (tensión escalar residual despreciada). Estas variaciones comparten interior, ecuaciones y fondo, así que acotan solo los errores numéricos, no los del modelo.
+
+## 24. Piloto emparejado con otras EOS a masa fija (2026-12-16)
+
+José pide empezar el piloto de la hoja de ruta.
+- **Estrellas:** BSk26 tabulada (control frente a la analítica), DD2, SLy4 y APR, a M_total = 1,4 M☉ con ν_a = 4, 6 y 10 kHz.
+- **Método existente, sin cambios:**
+  - S1 `StarLogP` con la EOS de CompOSE (corteza externa SLy4, PCHIP, cortes con condiciones de salto, como en §10–12);
+  - p_c por Brent sobre la masa total, con la energía de la cola, como `fixed_mass.py`;
+  - modo f acoplado (δθ dinámico) con el integrador Numba de N3, como `fmode.py`.
+- **Controles ordinarios:** las estrellas de 1,4 M☉ de `fmode.jsonl`.
+- **Se anota:** M_total, M(R), R, θ_c, existencia del condensado (θ_c ≥ 0,3), radios de corte y decay_mismatch.
+- **Comparación sin sesgo de muestra:** los residuos de cada EOS con condensado se miden frente a ajustes que excluyen esa EOS, con las métricas de §21 (Δν, Δτ, τ dado ν y M, Mahalanobis, inversión).
+- **Fuera del piloto:** N5 en estas estrellas. Antes hay que comprobar los términos de superficie en los cortes internos.
+- **H24.1.** La BSk26 tabulada con condensado reproduce la analítica a 1,4 M☉ dentro de unos 1e-3 en ν_f y τ_f, como en la estrella ordinaria (1,8980 frente a 1,8968 kHz; 199,11 frente a 199,35 ms).
+- **H24.2.** El efecto no es propio de BSk26. A 4 kHz, DD2, SLy4 y APR con condensado dan residuos de τ_f del mismo signo y de magnitud parecida (−10 % a −25 %), y un residuo condicionado a ν de −5 % a −10 %. Si alguna EOS da un residuo condicionado compatible con cero, la señal de §21 depende de la EOS.
+
+**Resultados del §24 (preliminares).** `explore_fixedmass/pilot.py`; salidas `pilot.jsonl` y `pilot.md`.
+- Ejecución: BSk26 tabulada a 4 kHz sola (77 s); las otras 11 estrellas en paralelo, 2 min 41 s. La estimación de 1,5–2 min se quedó corta por la contención de CPU.
+- Las doce estrellas tienen condensado (θ_c = 2,79–3,14) y M_total = 1,4 M☉ a 1e-8, con 10–17 iteraciones de Brent. Los cortes son los de §10–12.
+- Residuos frente a ajustes que excluyen la propia EOS (para BSk26, toda la familia BSk):
+
+| EOS | ν_a | R (km) | ν_f (kHz) | τ_f (ms) | Δν % | Δτ % | τ dado ν y M % | Mahalanobis | (M, R) invertidos |
+|---|---|---|---|---|---|---|---|---|---|
+| BSk26 tab. | 4 | 11,363 | 2,0734 | 144,90 | +5,7 | −19,0 | −9,5 | 5,6 | sin solución |
+| BSk26 tab. | 6 | 11,322 | 2,0555 | 147,71 | +4,3 | −16,7 | −9,3 | 5,0 | sin solución |
+| BSk26 tab. | 10 | 11,308 | 2,0030 | 161,47 | +1,5 | −8,6 | −5,8 | 2,7 | 1,546; 11,551 |
+| DD2 | 4 | 12,733 | 1,7686 | 197,54 | +3,5 | −19,6 | −12,5 | 6,2 | 1,665; 13,102 |
+| DD2 | 6 | 12,592 | 1,7821 | 190,46 | +2,9 | −19,9 | −14,1 | 6,4 | 1,724; 13,169 |
+| DD2 | 10 | 12,524 | 1,7364 | 209,15 | −0,4 | −10,7 | −11,5 | 4,0 | 1,624; 13,200 |
+| SLy4 | 4 | 11,276 | 2,1154 | 139,96 | +7,9 | −21,1 | −8,5 | 6,1 | sin solución |
+| SLy4 | 6 | 11,243 | 2,0957 | 142,74 | +6,5 | −18,9 | −8,3 | 5,5 | sin solución |
+| SLy4 | 10 | 11,235 | 2,0430 | 155,30 | +3,7 | −11,6 | −4,9 | 3,4 | 1,552; 11,285 |
+| APR | 4 | 11,000 | 2,1741 | 133,18 | +7,6 | −20,1 | −8,5 | 5,8 | sin solución |
+| APR | 6 | 10,969 | 2,1506 | 137,08 | +6,0 | −17,2 | −7,6 | 5,0 | sin solución |
+| APR | 10 | 10,952 | 2,0992 | 149,23 | +3,3 | −9,5 | −3,7 | 2,8 | 1,528; 10,984 (fuera de la malla) |
+
+- **H24.1 confirmada para ν, solo en parte para τ.**
+  - BSk26 tabulada frente a analítica: ν difiere en +9,6e-4, +1,3e-3 y +2,2e-3 (4, 6, 10 kHz), y τ en −2,4e-3, −4,2e-3 y −7,9e-3, frente a 6e-4 y −1,2e-3 en la ordinaria.
+  - La diferencia en τ crece con ν_a hasta el 0,8 % a 10 kHz. Es pequeña frente a los residuos (−8 % a −19 %) pero no es 1e-3; probablemente es la interpolación PCHIP de la EOS (§12). Sin comprobar.
+- **H24.2 confirmada: el efecto no es propio de BSk26.**
+  - A 4 kHz las cuatro EOS dan Δτ entre −19 % y −21 % frente a ajustes que las excluyen. El residuo condicionado a ν va de −8,5 % a −12,5 %, y Mahalanobis de 5,6 a 6,2, frente a un máximo ordinario de 2,3.
+  - Frente a la estrella ordinaria de la misma EOS y masa, τ_f baja de forma muy uniforme: −27,2 % (BSk26), −28,1 % (DD2), −27,4 % (SLy4) y −25,7 % (APR). R baja entre un 3,0 % y un 3,5 %.
+  - Con el condicionamiento a ν, DD2 destaca: −12,5 % a −14 %, y la inversión, dentro de la malla, sobreestima M en un 19–23 %.
+  - En BSk26, SLy4 y APR a 4–6 kHz las dos relaciones no admiten solución, como en §21. APR a 10 kHz cae fuera de la malla (R < 11,14 km) y no se cita.
+  - A 10 kHz el efecto disminuye en todas (Mahalanobis 2,5–4,0), como en BSk26.
+- **Límites:**
+  - una sola masa (1,4 M☉);
+  - EOS nucleónicas, cuyos controles ordinarios son las mismas seis EOS de §16;
+  - sin N5 en estas estrellas;
+  - la malla ordinaria no cubre R < 11,14 km a 1,4 M☉.
+- **Siguiente:** más controles ordinarios de radio pequeño o de materia exótica, y otras masas. Lo que importa es si alguna estrella ordinaria cae en la región de (ν, τ) de las estrellas con condensado.
+
+**Decisión (José, 2026-12-16).** No se amplían los controles ordinarios: bastan las seis EOS que ya tenemos (BSk22, BSk24, BSk26, SLy4, DD2, APR). No se descargan tablas nuevas de CompOSE.
+- Consecuencia para §21 y §24: la malla ordinaria a 1,4 M☉ no baja de R = 11,14 km. Las inversiones que salgan de ella (APR con condensado a 10 kHz) se anotan sin citar sesgo.

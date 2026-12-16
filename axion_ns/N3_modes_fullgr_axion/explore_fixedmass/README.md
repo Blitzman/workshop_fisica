@@ -7,3 +7,5 @@ Exploratory, not part of N3's run or contract; N3's `outputs/` and `compiled/` a
 | (S1) `python -m S1_star_background.run --fixed-mass 1.4` | BSk26 stars of 1.4 M_sun without axion and for each nu_a (3-15 kHz; none at 2.8) | `S1_star_background/outputs_fixedmass/` (untracked, 71 s) |
 | `fmode.py` | l = 2 f-mode (Numba): six CompOSE EOSs at 1.2-1.8 M_sun, and the S1 fixed-mass stars (dyn and bg) | `fmode.jsonl` (21 s, 12 cores) |
 | `analysis.py` | AK98-form fits on the 24 no-axion stars, scatter, deviations of the axion stars | `relations.json`, `table.md`, `fmode_relations.png` |
+| `joint.py` | joint frequency-damping test: held-out scatter, tau given nu, Mahalanobis, (M, R) inversion (notebook §21) | `joint.json`, `joint.md` (2 s) |
+| `pilot.py` | condensed CompOSE stars (BSK26 tabulated, DD2, SLY4, APR) at M_total = 1.4 Msun, nu_a = 4, 6, 10 kHz; coupled f; `--analyse` against fits leaving the EOS out (notebook §24) | `pilot.jsonl`, `pilot.md` (about 3 min on 12 cores) |
