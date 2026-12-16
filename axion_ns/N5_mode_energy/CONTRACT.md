@@ -92,3 +92,8 @@ python -m N5_mode_energy.eta_control      # about 1 min
 - `eta_control.py` defines the variational control L2(η): η multiplies the 14 monomials of L2 that mix the axion with the metric or the fluid.
 - It compares the pure Klein–Gordon operator of the axion-only monomials with the scalar block of the reduced matrix that N6's `classify.scaled` keeps at η = 0.
 - Writes `outputs_structure/eta_control.json`. The two agree to about 6e-3 of the operator inside the star.
+
+## C: ordinary APR at the radius of the condensed star (lab notebook §29; stage initial)
+- The star `outputs_structure/stars/` is not tracked. It is rebuilt in seconds from `N3.../explore_fixedmass/compose_stars.json` (key `APR|0|1.4`); the commands are in notebook §29.
+- `flux.py --profile` runs on it unchanged; the direct density needs no junction terms at the EOS breaks.
+- `structure.md` table C gives the pairs at 1.4 Msun.

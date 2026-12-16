@@ -1955,3 +1955,123 @@ José pide empezar el punto D del punto 2 del workplan. Dos partes; la segunda s
   - El control variacional está definido y documentado; se puede usar si una afirmación sobre los ceros desacoplados lo exige.
 - **D (punto 2 del workplan) queda hecho:** D1 justifica la superficie desde la acción y mejora el balance; D2 define el control η = 0 variacional y lo compara con el de §15.
 - **Siguiente en el punto 2:** C (APR ordinaria de radio parecido; términos de unión en los cortes de la EOS). Con la densidad directa de D1, en los cortes solo hace falta que e_s y f_s sean integrables y f_s continuo: no hay término de superficie que tratar.
+
+## 29. C: comparación con APR ordinaria de radio parecido (2026-12-16)
+
+José pide empezar el punto C del punto 2 del workplan.
+- **Por qué esta pareja.** La BSk26 con condensado a 4 kHz y 1,4 M☉ tiene R = 11,367 km. La APR ordinaria a 1,4 M☉ tiene R = 11,339 km (−0,25 %). Comparar las dos separa el efecto del condensado del de la compacidad.
+  - Frecuencia y amortiguamiento: 2,0714 kHz y 145,25 ms con condensado, frente a 2,0074 kHz y 179,32 ms en APR (§16, §24).
+- **Términos de unión en los cortes.** Con la vía directa de D1, comprobado en SymPy sobre los monomios:
+  - e_s no contiene derivadas de la densidad (ni x1 = n0', ni x2, ni c_s², ni d c_s²/dp), solo Φ, λ, λ', θ0' y valores de fondo;
+  - en f_s los dos términos con x1 (W_t W y W W_t) se cancelan entre sí.
+  - Por tanto, en un salto de densidad no hay términos delta: E_s y F_s se integran por trozos y basta comprobar que F_s es continuo en cada corte. Tampoco hace falta d c_s²/dp de la tabla PCHIP, que solo usaba la vía Noether.
+- **Plan:**
+  1. Reconstruir la APR ordinaria de 1,4 M☉ desde `compose_stars.json` (p_c, un disparo) y escribir la estrella y la EOS en `N5_mode_energy/outputs_structure/stars/`. Fuera de git: se rehace en segundos.
+  2. Ejecutar `flux.py --profile` sobre su modo f (unos 80 s).
+  3. Comprobar el balance directo y la continuidad de F_s en los cortes.
+  4. Aplicar la descomposición de §27 B: BSk26 con condensado frente a APR ordinaria, a ξ^r(R) fijo.
+- No hay método nuevo: N5 ya integra por segmentos entre los cortes (`tables.segments`), como N3.
+- **H29.1.** El balance directo en APR cierra a ≲ 1e-4 y F_s es continuo en los cortes a ≲ 1e-6.
+- **H29.2.** Frente a APR con casi el mismo M y R, el condensado acorta τ_f un 19 %, sobre todo por la frecuencia (−4 d ln ω ≈ −0,12). El resto, d ln τ − (−4 d ln ω) ≈ −0,09, se reparte entre inercia y solapamiento, que aquí no se cancelan porque los perfiles de densidad son distintos.
+
+**Resultados de C (preliminares).** APR ordinaria de 1,4 M☉ reconstruida desde el catálogo: M = 1,40004 M☉ y R = 11,3390 km. `flux.py --profile` tardó 87 s.
+- **Modo f:** ν = 2,0073987 − 0,00088753i kHz y τ = 179,32 ms. Coincide con §24 a 1e-8 (semilla).
+- **H29.1 confirmada.**
+  - Balance directo: 3,2e-6 dentro y 3,3e-6 fuera.
+  - F_s en los cortes, extrapolado por parábolas desde cada lado: saltos relativos de 1,0e-6 (r = 10,409 km) y 1,4e-6 (10,987 km). Están al nivel de la cuadratura y no hay término delta.
+  - En cambio, la vía Noether falla en esta estrella: desviación máxima de 3,5, con una s(r) que salta en los cortes. Esto confirma que el cambio de §28 era necesario para C.
+- **Descomposición a ξ^r(R) fijo** (`structure.md`, tabla C; los siete términos suman d ln τ a 3e-16):
+
+  | par | R/R_ref | τ/τ_ref | d ln τ | d ln I_N | −2 d ln Q | −4 d ln ω | d ln c_E | −d ln c_L | d ln c_ext |
+  |---|---|---|---|---|---|---|---|---|---|
+  | BSk26 con condensado (4 kHz) / APR ordinaria | 1,0025 | 0,810 | −0,211 | −0,191 | +0,170 | −0,126 | +0,012 | −0,068 | −0,008 |
+  | BSk26 ordinaria / APR ordinaria | 1,0363 | 1,112 | +0,106 | −0,236 | +0,156 | +0,227 | +0,121 | −0,163 | +0,001 |
+  | BSk26 con condensado / BSk26 ordinaria (§27) | 0,9673 | 0,729 | −0,317 | +0,045 | +0,014 | −0,352 | −0,110 | +0,095 | −0,009 |
+
+- **Frente a una estrella ordinaria de casi el mismo M y R, el condensado sigue acortando τ_f (−19 %).**
+  - La frecuencia es el término más grande (−4 d ln ω = −0,126).
+  - Inercia y solapamiento vuelven a compensarse en buena parte (neto −0,021), aunque los perfiles de densidad son distintos.
+  - El resto viene sobre todo de c_L (−0,068): la luminosidad relativista por Q_N² ω⁶ es un 7 % mayor en la estrella con condensado.
+- **H29.2:** confirmada en cuanto a la frecuencia y refutada en el reparto del resto. Lo que queda no es inercia ni solapamiento, sino el factor relativista c_L.
+- **Lectura:** a igual M y R, el f-mode de la estrella con condensado no es el de una estrella ordinaria del mismo tamaño.
+  - Su frecuencia es un 3,2 % mayor, ¿por el núcleo más blando del condensado? No se ha comprobado.
+  - Su factor de radiación es un 7 % mayor.
+  - El efecto del condensado no se reduce a la compacidad, en línea con §26 (diferencia emparejada ≈ −12 %, con el ajuste ordinario de los seis EOS).
+- **Limitaciones:** una sola pareja (1,4 M☉, 4 kHz) y una sola EOS ordinaria de referencia. No se ha comprobado en otras masas ni frecuencias.
+
+## 30. Anchuras parciales de los modos de presión frente a Cowling (2026-12-16)
+
+José pide el punto 3 del workplan: anchuras parciales (ondas gravitatorias y axiones) de p1 y p2 a 6 kHz frente a Cowling, y p2 a 4 y 8 kHz.
+- **Fondos emparejados.** N1 (Cowling) y N3 (GR completa) usan las mismas estrellas de S1 a presión central fija; a 6 kHz, M = 1,4724 M☉ y R = 11,3547 km en ambos.
+- En Cowling no hay ondas gravitatorias, así que la anchura de Cowling es toda axiónica: Γ = −2 Im ω, y aquí se cita −Im ν en Hz.
+- **Datos guardados, −Im ν (Hz), Cowling (N1) / GR (N3):**
+  - p1 a 6 kHz: 1,705 / 1,055 (GR/C = 0,62);
+  - p2 a 6 kHz: 12,77 / 9,95 (0,78);
+  - p2 a 4 kHz: 1,27 / 2,71 (2,1: inversión);
+  - p2 a 8 kHz: 1,00 / 0,116 (0,12: mínimo muestreado en GR).
+- **Las frecuencias difieren:** Re ν de Cowling queda 0,6 kHz (p1) y 0,4 kHz (p2) por encima de GR. Es la diferencia habitual de Cowling.
+- **Método:** `N5 flux.py` en los cuatro modos, con semilla de N3; las fracciones de flujo en r_m dan Γ_GW = f_metric Γ y Γ_a = f_axion Γ. No hay método nuevo. Los términos cruzados axión–métrica son ≤ 1e-6 en r_m.
+- **H30.1.** La anchura gravitatoria es pequeña en los cuatro casos:
+  - p1 a 6 kHz: Γ_GW ≈ 0,03–0,04 Hz, como en p1 ordinaria (0,032 Hz) y en p1 a 4 kHz (0,14 × 0,262 = 0,037 Hz); es decir, 3–4 % de Γ.
+  - p2: Γ_GW ~ 1e-3 Hz o menos (p2 ordinaria 2e-4 Hz; a 5 kHz, 6e-4 Hz).
+  - Por tanto, la diferencia entre GR y Cowling, en los dos sentidos, está en el canal axiónico (Γ_a^GR frente a Γ^C) y no se debe a que GR añada un canal.
+- **H30.2 (interpretación, no se prueba aquí).** En los dos cálculos, la anchura axiónica de p2 frente a ν_a tiene la misma forma: un máximo a 5–6 kHz, un mínimo cerca de 8 kHz y una subida hasta el umbral (Re ν = ν_a, entre 11 y 12 kHz).
+  - GR y Cowling difieren en la posición y la profundidad de esas estructuras, porque cambian la frecuencia y la forma del modo.
+  - Comparar a igual ν_a compara puntos distintos de la curva; de ahí la inversión a 4 kHz y el cociente de 0,12 a 8 kHz.
+- **Cautela:** en p2, Γ_GW/Γ puede ser 1e-4–1e-3, comparable al residuo de balance de los modos p con condensado (4–9e-4, §28). La fracción se lee localmente en r_m, donde el balance cierra, pero se anotará junto al residuo de cada caso.
+
+**Resultados (preliminares).** Cuatro ejecuciones de `flux.py` en paralelo, 85 s, en `N5_mode_energy/outputs_flux/{p1_nua6, p2_nua6, p2_nua4, p2_nua8}.json`.
+- Las raíces coinciden con N3 a ≤ 1e-8 (semilla).
+- Las fracciones se toman donde θ0 < 1e-3, en los tres radios más externos; el término cruzado axión–métrica es ≤ 2e-6 ahí.
+
+  | modo | Γ_GR (Hz) | f_metric | Γ_GW (Hz) | Γ_a^GR (Hz) | Γ^C (Hz) | Γ_a^GR / Γ^C | balance dentro / fuera |
+  |---|---|---|---|---|---|---|---|
+  | p1, 6 kHz | 1,0547 | 4,10e-4 ± 3e-6 | 4,3e-4 | 1,0543 | 1,7055 | 0,618 | 3,6e-4 / 1,4e-4 |
+  | p2, 6 kHz | 9,948 | no resuelta: \|f\| ≲ 4e-4, cambia de signo | ≲ 4e-3 | 9,947 | 12,767 | 0,779 | 6,3e-4 / 6,5e-5 |
+  | p2, 4 kHz | 2,706 | no resuelta: \|f\| ≲ 6e-4, cambia de signo | ≲ 2e-3 | 2,706 | 1,269 | 2,13 | **1,3e-3** / 1,6e-4 |
+  | p2, 8 kHz | 0,1164 | 7,17e-3 ± 3e-6 | 8,3e-4 | 0,1156 | 1,0003 | 0,116 | **5,0e-3** / 4,4e-4 |
+
+- **H30.1 confirmada en lo cualitativo y refutada en el tamaño para p1.**
+  - El canal gravitatorio es ≤ 0,7 % de la anchura en los cuatro casos; en tres, ≤ 0,04 %.
+  - Los cocientes GR/Cowling (0,62; 0,78; 2,13; 0,12) son, por tanto, cocientes de anchura axiónica. La diferencia con Cowling no viene de que GR añada un canal.
+  - Para p1 a 6 kHz yo esperaba Γ_GW ≈ 0,03 Hz; sale 4,3e-4 Hz, 80 veces menos. La anchura gravitatoria de p1 con condensado cae mucho con ν_a:
+    - 0,037 Hz a 4 kHz (§22);
+    - 4,3e-4 Hz a 6 kHz;
+    - 5,1e-4 Hz a 8 kHz, donde p1 ya está bajo el umbral y toda su anchura es gravitatoria (N3).
+    - No he buscado la causa.
+- **En p2 a 4 y 6 kHz la fracción métrica no está resuelta.** Cambia de signo entre radios exteriores, con amplitud 2–6e-4, del orden del residuo de balance. Solo se puede dar una cota.
+- **Dos casos superan el criterio de 1e-3 dentro de la estrella:** p2 a 4 kHz (1,3e-3) y p2 a 8 kHz (5,0e-3).
+  - Fuera y en r_m cierran a ≤ 4,4e-4, y la fracción de p2 a 8 kHz es estable a 3e-6 entre radios, así que las anchuras parciales de la tabla no dependen de ese residuo.
+  - Pero el residuo crece cuando la anchura total es pequeña: p2 a 8 kHz tiene Γ = 0,12 Hz.
+  - No he ejecutado `--profile`, así que no sé si el pico está otra vez cerca de 0,94R.
+- **H30.2 (sin probar), lectura de los datos guardados de N1 y N3 en toda la malla de ν_a.** Las dos anchuras axiónicas tienen estructura fuerte, con hondonadas profundas casi en los mismos ν_a:
+  - p2: máximo a 5–6 kHz y mínimo a 8 kHz en los dos cálculos.
+  - p1: hondonada a 5 kHz en Cowling (0,16 Hz) y a 4 kHz en GR (0,26 Hz). Por eso p1 tiene también una inversión: GR/C = 2,0 a 5 kHz.
+  - Esto es compatible con estructuras desplazadas en ν_a entre GR y Cowling, más que con una supresión sistemática de GR. Probarlo exige una malla fina en ν_a en las dos aproximaciones (ejecuciones nuevas); no hecho.
+- **Para el texto del artículo:**
+  - «A 6 kHz los dos modos decaen más despacio en GR» es cierto, pero es un punto de una curva oscilante.
+  - Cowling no es una cota superior ni inferior de la anchura axiónica.
+  - La comparación a igual ν_a no aísla un efecto de la métrica.
+
+**Localización del residuo (p2 a 4 y 8 kHz rehechos con `--profile`; 85 s; `outputs_structure/`).**
+- **En los cinco modos p con condensado, el pico del residuo de balance interior cae en el mismo sitio físico:**
+
+  | modo | desviación máx. | r/R del pico | n en el pico (fm⁻³) | máx. \|dε/dr\| | máx. \|dc_s²/dr\| |
+  |---|---|---|---|---|---|
+  | p1, 4 kHz | 8,8e-4 | 0,9367 | 0,0808 | 0,9367 | 0,9348 |
+  | p2, 5 kHz | 6,0e-4 | 0,9409 | 0,0814 | 0,9410 | 0,9392 |
+  | p2, 12 kHz | 3,9e-4 | 0,9530 | 0,0809 | 0,9530 | 0,9515 |
+  | p2, 4 kHz | 1,3e-3 | 0,9365 | 0,0817 | 0,9367 | 0,9348 |
+  | p2, 8 kHz | 5,0e-3 | 0,9478 | 0,0808 | 0,9478 | 0,9462 |
+
+- **El pico es la transición corteza–núcleo del ajuste analítico de BSk26** (n ≈ 0,081 fm⁻³). Allí ε y c_s² cambian más deprisa: el ajuste es suave, pero muy empinado.
+  - No coincide con el borde del condensado (máx. |θ0'| a 0,86–0,95R), aunque a 12 kHz los dos están juntos.
+  - Tampoco coincide con nodos de ξ_r ni de ξ_h: el nodo de ξ_h más cercano queda a 0,0003–0,01R.
+- **No es un suelo absoluto:**
+  - La desviación absoluta, desviación × Γ/ω, varía entre 4e-11 y 7e-7.
+  - La relativa no sigue a Γ: p2 a 12 kHz tiene la Γ más pequeña y el residuo menor.
+  - Los modos ordinarios (≤ 3e-5) y los f con condensado (≤ 6e-6) pasan por la misma transición sin residuo apreciable. Así que hace falta a la vez el condensado y un modo con estructura en la corteza.
+- **Hipótesis H30.3 (sin probar):** el residuo es error de discretización de las tablas de Laurent o de la malla de cuadratura en la transición empinada. Lo agravan los términos de flujo con c_s² y θ0', que solo existen con condensado.
+  - Probarlo exige densificar los nodos de las tablas (o la malla de N5) alrededor de n ≈ 0,081. Es un cambio de método numérico: hay que discutirlo con José antes de ejecutarlo.
+  - Las anchuras parciales de la tabla anterior no dependen de él: se leen fuera, donde el balance cierra a ≤ 4,4e-4.
+- **Decisión de José (2026-12-16):** no se prueba H30.3 por ahora. El residuo queda documentado como limitación conocida de los modos p con condensado (pico en la transición corteza–núcleo del ajuste; 4e-4–5e-3 dentro de la estrella, ≤ 4,4e-4 fuera).
