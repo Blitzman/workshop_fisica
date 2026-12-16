@@ -193,3 +193,20 @@ Fields follow the interior order with factor (r/R)², W converted to
 ξʳ/R and the last entry (r/R)² times the reduced T derivative.
 K is fixed to unity at its amplitude peak. Amplitude ratios measure
 shapes and relative field sizes only. Family indices are provisional.
+
+### Numerical error budget (LAB_NOTEBOOK §23)
+
+```bash
+python -m S1_star_background.run --nu-a 4,5,11,12,15 --rtol 1e-11 --out /tmp/fine11
+python -m S1_star_background.run --fixed-mass 1.4 --nu-a 4,15 --rtol 1e-11 --out /tmp/fine11
+python -m N6_modes_strongly_damped.budget --fine /tmp/fine11 --jobs 10     # 12 roots x 5 variants, about 6 min on 10 cores
+```
+
+- `budget.py` recomputes twelve representative roots with `closed.Channel`, one change at a time:
+  - integration tolerances divided by 10 and by 100;
+  - an S1 star with background rtol 1e-11;
+  - far endpoint 15 → 12.
+- The fixed-mass stars come from `S1_star_background/outputs_fixedmass/` (untracked; see the N5 contract).
+- The S1 node grid in ln p is fixed, so the density of the Laurent tables is not varied.
+- Writes `outputs_budget/budget.jsonl` and `budget.md`. Preliminary.
+- `closed.vacuum_wave` takes an optional `rtol` (default 1e-11, unchanged).

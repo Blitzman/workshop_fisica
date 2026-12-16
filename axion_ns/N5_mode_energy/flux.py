@@ -177,6 +177,12 @@ def main(argv=None):
                     'max_dev_exterior': float(np.nanmax(np.abs(rat(ES_e, FS_e) - 1))),
                     'E_s_R_over_E_s_rm': float(ES_i[-1] / ES_e[-1]), 'jump_at_R': {'E_s': jump_E, 'F_s': jump_F}},
         'flux_split_outside': splits,
+        # common normalisation (lab notebook section 22): surface radial displacement xi^r(R) = e^{-lambda(R)} W(R)/R
+        'normalisation': {'W_R': [float(Y_i[2, -1].real), float(Y_i[2, -1].imag)],
+                          'xi_R_km': float(abs(np.sqrt(1 - 2 * st.M / st.R) * Y_i[2, -1] / st.R)),
+                          'E_s_R': float(ES_i[-1].real), 'F_s_rm': float(FS_e[-1].real),
+                          'E_s_over_xi2': float(ES_i[-1].real / abs(np.sqrt(1 - 2 * st.M / st.R) * Y_i[2, -1] / st.R) ** 2),
+                          'F_s_over_xi2': float(FS_e[-1].real / abs(np.sqrt(1 - 2 * st.M / st.R) * Y_i[2, -1] / st.R) ** 2)},
         'seconds': tm.seconds(),
         'note': 'Flux fractions are of the symplectic flux density at r (F part - 2 Im w x surface-term part), by field family; '
                 'cross families (e.g. axion-metric) vanish with theta_0. Preliminary.'}

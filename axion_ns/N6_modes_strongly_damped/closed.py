@@ -29,7 +29,7 @@ def kscalar(w, ma, branch):
     raise ValueError(branch)
 
 
-def vacuum_wave(w, mass, radius, angle, k, end, ma=None):
+def vacuum_wave(w, mass, radius, angle, k, end, ma=None, rtol=1e-11):
     """(u, du/dr*) at radius of the Zerilli (ma None) or scalar wave e^{ikr*}..., normalised to u = 1 at s = end on the ray."""
     ray = np.exp(1j * np.deg2rad(angle))
     if (k * ray).imag <= 0 or not 0 < angle < 90:
@@ -49,7 +49,7 @@ def vacuum_wave(w, mass, radius, angle, k, end, ma=None):
     p = 1j * k
     if ma is not None:
         p += 1j * m * ma**2 / (k * (radius + end * ray))
-    sol = solve_ivp(rhs, (end, 0), [1 + 0j, p], method='DOP853', rtol=1e-11, atol=1e-15)
+    sol = solve_ivp(rhs, (end, 0), [1 + 0j, p], method='DOP853', rtol=rtol, atol=1e-15)
     return modes._ok(sol).y[:, -1]
 
 

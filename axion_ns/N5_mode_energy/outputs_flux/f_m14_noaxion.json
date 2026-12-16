@@ -103,6 +103,17 @@
    }
   }
  ],
- "seconds": 81.8,
+ "normalisation": {
+  "W_R": [
+   -8.13354234878716e-05,
+   -1.9108794435673815e-08
+  ],
+  "xi_R_km": 5.5725189281968035e-06,
+  "E_s_R": 6.23781999704017e-10,
+  "F_s_rm": 1.9826127568563605e-14,
+  "E_s_over_xi2": 20.08767779207057,
+  "F_s_over_xi2": 0.0006384616142350485
+ },
+ "seconds": 77.1,
  "note": "Flux fractions are of the symplectic flux density at r (F part - 2 Im w x surface-term part), by field family; cross families (e.g. axion-metric) vanish with theta_0. Preliminary."
 }

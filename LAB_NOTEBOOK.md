@@ -1491,3 +1491,160 @@ José pide empezar el paso 4. El alcance sigue el plan revisado por un coautor:
   - control η = 0, que exige escalar el acoplamiento en L2 de D3;
   - los modos muy amortiguados, aplazados por el plan;
   - validación externa del reparto con axión: solo existe la de LMI, sin axión.
+
+## 20. Revisión del plan tras el primer reparto de flujos (2026-12-16)
+
+**H20.1.** A masa fija, parte importante de la reducción de τ_f podría explicarse por la dependencia en frecuencia de la radiación cuadrupolar. A amplitud de desplazamiento fija, si se mantienen los factores de estructura, L ∝ ν⁶ y E ∝ ν² sugieren τ ∝ ν⁻⁴. Comprobación aritmética de los cocientes tabulados en §16, frente a BSk26 ordinaria y frente a los ajustes a M y R propios. Si los productos (τ/τ_ref)(ν/ν_ref)⁴ están cerca de uno en 4–6 kHz, evitar interpretar los residuos como dos señales independientes. Es una estimación dimensional, sin cambiar métodos ni resolver modos.
+
+**Resultado H20.1.** Compatible con los números de §16. Para ν_a = 4, 5 y 6 kHz, (τ/τ_ref)(ν/ν_ref)⁴ vale 1,036, 1,028 y 1,021 frente a la estrella ordinaria de la misma masa y 1,029, 1,013 y 1,005 frente a los dos ajustes propios. A 4 kHz la escala simple predice 140,2 ms frente a 145,25 ms. La aproximación no determina el mecanismo ni la dispersión de la combinación entre EOS. No se puede interpretar el 19,4 % como información adicional independiente de ν sin estudiar la covarianza. Comprobados los coeficientes originales de Andersson y Kokkotas (gr-qc/9711088, ec. 5, 8 y ajuste de w): 0,78 y 1,635, 22,85 y −14,65, 20,92 y −9,14. A 1,4 M☉ y R = 11,367 km, el ajuste original da 167,6 ms (residuo −13,3 %), distinto del recalibrado. Las dispersiones deben evaluarse para cada ajuste.
+
+## 21. Información conjunta de frecuencia y amortiguamiento (propuesta, 2026-12-16; pendiente de acuerdo con José)
+
+Primer punto de la hoja de ruta revisada. Solo datos existentes (`N3_modes_fullgr_axion/explore_fixedmass/fmode.jsonl`): 24 estrellas ordinarias (6 EOS × 1,2–1,8 M☉) y BSk26 analítica con condensado a 1,4 M☉, ν_a = 3–15 kHz. No se calculan modos nuevos; un guion exploratorio `joint.py` de segundos.
+
+- **Relaciones**, cada una con su propia distribución de residuos ordinarios:
+  - R1: ν_f(M, R) y R2: 1/τ_f(M, R), forma AK98, con dos calibraciones: la reajustada (§16) y la original (gr-qc/9711088).
+  - J1: eficiencia escalada por la frecuencia, y = 1/(τ ω⁴ M R²) en unidades geométricas, ajustada como función de la compacidad M/R. Es la versión adimensional del diagnóstico Q de §20.
+  - J2: residuo conjunto (Δν, Δτ) de R1 y R2, con la covarianza de los residuos ordinarios (distancia de Mahalanobis).
+- **Validación cruzada:** dejar fuera una EOS entera (6 particiones). Como prueba de sensibilidad, dejar fuera la familia BSk (BSk22, 24, 26) a la vez. Las dispersiones que cuentan son las de las estrellas excluidas, no las del ajuste dentro de la muestra.
+- **Tres escenarios de conocimiento:**
+  - M y R conocidos: residuos de R1, R2, J1 y J2.
+  - Solo M conocida: invertir R1 para obtener R a partir de ν, y predecir τ con R2. El residuo es el de τ condicionado a ν.
+  - Ni M ni R: resolver R1 = ν y R2 = τ para (M, R). Se comprueba si la solución cae dentro de la región (M, R) de la malla ordinaria y cuánto se sesgan M y R.
+  - Sin extrapolar: si la solución sale de la malla, se anota como tal y no se cita un sesgo.
+- **H21.1.** Una vez condicionado a la frecuencia, el residuo de τ a 4 kHz baja a unos pocos por ciento (J1, y τ dado ν con M conocida), como sugiere Q ≈ 1,03 en §20. El amortiguamiento aporta información independiente solo si ese residuo supera la dispersión fuera de muestra de J1 en las estrellas ordinarias.
+- **H21.2.** Si el amortiguamiento aporta información independiente, la inversión sin M ni R da un (M, R) desplazado respecto al verdadero más que la dispersión de la misma inversión en las estrellas ordinarias excluidas.
+- **Criterio de lectura:** se comparan máximo y rms fuera de muestra, sin significación gaussiana; las estrellas ordinarias comparten EOS y están correlacionadas.
+
+**José aprueba el análisis tal como está escrito (2026-12-16).** Ejecutado `explore_fixedmass/joint.py` (1,6 s); salidas `joint.json` y `joint.md`.
+
+**Resultados (preliminares).** Dispersión fuera de muestra de las estrellas ordinarias, en %, rms / máx.:
+
+| Esquema | Δν | Δτ | τ dado ν y M | J1 | M invertida | R invertido |
+|---|---|---|---|---|---|---|
+| Dejar fuera una EOS | 2,34 / 5,08 | 3,42 / 5,84 | 3,97 / 7,39 | 2,43 / 4,28 | 4,85 / 8,18 | 3,49 / 6,36 |
+| Dejar fuera la familia BSk | 1,79 / 3,26 | 3,18 / 5,34 | 2,09 / 3,89 | 2,21 / 3,86 | 2,67 / 4,58 | 1,99 / 3,66 |
+| AK98 original (las 24) | 10,1 / 13,5 | 9,4 / 14,5 | 25,0 / 45,6 | — | 41 / 67 | 28 / 42 |
+
+- Correlación de (Δν, Δτ) fuera de muestra: −0,62. Distancia de Mahalanobis de las ordinarias excluidas: rms 1,39, máx. 2,31.
+
+Estrellas con condensado (ajuste completo). Entre corchetes, el intervalo sobre las seis particiones:
+
+| ν_a | Δτ | τ dado ν y M | J1 | Mahalanobis | (M, R) invertidos |
+|---|---|---|---|---|---|
+| 3 | −6,0 | +0,4 | +1,1 | 1,8 | 1,393; 11,315 |
+| 4 | −19,4 | −9,0 [−9,1; −8,6] | +5,8 | 5,7 | sin solución |
+| 5 | −19,1 | −9,4 | +7,5 | 5,6 | sin solución |
+| 6 | −17,0 | −8,6 | +8,5 | 5,0 | sin solución |
+| 7 | −14,6 | −7,6 | +9,1 | 4,4 | 1,686; 11,669 |
+| 8 | −12,4 | −6,6 | +9,6 | 3,7 | 1,602; 11,538 |
+| 10 | −8,6 | −4,9 | +10,4 | 2,6 | 1,526; 11,459 |
+| 12 | −5,5 | −3,6 | +11,1 | 1,7 | 1,484; 11,434 |
+| 15 | −1,9 | −2,2 | +11,9 | 0,7 | 1,447; 11,424 |
+
+Lectura:
+- **H21.1 refutada en su letra.** Condicionar a la frecuencia (R a partir de ν con M conocida) reduce el residuo de τ a 4 kHz de −19,4 % a −9,0 %, no a unos pocos por ciento.
+  - Ese −9 % supera el máximo fuera de muestra al dejar fuera una EOS (7,4 %) por poco, y es 2,3 veces el rms. Al dejar fuera la familia BSk, el máximo es 3,9 %.
+  - Por tanto el amortiguamiento aporta algo más allá de ν, pero bastante menos de lo que sugiere el residuo unidimensional.
+- **Conjunto con M y R conocidos.** La distancia de Mahalanobis es 5,7 a 4 kHz, frente a un máximo de 2,3 en las ordinarias excluidas. Se mantiene por encima del máximo hasta 8 kHz.
+- **H21.2.**
+  - De 4 a 6 kHz las dos relaciones ajustadas no pueden dar a la vez ese ν y ese τ para ningún (M, R): τ es demasiado corto para su frecuencia. No se cita un sesgo: el resultado depende de la forma de las relaciones fuera de la malla.
+  - De 7 a 15 kHz la inversión cae dentro de la malla. Sobreestima M en +20 % (7 kHz), +14 % (8), +9 % (10) y +3 % (15), frente a un máximo fuera de muestra de 8,2 %. R sube un 1–3 %.
+  - Apoya un sesgo en M inferida de 7 a 10 kHz, con una sola EOS con condensado.
+- **J1 no es concluyente.**
+  - Las ordinarias con M y R parecidos se alinean a lo largo de τν⁴ ≈ constante (rms fuera de muestra 2,4 %).
+  - Las estrellas con condensado se apartan entre +6 % y +12 %, creciendo con ν_a, incluso a 15 kHz, donde Δν y Δτ por separado están dentro de la dispersión.
+  - En M = 1,4 M☉ y R ≈ 11,3 km solo APR representa a las ordinarias. El desacuerdo entre J1 y τ dado ν muestra que la conclusión depende de la combinación elegida y del muestreo de radios pequeños.
+- **AK98 original:** sus residuos sobre nuestras 24 estrellas (10–25 %) son demasiado grandes para condicionar con ellos. Solo sirve como referencia histórica.
+- **Siguiente, según la hoja de ruta:** ampliar los controles ordinarios con radios de 11–11,5 km a 1,4 M☉ (EOS más blandas) y añadir el piloto con condensado en DD2, SLy4 y APR. Sin eso, la información conjunta queda limitada por una sola EOS con condensado y una sola ordinaria a radio pequeño.
+
+## 22. Mecanismo del amortiguamiento del modo f a masa fija (2026-12-16)
+
+Segundo punto de la hoja de ruta: comparar luminosidad y energía con una normalización común en BSk26 ordinaria y con condensado a 1,4 M☉ (ν_a = 4, 6, 10, 15 kHz). José aprueba las tres ejecuciones de N5 a 6, 10 y 15 kHz.
+
+- **Normalización común.** Desplazamiento radial en la superficie, ξ^r(R) = e^{−λ(R)} W(R)/R, con e^{−λ(R)} = (1 − 2M(R)/R)^{1/2}.
+  - Se añade a la salida de `flux.py` un bloque `normalisation` con W(R), ξ^r(R), E_s(<R⁻) y F_s(r_m).
+  - El resto de la salida y el balance no cambian.
+  - El solapamiento cuadrupolar y la inercia del modo quedan para después: exigen definir δε a partir de X, que es otro paso.
+- **H22.1.** Las tres estrellas nuevas cierran el balance a 1e-3. La fracción axiónica del flujo de f es despreciable (< 1e-8), como a 4 kHz.
+- **H22.2.** A ξ^r(R) fijo, el τ_f más corto a 4 kHz se debe sobre todo a una L mayor, más que a una E menor. Por la escala cuadrupolar, L/|ξ|² ∝ ν⁶ y E/|ξ|² ∝ ν² (§20). Hacia 15 kHz ambas vuelven hacia la estrella ordinaria, siguiendo el residuo de τ_f.
+
+**Resultados del §22 (preliminares).**
+- Se regeneran las estrellas de masa fija a 4, 6, 10 y 15 kHz con S1 (39 s, sin seguimiento en git). La de 4 kHz coincide con la anterior a 7e-15 relativo.
+- Se ejecuta `flux.py` en paralelo (unos 82 s cada uno) a 6, 10 y 15 kHz. Se repiten la ordinaria y la de 4 kHz para añadir el bloque de normalización:
+  - la ordinaria es idéntica;
+  - la de 4 kHz cambia ν en 5e-9 relativo y el balance en 1,2e-5, por la tolerancia de Müller desde otra semilla.
+- Las frecuencias coinciden con `fmode.jsonl` a 1e-9 kHz.
+
+| Estrella | ν (kHz) | τ (ms) | R (km) | E_s/ξ² rel. | L/ξ² rel. | (ν/ν0)⁶ | L/ξ² ÷ (ν/ν0)⁶ | E_s/ξ² ÷ (ν/ν0)² | Balance dentro / fuera |
+|---|---|---|---|---|---|---|---|---|---|
+| ordinaria | 1,8968 | 199,35 | 11,751 | 1 | 1 | 1 | 1 | 1 | 3,1e-4 / 1,6e-4 |
+| 4 kHz | 2,0714 | 145,25 | 11,367 | 1,118 | 1,521 | 1,696 | 0,897 | 0,937 | 6,7e-4 / 3,1e-4 |
+| 6 kHz | 2,0528 | 148,34 | 11,326 | 1,212 | 1,606 | 1,607 | 1,000 | 1,034 | 1,3e-3 / 1,9e-4 |
+| 10 kHz | 1,9987 | 162,75 | 11,312 | 1,265 | 1,522 | 1,369 | 1,112 | 1,139 | 1,3e-3 / 1,1e-3 |
+| 15 kHz | 1,9632 | 173,63 | 11,285 | 1,277 | 1,436 | 1,229 | 1,168 | 1,192 | 1,8e-3 / 9,7e-4 |
+
+(ξ = ξ^r(R); L = F_s(r_m); "rel." frente a la ordinaria de la misma masa.)
+
+- **H22.1.**
+  - Confirmada para el flujo: la fracción axiónica de f es ~1e-11 a 6, 10 y 15 kHz.
+  - Refutada para el balance a 1e-3. Fuera cierra salvo a 10 kHz (1,08e-3). Dentro, por encima de 0,2R, llega a 1,3–1,8e-3 en las tres estrellas nuevas, frente a 6,7e-4 a 4 kHz.
+  - Se suma a la excepción de p1 (§19). La auditoría del término de superficie, y la localización radial de la desviación, deben explicarla antes de citar el balance como validación.
+- **H22.2.** Confirmada a 4 kHz, refutada en su segunda parte.
+  - A ξ^r(R) fijo, la estrella de 4 kHz radia un 52 % más que la ordinaria y almacena un 12 % más de energía. El τ más corto viene sobre todo de la luminosidad: E/L da 0,735, frente a 0,729 en τ.
+  - L sigue aproximadamente la escala ν⁶ a 4–6 kHz (0,90–1,00). E crece menos que ν² a 4 kHz.
+  - De 4 a 15 kHz, L apenas baja (−6 %) y queda un 44 % por encima de la ordinaria. La recuperación de τ (+20 %) viene sobre todo del aumento de E a ξ fijo (+14 %): no vuelven las dos hacia la ordinaria.
+  - A 15 kHz, donde Δν y Δτ frente al ajuste están dentro de la dispersión, E/ξ² y L/ξ² difieren de la ordinaria de la misma masa en +28 % y +44 %. Es coherente con la señal de J1 (§21). Parte debe ser el cambio de radio (11,29 frente a 11,75 km): la normalización con ξ^r(R) no separa estructura y condensado.
+  - Interpretación pendiente: hace falta la misma comparación en estrellas ordinarias de radio parecido (APR a 1,4 M☉) y el solapamiento cuadrupolar.
+
+**Cambio de criterio (José, 2026-12-16).** El criterio del balance dentro de la estrella (r ≥ 0,2R) pasa de 1e-3 a 2e-3; de momento no es relevante.
+- Con 2e-3 cumplen los diez casos de §19 y §22. El peor es f a 15 kHz, con 1,81e-3.
+- Fuera se mantiene 1e-3. Ahí cumplen todos salvo f a 10 kHz (1,08e-3).
+- **Ampliado (José, 2026-12-16):** fuera también pasa a 2e-3. Con ambos criterios en 2e-3 cumplen los diez casos; el peor fuera es f a 10 kHz, con 1,08e-3.
+
+## 23. Presupuesto de error numérico (2026-12-16)
+
+José pide ejecutar el presupuesto de error (punto 3 de la hoja de ruta). Se usa el exterior de N6 (`Channel`, rama abierta o cerrada según el modo) en doce raíces:
+- f a 1,4 M☉: ordinaria, 4 y 15 kHz;
+- a presión central fija: p1 a 4 kHz; p2 a 5, 11 y 12 kHz (12 con la rama cerrada); a0 a 4 y 12 kHz (12 con rayo de 75°); w1 a 4 kHz (45°) y a 15 kHz (80°); w5 a 4 kHz.
+
+Variaciones, una a una sobre el nominal:
+- V1 y V2: tolerancia de integración rtol 1e-10 → 1e-11 y 1e-12, en el interior, en la integración del exterior acoplado y en la onda de vacío lejana.
+- V3: estrella de S1 regenerada con la tolerancia del fondo 1e-8 → 1e-11. Cambia a la vez la interpolación del fondo, los nodos de las tablas de Laurent y la continuación compleja del equilibrio.
+- V4: extremo lejano x_end 15 → 12.
+
+No es un método nuevo: solo cambian tolerancias y resoluciones del método existente.
+- **H23.1.** Para los modos débilmente amortiguados y para a0, w1 y w5 a 4 kHz, los cambios en Re e Im quedan por debajo de 1e-6 relativo. No afectan a los residuos de §16 y §21 (del orden del 1 %) ni a las fracciones de flujo.
+- **H23.2.** En los rayos empinados (a0 a 12 kHz, w1 a 15 kHz) los cambios son mucho mayores, por el condicionamiento (sv2 de 6e-3 y 4e-5). Pueden llegar a 1e-4 relativo o más.
+
+**Resultados del §23 (preliminares).** `N6_modes_strongly_damped/budget.py`, 60 ejecuciones en 10 procesos, 6 min; tabla en `outputs_budget/budget.md`.
+- Estrellas finas: S1 con rtol del fondo 1e-11, 25 s y 54 s. Usan la misma malla en ln p (7198 nodos); el fondo cambia hasta 6e-9.
+- Por tanto, la densidad de nodos de las tablas de Laurent no se varía. Haría falta una opción nueva en S1.
+- El informe de diagnóstico fallaba en la estrella ordinaria (matriz de 3 columnas). Se corrige y se repite solo esa raíz.
+
+Cambio relativo máximo sobre las cuatro variaciones (Re / Im):
+
+| Raíz | Nominal (kHz) | sv2 | máx. Re | máx. Im | Variación dominante |
+|---|---|---|---|---|---|
+| f 1,4 M☉ ordinaria | 1,896793812 − 0,000798372i | 0,98 | 9e-10 | 7,7e-7 | estrella fina |
+| f 1,4 M☉, 4 kHz | 2,071426499 − 0,001095750i | 0,85 | 5e-9 | 1,4e-6 | tolerancias y estrella |
+| f 1,4 M☉, 15 kHz | 1,963207354 − 0,000916656i | 0,11 | 2e-8 | 8,6e-6 | igual en todas: desviación del nominal |
+| p1, 4 kHz | 7,186525454 − 0,000261590i | 0,36 | 9e-9 | 1,7e-5 | estrella fina |
+| p2, 5 kHz | 11,095409468 − 0,012723637i | 0,51 | 2e-9 | 2,1e-7 | — |
+| p2, 11 kHz | 11,464541883 − 0,004610133i | 0,44 | 4e-8 | 1,2e-6 | estrella fina |
+| p2, 12 kHz (cerrada) | 11,488549185 − 0,000001077i | 0,41 | 3e-9 | 1,1e-4 | resolución de Müller (1e-11 × 11,5 kHz ≈ 1e-10 kHz) |
+| a0, 4 kHz | 10,122457472 − 3,847849278i | 3,1e-2 | 2e-9 | 5e-9 | — |
+| a0, 12 kHz (75°) | 10,965790016 − 1,834003845i | 6,3e-3 | 2,1e-6 | 3,6e-5 | tolerancias y extremo |
+| w1, 4 kHz | 11,195988446 − 6,897378247i | 2,6e-2 | 1e-8 | 6e-8 | — |
+| w1, 15 kHz (80°) | 10,604113380 − 6,384324885i | 3,7e-5 | 3e-8 | 1,5e-7 | — |
+| w5, 4 kHz | 46,338237115 − 11,147828741i | 6,3e-4 | 1,6e-7 | 4,6e-7 | estrella fina |
+
+- **H23.1 refutada en su letra, confirmada en lo que importa.**
+  - Re cambia menos de 1e-6 relativo en todas las raíces salvo a0 a 12 kHz.
+  - Im supera 1e-6 en los modos débilmente amortiguados: f a 4 kHz (1,4e-6) y a 15 kHz (8,6e-6), p1 a 4 kHz (1,7e-5), p2 a 11 kHz (1,2e-6) y p2 a 12 kHz. En p2 a 12 kHz, 1,1e-4 es el límite de resolución de Müller.
+  - Propagación: τ_f cambia como mucho 1e-5 relativo, frente a residuos de §16 y §21 del 1–20 %. Las anchuras de p1 y p2 cambian ≤ 2e-5, sin efecto en las fracciones de flujo (0,859 / 0,141; 0,9998).
+- **H23.2 refutada.**
+  - Los rayos empinados no dan errores grandes. a0 a 12 kHz cambia 2e-6 en Re y 4e-5 en Im.
+  - w1 a 15 kHz, con sv2 = 3,7e-5, cambia solo 1,5e-7: el mal condicionamiento de la matriz no se traduce en error de la raíz con estas variaciones.
+- **Comparación entre métodos.** f a 4 kHz en N6 nominal frente a N5/N3: ΔRe = 9e-9 kHz y ΔIm = 6e-10 kHz (5e-7 relativo).
+- **No cubierto:** la densidad de nodos de las tablas de Laurent y la forma asintótica en el extremo lejano (tensión escalar residual despreciada). Estas variaciones comparten interior, ecuaciones y fondo, así que acotan solo los errores numéricos, no los del modelo.
