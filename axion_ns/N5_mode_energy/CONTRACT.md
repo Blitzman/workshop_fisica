@@ -44,3 +44,17 @@ Caveats:
 - The Noether energy E(<R) is negative (about -20 E_s) because of the surface term -d_r s. It obeys the balance but is not the mode's energy (notebook §14).
 - The local symplectic density is not required to be positive. On the LMI f-mode it is negative in the outer 0.6 % of the radius.
 - The split by part and family is a reading in Regge-Wheeler gauge; only the total is gauge invariant.
+
+## Flux split of S1 stars (step 4, 2026-12-16; stage initial)
+```bash
+python -m N5_mode_energy.flux --star S1_star_background/outputs/star_nua5.csv --guess 11.0954-0.0127j --label p2_nua5   # ~77 s
+```
+- Any S1 star (BSk26 table, with or without the condensate).
+- d c_s0^2/dp comes from the table's own ln eps(ln p) spline, the one that gives c_s0^2 to the mode equations.
+- The mode is continued outside R through the condensate tail to r_m. For an ordinary star it stops at r_end = R + 5 km, where the exterior table ends.
+- Outside R the fluid terms are dropped: their fields vanish and their coefficients divide by the density. E_s is kept continuous at R, since F_s is.
+- Writes `outputs_flux/<label>.json`. Contents:
+  - the balance ratio at R and at r_m, with the largest deviations inside and outside;
+  - the steps of E_s and F_s at R;
+  - the family split of F_s (metric, axion, cross) at radii in the tail.
+- Results in lab notebook §19. Preliminary; the split with the axion is not externally validated.

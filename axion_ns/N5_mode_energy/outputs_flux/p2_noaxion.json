@@ -1,0 +1,108 @@
+{
+ "label": "p2_noaxion",
+ "star": "star_noaxion.csv",
+ "nu_a_kHz": null,
+ "M_km": 2.2680632314647267,
+ "Mt_km": 2.2680632314647267,
+ "R_km": 11.706896538534965,
+ "nu_kHz": [
+  9.871945696123966,
+  -2.092973659374119e-07
+ ],
+ "tau_ms": 760424.9694164278,
+ "r_m_km": 16.706896538534963,
+ "cs2_table_vs_background_max_rel": 0.0,
+ "nonfinite_exterior_fields": {},
+ "balance": {
+  "at_R": 1.0002170459184825,
+  "at_r_m": 1.0002170459401878,
+  "max_dev_inside_0.2R": 0.0008127083372819754,
+  "max_dev_exterior": 0.00021704594125626642,
+  "E_s_R_over_E_s_rm": 1.0000001415521236,
+  "jump_at_R": {
+   "E_s": -0.3504306832199761,
+   "F_s": 8.845162199656684e-12
+  }
+ },
+ "flux_split_outside": [
+  {
+   "r_km": 11.706896538534965,
+   "theta0": 0.0,
+   "F_s": 1.3393411057904346e-28,
+   "tau_ratio": 1.0002170459096353,
+   "fractions": {
+    "axion": 0.0,
+    "axion-metric": 0.0,
+    "metric": 1.0
+   }
+  },
+  {
+   "r_km": 12.207313552713446,
+   "theta0": 0.0,
+   "F_s": 1.3393411747183629e-28,
+   "tau_ratio": 1.0002170459017612,
+   "fractions": {
+    "axion": 0.0,
+    "axion-metric": 0.0,
+    "metric": 1.0
+   }
+  },
+  {
+   "r_km": 12.707730566891929,
+   "theta0": 0.0,
+   "F_s": 1.3393412428156195e-28,
+   "tau_ratio": 1.0002170458321054,
+   "fractions": {
+    "axion": 0.0,
+    "axion-metric": 0.0,
+    "metric": 1.0
+   }
+  },
+  {
+   "r_km": 13.708564595248891,
+   "theta0": 0.0,
+   "F_s": 1.3393413476350359e-28,
+   "tau_ratio": 1.0002170458920896,
+   "fractions": {
+    "axion": 0.0,
+    "axion-metric": 0.0,
+    "metric": 1.0
+   }
+  },
+  {
+   "r_km": 14.705228481821035,
+   "theta0": 0.0,
+   "F_s": 1.339341358452243e-28,
+   "tau_ratio": 1.0002170458320259,
+   "fractions": {
+    "axion": 0.0,
+    "axion-metric": 0.0,
+    "metric": 1.0
+   }
+  },
+  {
+   "r_km": 15.706062510177999,
+   "theta0": 0.0,
+   "F_s": 1.3393412209332746e-28,
+   "tau_ratio": 1.0002170458929207,
+   "fractions": {
+    "axion": 0.0,
+    "axion-metric": 0.0,
+    "metric": 1.0
+   }
+  },
+  {
+   "r_km": 16.706896538534963,
+   "theta0": 0.0,
+   "F_s": 1.3393409161629723e-28,
+   "tau_ratio": 1.0002170459401878,
+   "fractions": {
+    "axion": 0.0,
+    "axion-metric": 0.0,
+    "metric": 1.0
+   }
+  }
+ ],
+ "seconds": 81.4,
+ "note": "Flux fractions are of the symplectic flux density at r (F part - 2 Im w x surface-term part), by field family; cross families (e.g. axion-metric) vanish with theta_0. Preliminary."
+}

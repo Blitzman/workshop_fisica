@@ -1397,7 +1397,7 @@ José autoriza el paso 3 y todas las ejecuciones necesarias.
 
 | ν_a | a0 | a1 | w1 | p2 (N6) | p2: ΔRe, ΔIm frente a N3 |
 |---|---|---|---|---|---|
-| 2,8 | 9,9487 − 2,6697i | 18,9713 − 5,5231i | 10,7159 − 6,4487i | (10,158 en N3; ver abajo) | |
+| 2,8 | 9,9487 − 2,6697i | 18,9713 − 5,5231i | 10,7159 − 6,4487i | (9,95406 en N3; ver abajo) | |
 | 3 | 10,1697 − 2,9101i | 19,6538 − 5,6716i | 10,9855 − 6,7090i | 10,1582474 − 0,0015440i | 3e-8, 9e-8 |
 | 4 | 10,1225 − 3,8478i | 22,5293 − 5,6015i | 11,1960 − 6,8974i | 10,8481641 − 0,0027055i | 3e-7, 3e-7 |
 | 5 | 9,3284 − 4,3355i | 25,5117 − 4,5938i | 11,0380 − 6,8172i | 11,0954095 − 0,0127236i | 3e-6, 2e-6 |
@@ -1430,7 +1430,7 @@ José autoriza el paso 3 y todas las ejecuciones necesarias.
   - Los valores con ángulos ≥ 75° (a0 a 12–12,5 kHz, w1 a 13–15 kHz) son menos fiables.
   - Seguir a0 más allá exige otro contorno, que es un método nuevo y hay que discutirlo con José.
 - **Clasificación.** El cociente de amplitudes exteriores depende de la normalización de las columnas, que cambia con el ángulo y con k. No sirve entre estrellas. Para clasificar hay que usar el cociente interior max|δθ|/max|K| (§15.6).
-- **Raíz sin identificar.** El seguimiento de p2 hacia abajo saltó a otra raíz poco amortiguada y dominada por el escalar: 11,7386 − 0,00046i (3 kHz) y 11,5553 − 0,00029i (2,8 kHz), cuando p2 está en 10,158 en N3.
+- **Raíz sin identificar.** El seguimiento de p2 hacia abajo saltó a otra raíz poco amortiguada y dominada por el escalar: 11,7386 − 0,00046i (3 kHz) y 11,5553 − 0,00029i (2,8 kHz), cuando p2 está en 10,15825 (3 kHz) y 9,95406 (2,8 kHz) en N3.
   - El criterio de salto (1 kHz) es demasiado laxo para modos poco amortiguados.
   - Esa raíz no está en las tablas de N3, que solo siguen f, p1 y p2. Pendiente de identificar.
 
@@ -1438,3 +1438,56 @@ José autoriza el paso 3 y todas las ejecuciones necesarias.
 - Se regeneraron con la orden de S1 que figura en el CONTRACT y coinciden con las copias de trabajo usadas en §18 a 1e-14 relativo.
 - `sweep.py` las busca allí automáticamente.
 - `outputs/` de S1 no cambia.
+
+**Corrección (2026-12-16, nota de un coautor en el plan).** En la tabla de §18, la fila de 2,8 kHz daba para p2 el valor de N3 a 3 kHz. Los valores de N3 son 10,15825 kHz (3) y 9,95406 kHz (2,8). Corregido.
+
+## 19. Paso 4: flujos de ondas gravitatorias y axiónico (2026-12-16)
+
+José pide empezar el paso 4. El alcance sigue el plan revisado por un coautor:
+- empezar por BSk26 sin axión y con condensado (ν_a = 4 kHz) a 1,4 M☉;
+- después, p2 a 5 y 12 kHz en la secuencia de presión central fija;
+- las razones entre canales para modos muy amortiguados quedan aplazadas.
+
+- **H19.1.** Para modos débilmente amortiguados, la energía simpléctica de D3 cierra el balance también en la estrella con axión: 2|Im ω| E_s(<r) + F_s(r) − F_s(r0) = 0 a 1e-3, ahora incluyendo la cola del condensado fuera de R.
+  - Prueba previa: el modo f de BSk26 sin axión a 1,4 M☉ debe cerrarlo a 1e-3, como LMI en §14.
+- **H19.2.** En la zona de ondas, más allá del condensado, los sectores se desacoplan y F_s se separa en un flujo gravitatorio (campos métricos) y otro axiónico (δθ).
+  - Para el modo f (canal escalar cerrado), el flujo axiónico debe tender a cero.
+  - Para p2 a 5 kHz (canal abierto; N3 da −Im ν = 12,7 Hz frente a unos 0,2 Hz sin acoplamiento), el flujo axiónico debe dominar.
+  - A 12 kHz (canal cerrado) debe volver a anularse.
+- **Decisiones de método** (pequeñas; se señalan para José):
+  1. d c_s²/dp de BSk26. **Cambiado antes de ejecutar:** se toma de la misma spline ln ε(ln p) de la tabla que da c_s² a las ecuaciones del modo, d c_s²/dp = c_s²(1 − e1 − e2/e1)/p con e1 = d ln ε/d ln p (exactamente 1/ε para p = κε²). Motivo: los ajustes publicados de BSk26 incumplen la primera ley en ~1e-3 (`star_table.mismatch`), y el balance es una identidad de las ecuaciones que se resuelven.
+  2. Fuera del condensado, las ondas desacopladas de Zerilli y del campo escalar se integran hacia fuera sobre el eje real hasta unas 10 longitudes de onda. Con |Im ω| ≈ 1e-4 km⁻¹ el crecimiento e^{|Im ω| r} es despreciable.
+  3. El control η = 0 exige escalar el acoplamiento también en L2 de D3, no solo en las ecuaciones. Se hará después, si el resto pasa.
+
+**Resultados del paso 4** (`N5_mode_energy/flux.py`; unos 77 s por modo, casi todo preparación simbólica; salidas en `N5_mode_energy/outputs_flux/`).
+
+| Modo | Estrella | ν (kHz) | τ | Balance: máx. desviación (dentro r ≥ 0,2R / fuera) | Flujo GW | Flujo axiónico |
+|---|---|---|---|---|---|---|
+| f | 1,4 M☉ sin axión | 1,8967938 − 0,00079837i | 199,3 ms | 3,1e-4 / 1,6e-4 | 1 | 0 |
+| f | 1,4 M☉, ν_a = 4 | 2,0714265 − 0,00109575i | 145,2 ms | 6,6e-4 / 2,9e-4 | 1,0000 | < 1e-10 |
+| p1 | p_c fija, sin axión | 6,5943506 − 3,2068e-5i | 4,96 s | 5,3e-4 / 4,6e-4 | 1 | 0 |
+| p1 | p_c fija, ν_a = 4 | 7,1865255 − 2,61541e-4i | 0,609 s | 1,1e-3 / 6,5e-5 | 0,141 | 0,859 |
+| p2 | p_c fija, sin axión | 9,8719457 − 2,09e-7i | 760 s | 8,1e-4 / 2,2e-4 | 1 | 0 |
+| p2 | p_c fija, ν_a = 5 | 11,0954121 − 0,0127258i | 12,5 ms | 9,6e-4 / 4,4e-4 | 2,0e-4 | 0,9998 |
+| p2 | p_c fija, ν_a = 12 | 11,4885492 − 1,077e-6i | 148 s | 7,5e-4 / 5,8e-4 | 1,000 | ~1e-4 (residuo) |
+
+- Las fracciones son de F_s, en r_m (o en r_end para la estrella sin axión), donde θ0 ≲ 1e-5. Los términos cruzados axión-métrica tienden a cero con θ0.
+- Las frecuencias coinciden con el paso 5 (τ_f 199,349 y 145,249 ms) y con N3 (p1 y p2, cp) a ≤ 1e-8 kHz.
+- **H19.1 confirmada.** El balance simpléctico cierra a 1e-3 dentro de la estrella y a lo largo de toda la cola del condensado, en siete modos y cinco estrellas. Excepción: p1 a 4 kHz dentro, con 1,1e-3.
+  - Detalle de método en la superficie: los campos del fluido terminan en R, y la parte fluida del término de superficie s(R−) no tiene continuación fuera.
+  - Escrito tal cual, E_s salta en −s_fluido(R−): −9e-4 en f, −5e-3 en p1, −35 % en p2 sin axión, −12,5 % a 5 kHz, −1,3 % a 12 kHz.
+  - En cambio F_s es continuo en R (salto ≤ 4e-5 relativo).
+  - Con flujo continuo, el balance exige energía continua. Fuera se usa E_s(<R−) más lo que añade el exterior.
+  - Es la misma capa superficial vista en LMI (§14.1); en los modos p pesa más porque el desplazamiento en la superficie es grande.
+- **H19.2 confirmada.**
+  - El modo f, con canal cerrado, emite solo ondas gravitatorias. Esto apoya la conclusión del paso 5: el acortamiento de τ_f a 1,4 M☉ es gravitatorio.
+  - p2 a 5 kHz se amortigua casi por completo por emisión axiónica: L_ax/L_GW ≈ 5000.
+  - A 12 kHz, con el canal cerrado, vuelve a ser gravitatorio. Aun así, |Im ν| = 1,08e-6 kHz, unas 5 veces el p2 sin axión.
+- **Comprobación cruzada en p1 a 4 kHz.** La parte GW de la amortiguación, 0,141 × 2,615e-4 = 3,7e-5 kHz, es parecida a la amortiguación total del p1 sin axión (3,2e-5 kHz). El canal axiónico añade amortiguación sin cambiar mucho la gravitatoria.
+- **Disparador (c), preliminar: no se cumple tal como está formulado.**
+  - Los modos dominados por la emisión axiónica son p1 y p2 (7–11 kHz), por encima de la banda de los detectores terrestres.
+  - El modo f, que sí está en banda, se amortigua solo por ondas gravitatorias.
+- **Pendiente:**
+  - control η = 0, que exige escalar el acoplamiento en L2 de D3;
+  - los modos muy amortiguados, aplazados por el plan;
+  - validación externa del reparto con axión: solo existe la de LMI, sin axión.
