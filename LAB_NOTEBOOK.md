@@ -1914,3 +1914,44 @@ José pide empezar el punto D del punto 2 del workplan. Dos partes; la segunda s
   - Fracciones de flujo en r_m: iguales a 1e-6.
   - Descomposición de §27 B: c_E cambia ≤ 1e-3 y el factor de balance pasa a 0. Las conclusiones no cambian.
 - **Pendiente fuera del repositorio:** el borrador de Overleaf cita el criterio de 2e-3 y las discrepancias de 1,8e-3 (`checks.tex`, apéndice de flujos). Habría que actualizarlo con la vía directa.
+
+**D2. Control η = 0 desde la acción (premisa e hipótesis, 2026-12-16).**
+- **El control de §15–17** (`N6 classify.scaled`) multiplica por η los bloques cruzados de la matriz reducida y' = A y, con y = (H1, K, W, X, δθ, δθ'), en el interior y el exterior, más el aporte de δθ₀ a X₀. Los bloques diagonales se dejan como a η = 1.
+- **Control variacional:**
+  - L2(η) multiplica por η los monomios de L2 que mezclan el axión con la métrica o el fluido (familias axión-métrica y axión-fluido).
+  - Sus ecuaciones de Euler–Lagrange son lineales en η.
+  - A η = 0 se separan en dos sectores: GR + fluido con δθ = 0, y Klein–Gordon puro para δθ sobre el fondo con el condensado, con todas las perturbaciones de métrica y fluido nulas.
+  - Cada sector conserva su propia energía simpléctica.
+- **Diferencia esperada.** La reducción elimina H0 y V algebraicamente, y la ecuación de H0 contiene δθ. Por eso, a η = 1, el bloque escalar-escalar de A incluye el δθ que entra por H0(δθ) y V(δθ) (y por X, que contiene δθ).
+  - Así, el sector escalar a η = 0 de §15 no es el KG puro. El sector GR + fluido sí coincide: poner δθ = 0 en la acción y variar el resto da las ecuaciones GR con δθ = 0.
+- **Prueba:**
+  1. Con L2(η), comprobar en SymPy que las ecuaciones a η = 0 no tienen términos cruzados.
+  2. Obtener el operador KG puro, δθ'' = α δθ' + β δθ, de los monomios de la familia axión de L2.
+  3. Compararlo radio a radio con el bloque escalar de A (filas δθ, δθ'), en la estrella de 4 kHz a ω = 2π · 10 kHz.
+- **H28.2.** El bloque escalar de A difiere del KG puro por el aporte de H0(δθ) y V(δθ), con diferencias relativas apreciables (≳ 1e-2) dentro del condensado y nulas fuera de él.
+  - En ese caso, la clasificación de §15–17 sigue valiendo como etiqueta de sector, pero los ceros a η = 0 de la tabla de §17 no son modos del campo escalar desacoplado.
+  - Si la diferencia es despreciable, los dos controles coinciden.
+- No cambia ningún método. Se usan los artefactos de D2 y D3 y las tablas de N5.
+
+**Resultados de D2 (preliminares).** `N5_mode_energy/eta_control.py`, 57 s; salida `outputs_structure/eta_control.json`. Estrella de 1,4 M☉ con ν_a = 4 kHz, ω real a 10 kHz, 60 radios dentro y 40 en la cola.
+- **Sectores de L2(η):**
+  - De los 81 monomios de L2, 14 mezclan el axión con la métrica o el fluido y llevan η. Cinco son solo del axión (field: T_t², T_r², T_r T, T²; fluid: T²).
+  - A η = 0 no queda ningún monomio mixto: las ecuaciones de Euler–Lagrange se separan en GR + fluido con δθ = 0 y KG puro, cada sector con su propia energía simpléctica.
+- **KG puro frente al bloque escalar de la matriz reducida de N6:**
+  - La fila δθ coincide exactamente (A_TT = 0 y A_TP = 1 a 1e-15).
+  - En la fila δθ'' = α δθ' + β δθ:
+    - **Dentro de la estrella:** max |Δα|/max |α| = 9,7e-5 y max |Δβ|/max |β| = 6,0e-3, con el pico en r ≈ 8,6 km.
+    - Cerca del centro, donde θ0' → 0, coinciden a 1e-8, lo que valida la derivación del KG.
+    - La diferencia relativa local de β llega al 12 % solo donde β cruza cero (r ≈ 6,4 km).
+    - **En la cola:** ≤ 9,5e-4 justo fuera de R, cayendo como θ0 (≤ 1e-11 a 100 km).
+  - Escala: |Δβ| ≤ 9e-4 km⁻², frente a |β| de hasta 0,15 km⁻² (curvatura del potencial) y ω² ≈ 4e-8 km⁻². La diferencia es pequeña frente al término dominante del operador, pero no frente a ω².
+- **H28.2 refutada en cuanto al tamaño; la estructura se confirma.**
+  - El sector escalar a η = 0 de §15–17 no es exactamente el KG desacoplado: lleva el δθ que entra por H0(δθ) y V(δθ), proporcional al gradiente del fondo θ0'.
+  - La diferencia es del orden de 1e-3 a 6e-3 del operador, no ≳ 1e-2 como suponía la H28.2.
+  - El sector GR + fluido coincide con el variacional por construcción: poner δθ = 0 en la acción.
+- **Consecuencias:**
+  - La clasificación de §15–17 (familias a escalares y w de GR + fluido) sigue valiendo como etiqueta de sector.
+  - Los valores a η = 0 de la tabla de §17 no son exactamente los ceros del KG desacoplado. No se ha medido cuánto cambiarían: haría falta resolver los ceros del KG puro con el exterior de N6, un cálculo nuevo que no se ha hecho.
+  - El control variacional está definido y documentado; se puede usar si una afirmación sobre los ceros desacoplados lo exige.
+- **D (punto 2 del workplan) queda hecho:** D1 justifica la superficie desde la acción y mejora el balance; D2 define el control η = 0 variacional y lo compara con el de §15.
+- **Siguiente en el punto 2:** C (APR ordinaria de radio parecido; términos de unión en los cortes de la EOS). Con la densidad directa de D1, en los cortes solo hace falta que e_s y f_s sean integrables y f_s continuo: no hay término de superficie que tratar.

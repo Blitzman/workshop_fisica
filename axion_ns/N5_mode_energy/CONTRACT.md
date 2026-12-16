@@ -84,3 +84,11 @@ python -m N5_mode_energy.structure                                              
 - `structure.py` writes `structure.md`:
   - where the balance residual sits;
   - the exact split of d ln τ of the fixed-mass f-mode into inertia, overlap, frequency, c_E, c_L, exterior energy and balance factors.
+
+## eta = 0 control from the action (lab notebook §28, D2; stage initial)
+```bash
+python -m N5_mode_energy.eta_control      # about 1 min
+```
+- `eta_control.py` defines the variational control L2(η): η multiplies the 14 monomials of L2 that mix the axion with the metric or the fluid.
+- It compares the pure Klein–Gordon operator of the axion-only monomials with the scalar block of the reduced matrix that N6's `classify.scaled` keeps at η = 0.
+- Writes `outputs_structure/eta_control.json`. The two agree to about 6e-3 of the operator inside the star.
