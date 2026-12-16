@@ -59,7 +59,14 @@ python -m N5_mode_energy.flux --star S1_star_background/outputs/star_nua5.csv --
   - the family split of F_s (metric, axion, cross) at radii in the tail;
   - `normalisation`: W(R), the surface radial displacement ξ^r(R) = e^{−λ(R)} W(R)/R, E_s(<R⁻), F_s(r_m), and E_s and F_s divided by |ξ^r(R)|², to compare stars at a common normalisation.
 - Fixed-mass f-mode files (`f_m14_*`) read the stars of `S1_star_background/outputs_fixedmass/` (tracked since 2026-12-16). They were made with `python -m S1_star_background.run --fixed-mass 1.4 --nu-a 4,6,10,15 --out S1_star_background/outputs_fixedmass` (about 40 s).
-- Acceptance for `flux.py` (José, 2026-12-16): balance within 2e-3 inside the star (r ≥ 0.2R) and through the exterior. The LMI checks of `run.py` above keep 1e-3.
+- **Energy and flux (José, 2026-12-16, lab notebook §28):** `flux.py` uses the direct symplectic density e_s = ½Σ(X_t π − X ∂_tπ) and flux f_s = ½Σ(X_t Π^r − X ∂_tΠ^r), built from D3's `second_order_lagrangian` (`energy.direct_terms`), with no surface term.
+  - E_s(<r) = ∫ e_s dr is continuous at R; f_s is continuous at R to ≤ 4e-5.
+  - The earlier Noether + surface-term route is kept in the JSON as `balance_noether_route`. Its integrated Noether density cancels against s(r) and loses up to 1.8e-3 to quadrature at the crust–core transition.
+  - Family splits of E_s and F_s are those of the direct densities. Only the totals and the split beyond the condensate are meaningful.
+- **Acceptance for `flux.py`** (José, 2026-12-16, back from 2e-3 after §28): balance within 1e-3 inside the star (r ≥ 0.2R) and through the exterior.
+  - With the direct density the ordinary modes close to ≤ 3e-5 and the condensed f-modes to ≤ 6e-6.
+  - The condensed p-modes are at 4e-4–9e-4, with the peak near 0.94 R; the cause is still open.
+  - The LMI checks of `run.py` keep 1e-3 with the Noether route (unchanged).
 - Results in lab notebook §19 and §22. Preliminary; the split with the axion is not externally validated.
 
 ## Profiles and structure diagnostics (lab notebook §27, 2026-12-16; stage initial)
@@ -72,6 +79,8 @@ python -m N5_mode_energy.structure                                              
   - The `structure` block holds the Newtonian-form inertia I_N and quadrupole overlap Q_N, the factors c_E = E_s/(ω² I_N/2) and c_L = L/(ω⁶|Q_N|²), and the family fractions of E_s(<R).
   - These are diagnostics in Regge–Wheeler gauge; use them only as ratios between stars.
 - `outputs_structure/` holds the ten cases of `outputs_flux/` rerun with `--profile`, seeded from their stored frequencies (the roots agree to about 1e-8), and `structure.md`.
+  - Since §28 the JSONs of `outputs_flux/` are these same runs without the `structure` block.
+  - `symplectic_direct.py` (§28) is the standalone comparison of the two routes, with `--symbolic` for the invariance under total derivatives; its outputs are `direct_*.json`.
 - `structure.py` writes `structure.md`:
   - where the balance residual sits;
   - the exact split of d ln τ of the fixed-mass f-mode into inertia, overlap, frequency, c_E, c_L, exterior energy and balance factors.

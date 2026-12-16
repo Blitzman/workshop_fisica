@@ -102,3 +102,45 @@ def balance(rs, dens, om):
         tN, tS = 2 * EN / FN, 2 * ES / FS
     return {'E_noether': EN, 'F_noether': FN, 'E_sympl': ES, 'F_sympl': FS, 'tau_noether': tN, 'tau_sympl': tS,
             'tau_exact': 1 / abs(om.imag)}
+
+
+# ---- direct symplectic density (lab notebook section 28): no surface term
+FIELDS = ('H0', 'Htr', 'H2', 'K', 'W', 'calV', 'T')
+
+
+def dt_name(f):
+    """name of the time derivative of a factor: Y -> Y_t, Y_t -> Y_tt, Y_r -> Y_rt."""
+    return f + '_t' if '_' not in f else f.split('_')[0] + {'t': '_tt', 'r': '_rt'}[f.split('_')[1]]
+
+
+def direct_terms(L2):
+    """Symplectic density and flux from L2 = {(part, 'A*B'): c} (D3 second_order_lagrangian):
+    e_s = 1/2 sum_X (X_t pi_X - X d_t pi_X), pi_X = dL2/dX_t;  f_s = 1/2 sum_X (X_t Pi_X - X d_t Pi_X), Pi_X = dL2/dX_r.
+    Returns {'e': {(part, 'P*Q'): coeff}, 'f': {...}}."""
+    out = {'e': {}, 'f': {}}
+    for (part, mono), c in L2.items():
+        a, b = mono.split('*')
+        for kind, suf in (('e', '_t'), ('f', '_r')):
+            for mine, other in ((a, b), (b, a)):
+                if mine.endswith(suf) and mine.split('_')[0] in FIELDS:
+                    X = mine.split('_')[0]
+                    for key, val in (((part, f'{X}_t*{other}'), c / 2), ((part, f'{X}*{dt_name(other)}'), -c / 2)):
+                        out[kind][key] = out[kind].get(key, 0) + val
+    return out
+
+
+def direct_pseudo_artifact(L2art):
+    """e_s and f_s as a pseudo canonical_energy artifact (keys 'part/mono' and 'flux:part/mono') for systems.energy_symbolic."""
+    dt = direct_terms({tuple(k.split('/', 1)): v for k, v in L2art.items()})
+    out = {f'{p}/{m}': c for (p, m), c in dt['e'].items()}
+    out.update({f'flux:{p}/{m}': c for (p, m), c in dt['f'].items()})
+    return out
+
+
+def extend_fields(fv, om):
+    """add second time and mixed derivatives (e^{-i w t} modes) needed by e_s and f_s."""
+    for X in FIELDS:
+        if X in fv:
+            fv[X + '_tt'] = -om ** 2 * fv[X]
+            fv[X + '_rt'] = -1j * om * fv[X + '_r']
+    return fv

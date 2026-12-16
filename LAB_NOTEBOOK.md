@@ -1854,3 +1854,63 @@ José aprueba los puntos A y B del punto 2 del workplan.
   - El déficit de §21–26 frente a las relaciones ordinarias viene de que el condensado sube ν sin el cambio de estructura que las ordinarias asocian a esa ν. Es un efecto de estructura, no de un canal de radiación nuevo.
   - La energía con condensado incluye partes de axión (+6 a +29 % de E_s) y de axión-fluido (−12 a −58 %), que se cancelan en buena parte.
 - **Siguiente en el punto 2:** D (derivación independiente del término de superficie y control a η = 0) y luego C (APR ordinaria de radio parecido, con términos de unión en los cortes).
+
+## 28. D: término de superficie derivado de forma independiente y control η = 0 (2026-12-16)
+
+José pide empezar el punto D del punto 2 del workplan. Dos partes; la segunda se plantea cuando acabe la primera.
+
+**D1. La energía simpléctica sin término de superficie.**
+- **Premisa:**
+  - Para un L2 de primer orden en (X, X_t, X_r) hay una densidad simpléctica directa e_s = ½ Σ_X (X_t π_X − X ∂_t π_X), con π_X = ∂L2/∂X_t, y un flujo f_s = ½ Σ_X (X_t Π^r_X − X ∂_t Π^r_X), con Π^r_X = ∂L2/∂X_r.
+  - Cumplen ∂_t e_s + ∂_r f_s = 0 sobre soluciones sin usar s(r).
+  - e_s no cambia si se añade a L2 una derivada total ∂_r B(X, X), porque π no cambia, ni ∂_t C(X, X): con C simétrica la variación es ½ X_t C X − ½ X C X_t = 0. Esa ambigüedad sí cambia la densidad de Noether y s. Se comprobará en SymPy con coeficientes genéricos.
+- **Plan:** construir e_s y f_s directamente desde el artefacto L2 de D3 (`second_order_lagrangian`), sin usar los artefactos E, F ni s, e integrarlos con los perfiles de N5 a través de R. Casos f a 1,4 M☉ con ν_a = 4 kHz, y p2 ordinario (salto de −35 % en §19). No cambia ningún método numérico.
+- **H28.1.** Dentro de la estrella ∫ e_s dr coincide con E_N(<r) + s(r) − s(r0) a la precisión del balance. A través de R es continua y coincide con la elección de N5: E_s(<R⁻) más lo que añade el exterior.
+  - Es decir, el salto −s_fluido(R⁻) es la delta de ∂_r s en la superficie truncada, no energía física.
+  - f_s coincide con F_s y es continuo en R.
+  - El balance directo 2|Im ω| ∫e_s / f_s cierra como el de N5.
+
+**Resultados de D1 (preliminares).** `N5_mode_energy/symplectic_direct.py`; salidas `outputs_structure/direct_<caso>.json`. 83 s por modo, dos en paralelo en 84 s.
+- **Comprobación simbólica** (`--symbolic`, 2 s): con un L2 genérico de dos campos, añadir ∂_r B(X, X) + ∂_t C(X, X) deja e_s exactamente igual (diferencia 0). La densidad de Noether, de control, sí cambia.
+- **Construcción:** desde el artefacto L2 de D3 salen 40 monomios de e_s y 56 de f_s. No usa los artefactos E, F ni s.
+
+| magnitud | f, 1,4 M☉, 4 kHz | p2 ordinario |
+|---|---|---|
+| f_s directo frente a F_s de N5 (dentro / fuera) | 2e-13 / 4e-14 | 1e-11 / 1e-14 |
+| salto de f_s en R | −5e-8 | 9e-12 |
+| ∫e_s frente a E_s de N5 dentro (r ≥ 0,2R), máx. | 6,7e-4 | 7,9e-4 |
+| ∫e_s frente a E_s de N5 continuo fuera, máx. | 2,8e-4 | 1,9e-4 |
+| ∫e_s frente a E_s de N5 tal cual en R⁺ | +1,1e-3 | +54 % |
+| salto de N5 en R (−s_fluido(R⁻)) | −8,6e-4 | −35 % |
+| balance directo, máx. desviación dentro / fuera | 1,4e-6 / 1,4e-7 | 3,1e-5 / 1,7e-5 |
+| balance de N5 (§19, §27) dentro / fuera | 6,7e-4 / 2,8e-4 | 8,0e-4 / 2,1e-4 |
+
+- **H28.1 confirmada.**
+  - La integral de la densidad simpléctica directa, que no tiene término de superficie, es continua en R y coincide con la elección de N5 (E_s continua) a la precisión de N5. No coincide con E_s tal cual, que salta un 35 % en p2.
+  - Así, el salto −s_fluido(R⁻) es la delta de ∂_r s en la superficie truncada, no energía. La continuidad que se impuso en §19 queda justificada desde la acción.
+  - f_s es F_s de N5 a redondeo y es continuo en R.
+- **Resultado adicional, no previsto.** El balance directo cierra a 1e-6 (f) y 3e-5 (p2), entre 25 y 500 veces mejor que N5.
+  - Por tanto, el residuo de N5 de 3e-4 a 1,8e-3, con pico en la transición corteza–núcleo (§27 A), no es físico. Es error de cuadratura de la vía Noether + s: la integral acumulada de la densidad de Noether, unas 20 veces mayor que E_s y de signo contrario, se cancela con s(r), y la cancelación pierde precisión donde la estructura cambia deprisa.
+  - La diferencia E_s(N5) − ∫e_s (≤ 8e-4) tiene el tamaño de ese residuo.
+- **Propuesta para José (cambio de método en N5, pendiente de aprobación):**
+  - que `flux.py` calcule E_s como ∫e_s directo y F_s como f_s directo;
+  - que el criterio de balance vuelva a 1e-3 o más estricto;
+  - repetir los diez casos (unos 2,5 min en 10 procesos).
+  - Los cocientes de energía y flujo de §22 y §27 cambiarían como mucho en ~8e-4.
+- **D2 (control η = 0) pendiente:** escalar con η los términos cruzados axión–(fluido, métrica) de L2. Hay que comprobar que las ecuaciones de Euler–Lagrange de L2(η) reproducen el escalado por bloques de §15 y que a η = 0 las energías de los dos sectores se conservan por separado.
+
+**Cambio de método en N5 (José, 2026-12-16).** `flux.py` usa ya la densidad y el flujo simplécticos directos de D1. La vía Noether + s queda solo como diagnóstico (`balance_noether_route`) y el criterio de balance vuelve a 1e-3.
+- Se repitieron los diez casos con `--profile` (2 min 21 s en 10 procesos). Los JSON de `outputs_flux/` son esas mismas ejecuciones sin el bloque `structure`.
+- **Balance directo** (máx. desviación dentro, r ≥ 0,2R / fuera):
+  - modos ordinarios: f 1,2e-9 / 9,7e-10, p1 1,0e-6 / 2,6e-7 y p2 3,1e-5 / 1,7e-5;
+  - modos f con condensado: 1,4e-6 a 5,5e-6 / 1,4e-7 a 3,0e-6;
+  - modos p con condensado: p1 a 4 kHz 8,8e-4 / 3,3e-4, p2 a 5 kHz 6,0e-4 / 7,4e-5 y p2 a 12 kHz 3,9e-4 / 1,3e-4.
+- Todos cumplen 1e-3.
+- **Queda un residuo en los modos p con condensado** que la vía directa no elimina: también tiene el pico en r/R ≈ 0,94. Su causa está abierta. Candidatos: la transición corteza–núcleo del ajuste junto con el acoplamiento al axión, o la parte escalar del modo.
+- **Cambios en las magnitudes publicadas:**
+  - ν: ≤ 7e-9 relativo (semilla).
+  - E_s/ξ²: ≤ 1,0e-3. Los cocientes E/E₀ de §22 pasan, por ejemplo, de 1,265 a 1,266 a 10 kHz.
+  - F_s/ξ²: ≤ 1e-4.
+  - Fracciones de flujo en r_m: iguales a 1e-6.
+  - Descomposición de §27 B: c_E cambia ≤ 1e-3 y el factor de balance pasa a 0. Las conclusiones no cambian.
+- **Pendiente fuera del repositorio:** el borrador de Overleaf cita el criterio de 2e-3 y las discrepancias de 1,8e-3 (`checks.tex`, apéndice de flujos). Habría que actualizarlo con la vía directa.

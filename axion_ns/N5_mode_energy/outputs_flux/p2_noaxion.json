@@ -6,30 +6,38 @@
  "Mt_km": 2.2680632314647267,
  "R_km": 11.706896538534965,
  "nu_kHz": [
-  9.871945696123966,
-  -2.092973659374119e-07
+  9.871945649183068,
+  -2.095372414099501e-07
  ],
- "tau_ms": 760424.9694164278,
+ "tau_ms": 759554.4449328504,
  "r_m_km": 16.706896538534963,
  "cs2_table_vs_background_max_rel": 0.0,
  "nonfinite_exterior_fields": {},
  "balance": {
-  "at_R": 1.0002170459184825,
-  "at_r_m": 1.0002170459401878,
-  "max_dev_inside_0.2R": 0.0008127083372819754,
-  "max_dev_exterior": 0.00021704594125626642,
-  "E_s_R_over_E_s_rm": 1.0000001415521236,
+  "at_R": 1.0000173165740693,
+  "at_r_m": 1.0000173165645159,
+  "max_dev_inside_0.2R": 3.130332586076534e-05,
+  "max_dev_exterior": 1.7316610797735166e-05,
+  "E_s_R_over_E_s_rm": 0.9999999766617141,
+  "F_s_jump_at_R": 8.835253359860534e-12,
+  "method": "direct symplectic density and flux from L2 (section 28)"
+ },
+ "balance_noether_route": {
+  "at_r_m": 1.0002098792971874,
+  "max_dev_inside_0.2R": 0.0008043926747065555,
+  "max_dev_exterior": 0.0002098793406892785,
   "jump_at_R": {
-   "E_s": -0.3504306832199761,
-   "F_s": 8.845162199656684e-12
-  }
+   "E_s": -0.35043115891683285,
+   "F_s": 8.835587781532418e-12
+  },
+  "E_s_R_noether_over_direct": 1.0001925594027015
  },
  "flux_split_outside": [
   {
    "r_km": 11.706896538534965,
    "theta0": 0.0,
-   "F_s": 1.3393411057904346e-28,
-   "tau_ratio": 1.0002170459096353,
+   "F_s": 1.3408685689716448e-28,
+   "tau_ratio": 1.000017316565234,
    "fractions": {
     "axion": 0.0,
     "axion-metric": 0.0,
@@ -39,8 +47,8 @@
   {
    "r_km": 12.207313552713446,
    "theta0": 0.0,
-   "F_s": 1.3393411747183629e-28,
-   "tau_ratio": 1.0002170459017612,
+   "F_s": 1.3408686032048228e-28,
+   "tau_ratio": 1.0000173165681048,
    "fractions": {
     "axion": 0.0,
     "axion-metric": 0.0,
@@ -50,8 +58,8 @@
   {
    "r_km": 12.707730566891929,
    "theta0": 0.0,
-   "F_s": 1.3393412428156195e-28,
-   "tau_ratio": 1.0002170458321054,
+   "F_s": 1.3408686378105623e-28,
+   "tau_ratio": 1.0000173165090358,
    "fractions": {
     "axion": 0.0,
     "axion-metric": 0.0,
@@ -61,8 +69,8 @@
   {
    "r_km": 13.708564595248891,
    "theta0": 0.0,
-   "F_s": 1.3393413476350359e-28,
-   "tau_ratio": 1.0002170458920896,
+   "F_s": 1.340868697362905e-28,
+   "tau_ratio": 1.000017316585847,
    "fractions": {
     "axion": 0.0,
     "axion-metric": 0.0,
@@ -72,8 +80,8 @@
   {
    "r_km": 14.705228481821035,
    "theta0": 0.0,
-   "F_s": 1.339341358452243e-28,
-   "tau_ratio": 1.0002170458320259,
+   "F_s": 1.3408687242015256e-28,
+   "tau_ratio": 1.0000173165213442,
    "fractions": {
     "axion": 0.0,
     "axion-metric": 0.0,
@@ -83,8 +91,8 @@
   {
    "r_km": 15.706062510177999,
    "theta0": 0.0,
-   "F_s": 1.3393412209332746e-28,
-   "tau_ratio": 1.0002170458929207,
+   "F_s": 1.3408686955528828e-28,
+   "tau_ratio": 1.0000173165658794,
    "fractions": {
     "axion": 0.0,
     "axion-metric": 0.0,
@@ -94,8 +102,8 @@
   {
    "r_km": 16.706896538534963,
    "theta0": 0.0,
-   "F_s": 1.3393409161629723e-28,
-   "tau_ratio": 1.0002170459401878,
+   "F_s": 1.3408686002661822e-28,
+   "tau_ratio": 1.0000173165645159,
    "fractions": {
     "axion": 0.0,
     "axion-metric": 0.0,
@@ -103,6 +111,17 @@
    }
   }
  ],
- "seconds": 81.4,
- "note": "Flux fractions are of the symplectic flux density at r (F part - 2 Im w x surface-term part), by field family; cross families (e.g. axion-metric) vanish with theta_0. Preliminary."
+ "normalisation": {
+  "W_R": [
+   7.2257054316553435e-09,
+   2.105051110279389e-15
+  ],
+  "xi_R_km": 4.830593372881335e-10,
+  "E_s_R": 1.526663589652245e-20,
+  "F_s_rm": 1.3408686002661822e-28,
+  "E_s_over_xi2": 0.06542479726237722,
+  "F_s_over_xi2": 5.746259812738797e-10
+ },
+ "seconds": 131.9,
+ "note": "Flux fractions are of the direct symplectic flux density f_s at r, by field family; cross families (e.g. axion-metric) vanish with theta_0. Preliminary."
 }

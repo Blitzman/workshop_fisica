@@ -1,0 +1,27 @@
+{
+ "label": "f_m14_nua4",
+ "nu_kHz": [
+  2.07142650511337,
+  -0.0010957480129911148
+ ],
+ "R_km": 11.36689924965777,
+ "r_m_km": 136.6147096796275,
+ "monomials": {
+  "e_s": 40,
+  "f_s": 56
+ },
+ "E_direct_vs_N5_inside_max_rel_r>=0.2R": 0.0006686611619861615,
+ "E_direct_vs_N5_continuous_outside_max_rel": 0.00028158291279334335,
+ "E_direct_vs_N5_as_written_outside_at_R+": 0.0011259306744979547,
+ "N5_step_at_R_rel": -0.0008612893415708885,
+ "F_direct_vs_N5_inside_max_rel_r>=0.2R": 2.278177646530821e-13,
+ "F_direct_vs_N5_outside_max_rel": 4.263256414560601e-14,
+ "F_direct_jump_at_R_rel": -5.02041651017678e-08,
+ "direct_balance": {
+  "max_dev_inside_0.2R": 1.4118969275944693e-06,
+  "max_dev_exterior": 1.3680726040909974e-07,
+  "at_r_m": 0.9999998881127382
+ },
+ "f_s_at_r0_over_f_s_rm": 1.2922801302825111e-20,
+ "seconds": 82.9
+}

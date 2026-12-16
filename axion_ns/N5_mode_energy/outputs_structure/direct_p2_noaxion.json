@@ -1,0 +1,27 @@
+{
+ "label": "p2_noaxion",
+ "nu_kHz": [
+  9.871945649183068,
+  -2.095372414099501e-07
+ ],
+ "R_km": 11.706896538534965,
+ "r_m_km": 16.706896538534963,
+ "monomials": {
+  "e_s": 40,
+  "f_s": 56
+ },
+ "E_direct_vs_N5_inside_max_rel_r>=0.2R": 0.0007873110667918626,
+ "E_direct_vs_N5_continuous_outside_max_rel": 0.00019252233071653801,
+ "E_direct_vs_N5_as_written_outside_at_R+": 0.539186325504911,
+ "N5_step_at_R_rel": -0.35043115891683285,
+ "F_direct_vs_N5_inside_max_rel_r>=0.2R": 1.0941914041495693e-11,
+ "F_direct_vs_N5_outside_max_rel": 1.3322676295501878e-14,
+ "F_direct_jump_at_R_rel": 8.835253359860534e-12,
+ "direct_balance": {
+  "max_dev_inside_0.2R": 3.130332586076534e-05,
+  "max_dev_exterior": 1.7316610797735166e-05,
+  "at_r_m": 1.0000173165645159
+ },
+ "f_s_at_r0_over_f_s_rm": 7.625939445852611e-20,
+ "seconds": 82.1
+}

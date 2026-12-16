@@ -16,7 +16,7 @@ D = HERE / 'outputs_structure'
 
 
 def main():
-    J = {p.stem: json.load(open(p)) for p in sorted(D.glob('*.json'))}
+    J = {p.stem: json.load(open(p)) for p in sorted(D.glob('*.json')) if not p.stem.startswith('direct_')}
     L = ['# Section 27: balance profiles and structure of the f-mode damping, preliminary', '',
          '## A. Where the balance residual sits (|2 |Im w| E_s(<r)/F_s(r) - 1|, r >= 0.2 R)', '',
          '| case | max dev | at r/R | max dev r < 0.9R | max dev 0.9R-0.99R | max dev > 0.99R | at R | exterior max |',

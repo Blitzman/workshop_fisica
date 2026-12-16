@@ -11,6 +11,10 @@ As run.py (the LMI benchmark), with three additions:
   - the symplectic flux F_s(r) split by field family (metric, axion, fluid and cross terms) at radii in the condensate tail. Beyond
     the condensate the metric-axion cross terms vanish with theta_0 and F_s = F_GW + F_axion; the split is read where it is constant.
 
+Energy and flux (lab notebook section 28): the direct symplectic density e_s = 1/2 sum (X_t pi - X d_t pi) and flux
+f_s = 1/2 sum (X_t Pi^r - X d_t Pi^r) from D3's L2, with no surface term; E_s(<r) = int e_s dr is continuous at R. The earlier
+Noether + surface-term route (E_N(<r) + s(r) - s(r0)) is kept as a diagnostic ('balance_noether_route'): its integrated Noether
+density cancels against s and loses about 1e-3 to quadrature where the structure changes fast.
 Writes one JSON per mode (--out). --profile (lab notebook section 27) also writes outputs_flux/profiles/<label>.npz with the radial
 balance, E_s, F_s, the displacements and the symplectic energy by field family, and adds a 'structure' block to the JSON with the
 Newtonian-form inertia I_N and quadrupole overlap Q_N at the common normalisation xi^r(R). Numerics are unchanged.
@@ -74,13 +78,12 @@ def exterior_fields(om, rs, Y, dY, B, alg):
     return out
 
 
-def profile(out, label, st, om, rs_i, fv_i, B_i, den_i, ES_i, FS_i, rs_e, den_e, ES_e, FS_e, s0, rat):
+def profile(out, label, st, om, rs_i, fv_i, B_i, den_i, ES_i, FS_i, rs_e, den_e, ES_e, FS_e, rat):
     """Section 27: radial profiles (npz) and the Newtonian-form structure diagnostics, at the normalisation xi^r(R) = 1.
     D3 convention: xi^r = e^{-lambda} W/r rY, xi^theta = -calV/r^2 d_theta rY, rY = (r/R)^2 P_2. Physical radial and tangential
     amplitudes xi_r = W (r/R)^2 / r, xi_h = -calV (r/R)^2 / r. eps: the fluid energy density e0 - x V of the background (as N3/N5).
     Q_N = l int eps r^(l+1) (xi_r + (l+1) xi_h) dr,  I_N = int eps r^2 (|xi_r|^2 + l(l+1) |xi_h|^2) dr  (coordinate r).
-    Symplectic energy by field family: E_N,fam(<r) + s_fam(r) - s_fam(r0); outside R each family is shifted to be continuous at R,
-    as the total."""
+    Symplectic energy by field family: int e_s,fam dr (direct density, section 28), continuous at R."""
     ell, r = LL, rs_i
     lam = B_i[3]
     xiR = abs(np.exp(-lam[-1]) * fv_i['W'][-1] / st.R)                    # coordinate xi^r(R), as 'normalisation'
@@ -94,16 +97,12 @@ def profile(out, label, st, om, rs_i, fv_i, B_i, den_i, ES_i, FS_i, rs_e, den_e,
     def fams(den, rs):
         acc = {}
         for (kind, part, mono), val in den['parts'].items():
-            if kind in ('E', 'S'):
-                acc.setdefault(family(mono), {'E': np.zeros_like(rs), 'S': np.zeros_like(rs)})[kind] += val
+            if kind == 'E':
+                acc[family(mono)] = acc.get(family(mono), np.zeros_like(rs)) + val
         return acc
-    fi, fe = fams(den_i, rs_i), fams(den_e, rs_e)
-    s0f = {k: v['S'][0] for k, v in fi.items()}
-    Ef_i = {k: cumulative_simpson(v['E'], x=rs_i, initial=0.0) + v['S'] - s0f[k] for k, v in fi.items()}
-    Ef_e = {}
-    for k, v in fe.items():
-        e = cumulative_simpson(v['E'], x=rs_e, initial=0.0) + v['S']
-        Ef_e[k] = e - e[0] + (Ef_i[k][-1] if k in Ef_i else 0.0)
+    fi_, fe_ = fams(den_i, rs_i), fams(den_e, rs_e)
+    Ef_i = {k: cumulative_simpson(v, x=rs_i, initial=0.0) for k, v in fi_.items()}
+    Ef_e = {k: (Ef_i[k][-1] if k in Ef_i else 0.0) + cumulative_simpson(v, x=rs_e, initial=0.0) for k, v in fe_.items()}
     n2 = xiR ** 2
     pr = out / 'profiles'
     pr.mkdir(exist_ok=True)
@@ -143,10 +142,12 @@ def main(argv=None):
     ext, _ = SY.load_ext(d2)
     Eart = A.load_equations(d3 / 'canonical_energy.eq.json', expect_name='canonical_energy').eq
     Sart = A.load_equations(d3 / 'symplectic_energy.eq.json', expect_name='symplectic_energy').eq
+    L2art = A.load_equations(d3 / 'second_order_lagrangian.eq.json', expect_name='second_order_lagrangian').eq
     fi, fe = flat_functions(ext)
     alg = SY.lambdify_algebraic(SY.algebraic_symbolic(ext))
     xb = SY.extra_background(rules)
-    fn = SY.lambdify_energy(SY.energy_symbolic(Eart, Sart))
+    fn = SY.lambdify_energy(SY.energy_symbolic(Eart, Sart))                     # Noether + surface term (diagnostic since section 28)
+    fd = SY.lambdify_energy({k: v for k, v in SY.energy_symbolic(EN.direct_pseudo_artifact(L2art), {}).items() if k != 'S'})
     print(f'  symbolic ready ({tm.seconds()} s)', flush=True)
 
     st = StarTable(eos, star)
@@ -164,8 +165,9 @@ def main(argv=None):
     cp_i, cs2_i, inside = cp_of(st, B_i[10])
     cs_dev = float(np.max(np.abs(cs2_i[inside] - B_i[11][inside]) / B_i[11][inside]))
     X_i = xb(rs_i, *B_i, cp_i)
-    fv_i = EN.fields(tabs, om, rs_i, reg, Y_i, (*B_i, *X_i, cp_i), alg)
+    fv_i = EN.extend_fields(EN.fields(tabs, om, rs_i, reg, Y_i, (*B_i, *X_i, cp_i), alg), om)
     den_i = EN.densities(fn, rs_i, (*B_i, *X_i, cp_i), fv_i)
+    dir_i = EN.densities(fd, rs_i, (*B_i, *X_i, cp_i), fv_i)
 
     # exterior (condensate tail, or vacuum for the ordinary star)
     rs_e, Y_e, dY_e = exterior_profile(st, tabs, om, Y_i[:, -1], rm, args.n_ext)
@@ -176,14 +178,15 @@ def main(argv=None):
         B_e = EN.background_arrays(st, rs_e, np.full_like(rs_e, st.M), zero, 0.5 * np.log(1 - 2 * st.M / rs_e) - st.Phi_shift,
                                    zero, zero)
     X_e = xb(rs_e, *B_e, zero)
-    fv_e = exterior_fields(om, rs_e, Y_e, dY_e, (*B_e, *X_e, zero), alg)
+    fv_e = EN.extend_fields(exterior_fields(om, rs_e, Y_e, dY_e, (*B_e, *X_e, zero), alg), om)
     # outside the fluid fields vanish identically; their coefficients divide by the density (NaN there), so drop those terms
     fluid = lambda mono: any(t.split('_')[0] in ('W', 'calV') for t in mono.split('*'))
     fn_e = {k: {pm: g for pm, g in d.items() if not fluid(pm[1])} for k, d in fn.items()}
     den_e = EN.densities(fn_e, rs_e, (*B_e, *X_e, zero), fv_e)
+    dir_e = EN.densities({k: {pm: g for pm, g in d.items() if not fluid(pm[1])} for k, d in fd.items()}, rs_e, (*B_e, *X_e, zero), fv_e)
     bad = {k: int(np.sum(~np.isfinite(v))) for k, v in fv_e.items() if np.sum(~np.isfinite(v))}
 
-    # balance across both pieces: E_s(<r) = E_N(<r) + s(r) - s(r0);  F_s(r) - F_s(r0) = F(r) - F(r0) - 2 Im w (s(r) - s(r0))
+    # Noether route (diagnostic): E_s(<r) = E_N(<r) + s(r) - s(r0);  F_s(r) - F_s(r0) = F(r) - F(r0) - 2 Im w (s(r) - s(r0))
     EN_i = cumulative_simpson(den_i['E'], x=rs_i, initial=0.0)
     EN_e = EN_i[-1] + cumulative_simpson(den_e['E'], x=rs_e, initial=0.0)
     s0, F0 = den_i['S'][0], den_i['F'][0]
@@ -201,6 +204,14 @@ def main(argv=None):
     jump_E = float((ES_e[0] - ES_i[-1]) / ES_i[-1])
     jump_F = float((FS_e[0] - FS_i[-1]) / FS_i[-1])
     ES_e = ES_e - (ES_e[0] - ES_i[-1])
+    noether = {'at_r_m': float(rat(ES_e[-1], FS_e[-1])), 'max_dev_inside_0.2R': float(np.nanmax(np.abs(rat(ES_i, FS_i)[rs_i >= 0.2 * st.R] - 1))),
+               'max_dev_exterior': float(np.nanmax(np.abs(rat(ES_e, FS_e) - 1))), 'jump_at_R': {'E_s': jump_E, 'F_s': jump_F}}
+    EsN_R = ES_i[-1]
+    # direct route (section 28, used from here on): E_s(<r) = int e_s dr, F_s(r) = f_s(r) - f_s(r0); no surface term, E_s continuous at R
+    ES_i = cumulative_simpson(dir_i['E'], x=rs_i, initial=0.0)
+    ES_e = ES_i[-1] + cumulative_simpson(dir_e['E'], x=rs_e, initial=0.0)
+    FS_i, FS_e = dir_i['F'] - dir_i['F'][0], dir_e['F'] - dir_i['F'][0]
+    noether['E_s_R_noether_over_direct'] = float(EsN_R / ES_i[-1])
 
     # family split of F_s at radii outside
     fr = [0.0, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0]
@@ -208,11 +219,11 @@ def main(argv=None):
     for t in fr:
         j = min(int(round(t * (len(rs_e) - 1))), len(rs_e) - 1)
         sp_ = {}
-        for (kind, part, mono), val in den_e['parts'].items():
-            if kind == 'E':
+        for (kind, part, mono), val in dir_e['parts'].items():
+            if kind != 'F':
                 continue
             fam = family(mono)
-            d = val[j] * (1.0 if kind == 'F' else -2 * om.imag)
+            d = val[j]
             sp_[fam] = sp_.get(fam, 0.0) + float(d)
         tot = sum(sp_.values())
         splits.append({'r_km': float(rs_e[j]), 'theta0': float(B_e[7][j]) if dyn else 0.0, 'F_s': float(FS_e[j]),
@@ -225,7 +236,10 @@ def main(argv=None):
         'balance': {'at_R': float(rat(ES_i[-1], FS_i[-1])), 'at_r_m': float(rat(ES_e[-1], FS_e[-1])),
                     'max_dev_inside_0.2R': float(np.nanmax(np.abs(rat(ES_i, FS_i)[rs_i >= 0.2 * st.R] - 1))),
                     'max_dev_exterior': float(np.nanmax(np.abs(rat(ES_e, FS_e) - 1))),
-                    'E_s_R_over_E_s_rm': float(ES_i[-1] / ES_e[-1]), 'jump_at_R': {'E_s': jump_E, 'F_s': jump_F}},
+                    'E_s_R_over_E_s_rm': float(ES_i[-1] / ES_e[-1]),
+                    'F_s_jump_at_R': float((FS_e[0] - FS_i[-1]) / FS_i[-1]),
+                    'method': 'direct symplectic density and flux from L2 (section 28)'},
+        'balance_noether_route': noether,
         'flux_split_outside': splits,
         # common normalisation (lab notebook section 22): surface radial displacement xi^r(R) = e^{-lambda(R)} W(R)/R
         'normalisation': {'W_R': [float(Y_i[2, -1].real), float(Y_i[2, -1].imag)],
@@ -234,10 +248,10 @@ def main(argv=None):
                           'E_s_over_xi2': float(ES_i[-1].real / abs(np.sqrt(1 - 2 * st.M / st.R) * Y_i[2, -1] / st.R) ** 2),
                           'F_s_over_xi2': float(FS_e[-1].real / abs(np.sqrt(1 - 2 * st.M / st.R) * Y_i[2, -1] / st.R) ** 2)},
         'seconds': tm.seconds(),
-        'note': 'Flux fractions are of the symplectic flux density at r (F part - 2 Im w x surface-term part), by field family; '
+        'note': 'Flux fractions are of the direct symplectic flux density f_s at r, by field family; '
                 'cross families (e.g. axion-metric) vanish with theta_0. Preliminary.'}
     if args.profile:
-        res['structure'] = profile(out, args.label, st, om, rs_i, fv_i, B_i, den_i, ES_i, FS_i, rs_e, den_e, ES_e, FS_e, s0, rat)
+        res['structure'] = profile(out, args.label, st, om, rs_i, fv_i, B_i, dir_i, ES_i, FS_i, rs_e, dir_e, ES_e, FS_e, rat)
     (out / f'{args.label}.json').write_text(json.dumps(res, indent=1))
     print(json.dumps({k: res[k] for k in ('nu_kHz', 'tau_ms', 'balance', 'cs2_table_vs_background_max_rel', 'nonfinite_exterior_fields')}, indent=1))
     for s_ in splits:
