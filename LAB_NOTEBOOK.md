@@ -1168,6 +1168,63 @@ Los controles de fila omitida no son ese mismo residuo (T' llega
 a 1,95·10⁻⁷ para C). Pendientes caracterización modal y errores
 comunes a los contornos. N6 permanece inicial. Se añade strategy.html.
 
+### 15.6. Espectro y carácter de los modos (4 kHz)
+
+H15.18: A,B tienen una respuesta escalar grande respecto de la
+métrica, C,D una respuesta menor. Examinar los perfiles complejos
+ξ^r/R, δθ y K con los factores radiales, con una única normalización
+por raíz. Vigilar la cancelación en la superficie con X(R)=0, dejando
+fuera por turno H1 y T'. Los cocientes de amplitud no son energías.
+H15.19: la separación aproximada en Re de los primeros candidatos
+sugiere buscar otros a frecuencias superiores con el mismo Müller.
+No implica equiespaciado, orden radial ni exhaustividad. Exigir
+estabilidad de ambas componentes frente a cambios del contorno.
+
+H15.20: José aprueba buscar dos candidatos adicionales por familia
+y seguir los ceros al desacoplar los bloques de la matriz reducida.
+Con el mismo equilibrio escalar multiplicar por η ambos bloques
+cruzados (GR+fluido, escalar) del interior y del exterior y el aporte
+de T₀ a X₀. Al llevar η de 1 a 0 pasando por 0,5, A,B deberían
+anular el determinante escalar y C,D el de GR+fluido. Control
+artificial dependiente de las variables, no límite físico sin axión.
+Comparar por separado los valores singulares de los dos sectores.
+
+H15.21: los primeros intentos desde 34,8−7i y 46,5−8i llegan a
+39,01−7,36i y 47,34−8,08i. Si la separación cercana a 8 kHz se
+mantiene, puede faltar una raíz alrededor de 30,7−6,6i, entre B y
+39 kHz. Probar esa semilla antes de numerar y retener el caso más
+alto como control exploratorio si aparece otro intermedio.
+
+H15.22: si los nuevos ceros de GR+fluido son del tipo w, debe haber
+análogos en BSk26 sin axión con perfiles métricos semejantes frente
+a r/R, y amortiguamiento grande. Usar los dos w ya conocidos y buscar
+dos adicionales como control, sin identificar modos sólo por Re ν.
+
+**Resultado H15.18–22 (BSk26, 4 kHz, l=2).** H15.18 respaldada:
+máx|δθ|/máx|K físico| = 58, 453, 662, 807, 944 para A,B,I,G,H
+y 0,84–1,26 para C,D,E,F. Al omitir alternativamente H1 o T′
+del empalme, la diferencia máxima en ξ^r/R, δθ y K respecto del
+pico propio es 5,04×10⁻⁵. Fase acumulada desde 1 m hasta R en
+vueltas: δθ 0,139/0,727/1,212/1,726/2,245 y K de los w
+0,355/0,872/1,397/1,923. No equivale a contar nodos reales.
+
+H15.19 y 21 respaldadas. Nuevas ν en kHz: I 30,68583−6,47765i
+(en el hueco), G 39,00632−7,35646i, H 47,34278−8,07749i
+(exploratoria), E 29,20728−9,65562i, F 37,80396−10,47723i.
+Con (ángulo, desplazamiento en 1/m_a) = (40°,0), (35°,0),
+(40°,0,5) y extremo 15, rangos máximos en Re e Im de las cinco
+≤0,000226 y ≤0,000328 Hz (6,0×10⁻⁹ y 3,2×10⁻⁸ relativos).
+Esto mide sensibilidad al contorno, no error total.
+
+H15.20 respaldada: a η=0 el mínimo singular del sector asignado
+es <7×10⁻¹³ y el otro >2×10⁻⁴ en los nueve casos. Cambio complejo
+hasta η=0 inferior a 0,076 kHz. H15.22 respaldada: sin axión
+w3 27,58401−9,00563i y w4 35,68598−9,78653i kHz. Módulo del
+producto interno complejo normalizado de K en d(r/R) con cada
+análogo ordinario >0,9999 para los cuatro w. Etiquetas tentativas
+a0–a4 y w1–w4; tres valores de η no garantizan continuidad de rama,
+ni la búsqueda dirigida demuestra exhaustividad o validación externa.
+
 ## 16. Paso 5: masa fija y relaciones universales del modo f (2026-12-15)
 
 - **Pregunta (disparador b del plan de trabajo).** A masa gravitacional fija, ¿aleja el condensado de axiones el modo f (l = 2, RG completa) de las relaciones universales más que la dispersión entre EOS sin axiones?
@@ -1210,3 +1267,169 @@ comunes a los contornos. N6 permanece inicial. Se añade strategy.html.
   - Refutado el razonamiento previo: el fondo solo no se comporta como una EOS más (se sale aún más que el acoplado). El condensado aporta energía y gradientes del campo y una cola exterior, no solo una ε(p) distinta. δθ devuelve la mayor parte del desplazamiento.
   - Limitaciones: seis EOS nucleónicas (sin hiperones ni quarks: la dispersión real será mayor); una sola EOS con axión (BSk26 analítica); prueba de masa y radio conocidos, no un problema inverso con ν y τ observados; sin barrido en (m_a, f_a). Nada de esto está validado externamente con axión.
 - **Familia w a igual masa (argumento, sin calcular modos w).** Con la forma de AK98 para w₁, $\nu_w \propto (1/\bar R)(20,92 - 9,14\,\bar M/\bar R)$ (coeficientes de memoria, sin verificar), el cambio de M y R a $p_c$ fija (4 kHz) da +6,0 %, como el +5,8 % medido: el desplazamiento de w se explica por M y R. A 1,4 M☉ la misma fórmula da +1,3 % a 4 kHz (+0,4 % a 3 kHz, +1,6 % a 15 kHz): el +5,8 % uniforme no sobreviviría a igual masa; quedaría en torno al 1–1,5 %.
+
+## 17. Pasos 1 y 2 del plan de trabajo (2026-12-15)
+
+José pide arrancar a la vez los pasos 1, 2 y 5 de `fullgr_local/workplan.html`. El paso 5 (masa fija y relaciones universales) va en otra sesión, que escribe su propia sección 16. Aquí van los pasos 1 y 2, sobre N6 (estado inicial). Hasta ahora no se ha ejecutado nada largo.
+
+### 17.1. Paso 1: continuidad de rama y recuento de ceros (4 kHz)
+
+- **H17.1.** Cada una de las nueve raíces (a0–a4, w1–w4) se une de forma continua a un único cero de un solo sector desacoplado al llevar η de 1 a 0.
+  - Método: al menos 20 pasos adaptativos en η, con predicción por secante.
+  - Fallo: un salto mayor que el paso, o un cambio de sector.
+- **H17.2.** En Re ν = 8–50 kHz, −Im ν = 1–12 kHz no hay más ceros del problema acoplado que los nueve encontrados.
+  - Método (nuevo): principio del argumento, es decir, el número de vueltas de det(M(ω)) alrededor de rectángulos que cubren la región. El paso de muestreo es adaptativo, con |Δarg| < π/4 entre puntos.
+- **Condición previa encontrada al leer el código.** det(M) no es analítico en ω tal como está.
+  - `run.outgoing` normaliza la columna saliente en un extremo s_end = longitud/Im(k e^{iφ}), que depende de |Im| y no es holomorfo. Esto cambia la escala de la columna por un factor no analítico. No afecta a los ceros de Müller, pero invalida el recuento.
+  - Para el recuento se fijará s_end por rectángulo, con k de referencia en una esquina. Así la normalización es analítica y el ángulo del rayo es único en todo el rectángulo.
+  - El resto ya es analítico:
+    - las semillas interiores son polinomios en ω;
+    - las tablas de Laurent dan A₋₁/ω² + A₀ + ω²A₁;
+    - el factor e^{−iqx} que se quita es analítico;
+    - √(ω² − m_a²) no cruza su corte en la región.
+  - det no tiene polos en la región (solo ω = 0 y ±m_a, fuera de ella). Por tanto el número de vueltas es el número de ceros.
+- **Control.** Un rectángulo alrededor de A solo (1 cero) y uno sin raíces conocidas (0 ceros), antes de cubrir la región.
+- **Coste medido.** Un det tarda 1,3–2,2 s y la preparación del problema 1,6 s.
+  - Estimado: unos 20 s por nivel de η y raíz, unos 60–75 min para las nueve.
+  - Recuento: 150–400 evaluaciones por rectángulo (4–13 min), unos 60 min para la región.
+  - Ambos por encima de 2 min: se piden a José antes de lanzarlos.
+
+### 17.2. Paso 2: canal escalar cerrado
+
+- **Motivo.** Por encima de ν_a ≈ 12 kHz, a0 queda por debajo del umbral (tabla III de Paper II). El exterior actual (`outgoing`, fase) exige un canal abierto y lejos del umbral.
+- **H17.3 (prueba publicada).** Para un campo escalar masivo l = 2 sobre el fondo estático de la estrella sin axión, con canal cerrado (κ = √(μ² − ω²) real, rama decreciente), los estados ligados reproducen Baumann, Chia, Stout y ter Haar, JCAP 12 (2019) 006, ec. (2.28)–(2.29):
+  - E/μ = 1 − α²/(2n²) − α⁴/(8n⁴) + f_nl α⁴/n³, con f_nl = −6/(2l+1) + 2/n y α = GMμ (ã = 0);
+  - válida según los autores para α ≲ 0,2.
+  - Se prueba n = 3, 4, 5 con α = 0,05 y 0,1. El residuo esperado es O(α⁶) (el término de espín se anula sin rotación). El interior entra a orden mucho más alto para l = 2.
+  - Método: integración hacia dentro de la rama decreciente (estable), con arranque asintótico u ∝ e^{−κr} r^{Mμ²/κ}, empalmada con la solución regular interior; raíz real en ω.
+  - Criterio: |E_num − E_fórmula|/(μα⁴) menor que unas pocas veces α², para dos valores de n.
+- **H17.4 (corregida antes de ejecutar).** El canal cerrado es la otra rama de la misma onda: k = i√(m_a² − ω²), Im k > 0, en lugar de k = √(ω² − m_a²).
+  - Implementación: `N6_modes_strongly_damped/closed.py`. Mismo ODE de vacío y mismo arranque asintótico; solo cambia la rama de k.
+  - No hace falta la función de Whittaker. Al integrar hacia dentro, sobre el rayo, la solución buscada crece y la otra decae, así que el error del arranque se reduce en ≈ e^{−2·40}.
+  - Comprobación de código: con la rama abierta, `closed.py` reproduce la raíz A.
+  - Comprobación interna nueva: el modo f a 4 kHz (2,08 kHz) está bajo el umbral. N6 con la rama cerrada debe reproducir el modo f acoplado de N3 (`modes_axion.csv`, columnas cp), que usa otro exterior. Igual para p1 (7,19 kHz) con la rama abierta.
+  - Predicción física: cuando a0 cae bajo el umbral (ν_a ≳ 11–12 kHz), solo puede amortiguarse por ondas gravitatorias, y su |Im ν| baja con fuerza.
+
+**H17.3 confirmada** (`N6_modes_strongly_damped/bound_states.py`, 37 s).
+- Configuración: escalar de prueba l = 2 sobre la estrella BSk26 sin axión (M = 2,268063 km, R = 11,7069 km). Canal cerrado integrando la rama decreciente hacia dentro; empalme en r = 2R.
+- (E_num − E_fórmula)/(μα⁴):
+
+  | α | n = 3 | n = 4 | n = 5 |
+  |---|---|---|---|
+  | 0,05 | −4,29e-5 | −2,35e-5 | −1,31e-5 |
+  | 0,1 | −1,73e-4 | −9,47e-5 | −5,33e-5 |
+
+- El cociente entre α = 0,1 y 0,05 es 4,03 (n = 3), 4,04 y 4,06: el residuo escala como α⁶, el siguiente orden esperado.
+- Con empalme en 4R no cambia ninguna cifra (n = 3, α = 0,1).
+- Primera comparación con un resultado publicado (Baumann et al. 2019, ec. 2.28–2.29) del canal escalar cerrado, en el límite de campo de prueba. No valida aún el problema acoplado (H17.4).
+- Detalle: el Φ de la tabla de S1 no lleva el desplazamiento; hay que sumar `Phi_shift` (comprobado: continuidad en R a 3e-10).
+
+**H17.4, primeras comprobaciones (4 kHz).**
+
+| Comprobación | Resultado |
+|---|---|
+| Rama abierta, raíz A | ν = 10,1224574760 − 3,8478492859i (el valor de §15.6, a 1e-9) |
+| Modo f, rama cerrada, frente a N3 cp 2,0837580291 − 0,0011292665i | 2,0837580285 − 0,0011292674i: ΔRe = 6e-10, ΔIm = 9e-10 kHz (relativa 8e-7) |
+| p1, rama abierta, frente a N3 cp 7,1865255423 − 0,0002615411i | 7,1865254514 − 0,0002615901i: ΔRe = 9e-8, ΔIm = 5e-8 kHz (relativa 2e-4) |
+
+- Dos exteriores independientes coinciden en modos débilmente amortiguados a ambos lados del umbral. Esto apoya la rama cerrada.
+- Es un acuerdo interno, no una validación externa. La única prueba externa del canal cerrado sigue siendo H17.3, en el límite de campo de prueba.
+
+**H17.2: recuento de ceros** (`N6_modes_strongly_damped/count.py`, 21 rectángulos; unas 16–37 evaluaciones de det por rectángulo).
+- Normalización analítica: extremo lejano fijo por rectángulo. Muestreo adaptativo con |Δarg| < π/4.
+- Controles: rectángulo alrededor de A, 1,000000; rectángulo sin raíces (13–17 × 3–5 kHz), 0,000000.
+- Todos los números de vueltas salen enteros a 1e-6.
+- Ceros por rectángulo:
+  - 8–14 × 1–4: A.
+  - 9–14 × 4–8: C.
+  - 20–26 × 4–8: B.
+  - 20–26 × 8–12: D.
+  - 26–32 × 4–8: I.
+  - 26–32 × 8–12: E.
+  - 32–38 × 8–12: F.
+  - 38–44 × 4–8: G.
+  - 44–50 × 8–12: **dos**, H (Im = −8,08) y uno nuevo.
+  - Los otros 11 rectángulos, cero.
+- Nuevo cero (Müller desde la extrapolación de la serie w): **w5 = 46,3382370556 − 11,1478288017i kHz**, dominado por la amplitud métrica.
+- **H17.2 refutada en su letra.** En la región hay 10 ceros, no 9: las búsquedas anteriores no habían visto w5. El cero que faltaba completa la serie w (espaciado ≈ 8,5 kHz, |Im| creciente); no aparece ninguna familia nueva.
+- **Zona sin cubrir:** Re ν < 9 kHz con −Im ν 4–8, y Re ν < 13 kHz con −Im ν 8–12. Con estos rayos (ángulo ≤ 45°) la onda gravitatoria no decae ahí. Esa zona necesita otro contorno.
+
+**H17.1: caminos en η** (`N6_modes_strongly_damped/eta_paths.py`, predicción por secante, paso adaptativo ≤ 0,2).
+- Ningún salto: todos los pasos aceptados al primer intento.
+- Hicieron falta 6–7 pasos por raíz, no los ≥ 20 previstos. El criterio adaptativo los consideró suficientes porque cada raíz cayó a menos de la mitad del desplazamiento predicho.
+
+  | Raíz | Sector en η = 0 | ν(η = 0) (kHz) | σ_min del bloque propio / del otro |
+  |---|---|---|---|
+  | a0 | escalar | 10,0551 − 3,8642i | 4e-14 / 2e-2 |
+  | a1 | escalar | 22,5382 − 5,6551i | 4e-13 / 3e-3 |
+  | a2 | escalar | 30,7029 − 6,5352i | 2e-14 / 1e-3 |
+  | a3 | escalar | 39,0377 − 7,4163i | 6e-15 / 5e-4 |
+  | a4 | escalar | 47,3871 − 8,1391i | 4e-14 / 2e-4 |
+  | w1 | GR+fluido | 11,2353 − 6,8571i | 3e-12 / 3e-2 |
+  | w2 | GR+fluido | 20,5408 − 8,6113i | 2e-13 / 9e-3 |
+  | w3 | GR+fluido | 29,2519 − 9,7129i | 1e-13 / 3e-3 |
+  | w4 | GR+fluido | 37,8387 − 10,5394i | 5e-14 / 2e-3 |
+  | w5 (nueva) | GR+fluido | 46,3675 − 11,2122i | 2e-14 / 9e-4 |
+
+- **H17.1 confirmada** para las diez raíces (7 pasos para w4 y w5). La clasificación de §15.6 se mantiene: las a se unen al sector escalar y las w al de GR+fluido.
+- Los desplazamientos entre η = 1 y 0 (≤ 0,07 kHz) coinciden con §15.6.
+
+## 18. Paso 3: barrido en ν_a (2026-12-15)
+
+José autoriza el paso 3 y todas las ejecuciones necesarias.
+
+- **H18.1 (disparador a).** Al subir ν_a entre 10 y 15 kHz, Re ν(a0) cruza la banda de p2 (11,35–11,54 kHz según N3).
+  - Si los dos modos interaccionan, debe haber un cruce evitado en el plano complejo: repulsión en Re ν, intercambio de carácter (cociente entre amplitudes escalar y métrica) o intercambio de Im ν.
+  - Si |Im ν(a0)| sigue siendo de varios kHz en el cruce, los modos están lejos en el plano complejo. Entonces no habrá resonancia apreciable: p2 seguiría la tendencia de N3 sin perturbarse y el disparador (a) no se cumpliría.
+- **Método.** `N6_modes_strongly_damped/sweep.py`: un modo por llamada, desde 4 kHz hacia arriba y hacia abajo por las estrellas de S1.
+  - Semilla: extrapolación lineal en ν_a de las dos raíces anteriores.
+  - Rama abierta o cerrada según Re ν respecto del umbral; las dos a menos de 0,3 kHz de él.
+  - Ángulo del rayo: el primero de 40, 45, 35, 50, 30, 55… que mantiene decrecientes ambas ondas.
+  - Modos: f, p1, p2 (contraste con N3), a0, a1, w1.
+  - Clasificación por el cociente de amplitudes exteriores escalar/métrica. No hay control η = 0 en cada punto, porque `classify.Control` solo sirve para canal abierto.
+
+**Corrección del método de ramas (antes de seguir).** Para un modo muy amortiguado, ω² − m_a² queda en el semiplano inferior cuando Re ω cruza m_a.
+- Por tanto la rama abierta (saliente) continúa analíticamente bajo el umbral; la rama cerrada es otra hoja.
+- La regla inicial (cerrada si Re ν < ν_a) perdió a0 a 10 kHz. Ahora cada modo sigue en la rama con que empieza (`--branch`).
+- La rama cerrada es la natural para modos casi reales bajo el umbral: f a 4 kHz, y p2 a 12 kHz (N6 11,4885491947 − 1,0771e-6i frente a N3 11,4885492020 − 1,0770e-6i: ΔRe = 7e-9, ΔIm = 1e-10 kHz).
+
+**Resultados del barrido** (estrellas de S1 más 4,25, 4,5, 4,75, 12,25, 12,5, 12,75, 13,5, 14 y 14,5 kHz en una carpeta de trabajo sin seguimiento; kHz).
+
+| ν_a | a0 | a1 | w1 | p2 (N6) | p2: ΔRe, ΔIm frente a N3 |
+|---|---|---|---|---|---|
+| 2,8 | 9,9487 − 2,6697i | 18,9713 − 5,5231i | 10,7159 − 6,4487i | (10,158 en N3; ver abajo) | |
+| 3 | 10,1697 − 2,9101i | 19,6538 − 5,6716i | 10,9855 − 6,7090i | 10,1582474 − 0,0015440i | 3e-8, 9e-8 |
+| 4 | 10,1225 − 3,8478i | 22,5293 − 5,6015i | 11,1960 − 6,8974i | 10,8481641 − 0,0027055i | 3e-7, 3e-7 |
+| 5 | 9,3284 − 4,3355i | 25,5117 − 4,5938i | 11,0380 − 6,8172i | 11,0954095 − 0,0127236i | 3e-6, 2e-6 |
+| 6 | 8,8257 − 4,0527i | 28,1796 − 3,5044i | 10,8997 − 6,7043i | 11,2091168 − 0,0099512i | 2e-6, 3e-6 |
+| 7 | 8,8291 − 3,6124i | 30,7884 − 2,7721i | 10,8204 − 6,6175i | 11,2874292 − 0,0033322i | 3e-7, 2e-6 |
+| 8 | 9,0840 − 3,2098i | 33,4984 − 2,3261i | 10,7661 − 6,5569i | 11,3498355 − 0,0001164i | 9e-8, 7e-9 |
+| 10 | 9,9191 − 2,4989i | 39,2338 − 1,9175i | 10,6932 − 6,4780i | 11,4371107 − 0,0036215i | 5e-6, 1e-6 |
+| 11 | 10,4254 − 2,1628i | 42,2113 − 1,8555i | 10,6675 − 6,4508i | 11,4645419 − 0,0046101i | 4e-6, 1e-5 |
+| 12 | 10,9658 − 1,8340i | 45,2311 − 1,8566i | 10,6467 − 6,4290i | 11,4885492 − 0,0000011i (cerrada) | 7e-9, 1e-10 |
+| 12,25 | 11,1033 − 1,7527i | | | | |
+| 12,5 | 11,2408 − 1,6715i | | | | |
+| 13 | perdido | 48,2745 − 1,9086i | 10,6296 − 6,4112i | | |
+| 15 | perdido | 54,3702 − 2,1298i | 10,6041 − 6,3843i | | |
+
+- **Paper II** (tabla III, Re ν de a0): 9,92 (2,8), 10,15 (3), 10,2 − 3,8i (4), 9,1 (5), 9,0 (6), 9,3 (8), 10,9 − 2,0i (12).
+  - Aquí: 9,95, 10,17, 10,12 − 3,85i, 9,33, 8,83, 9,08, 10,97 − 1,83i.
+  - Re ν coincide a 0,2–2,5 %; |Im ν| a 12 kHz, un 8 % menor.
+  - Es comparación con nuestro propio trabajo anterior (otros métodos), no validación externa.
+- **a0.** Baja de 10,1 a 8,8 kHz (4–7 kHz) y vuelve a subir. Desde 10 kHz queda bajo el umbral (Re ν < ν_a), siempre en la rama saliente, con |Im| decreciente (3,8 → 1,7 kHz). No se vuelve débilmente amortiguado.
+- **a1.** Sube casi linealmente, unos 3 kHz por kHz de ν_a. La continuidad entre 4 y 5 kHz está comprobada con 4,25, 4,5 y 4,75 kHz (pasos de 0,76 kHz, siempre a < 0,06 kHz de la extrapolación).
+- **w1.** Máximo desplazamiento a 4 kHz (+5,8 % frente a la estrella sin axión, 10,579 − 6,316i). Tiende al valor sin axión hacia 2,8 y 15 kHz.
+  - El paso 5 (§16) encontró el máximo efecto sobre el modo f también a 4 kHz.
+- **p2.** N6 reproduce N3 en las 10 estrellas donde se comparó, a ≤ 1e-5 kHz.
+  - La amortiguación por emisión axiónica de p2 llega a −0,0127 kHz a 5 kHz y se anula al cerrarse el canal (12 kHz).
+- **H18.1: disparador (a) no cumplido** hasta ν_a = 12,5 kHz para esta EOS (preliminar).
+  - Re ν(a0) entra en la banda de p2 (11,1–11,24 frente a 11,49 kHz), pero a0 conserva |Im| ≈ 1,7 kHz: los modos pasan a ≈ 1,7 kHz en el plano complejo.
+  - p2 sigue en N3 una tendencia suave entre 10 y 15 kHz (Re 11,437 → 11,543), sin ninguna perturbación.
+- **Límite del método.** Bajo el umbral, arg k → −90° en la rama saliente, y el rayo necesita ángulos ≥ 75°.
+  - Ahí el segundo valor singular cae (a0: 6e-3 → 1,4e-3 entre 12 y 12,5 kHz; w1: 1e-4 a 13 kHz, 4e-5 a 15 kHz) y Müller deja de converger con 80° (a0 a 12,75 kHz).
+  - Los valores con ángulos ≥ 75° (a0 a 12–12,5 kHz, w1 a 13–15 kHz) son menos fiables.
+  - Seguir a0 más allá exige otro contorno, que es un método nuevo y hay que discutirlo con José.
+- **Clasificación.** El cociente de amplitudes exteriores depende de la normalización de las columnas, que cambia con el ángulo y con k. No sirve entre estrellas. Para clasificar hay que usar el cociente interior max|δθ|/max|K| (§15.6).
+- **Raíz sin identificar.** El seguimiento de p2 hacia abajo saltó a otra raíz poco amortiguada y dominada por el escalar: 11,7386 − 0,00046i (3 kHz) y 11,5553 − 0,00029i (2,8 kHz), cuando p2 está en 10,158 en N3.
+  - El criterio de salto (1 kHz) es demasiado laxo para modos poco amortiguados.
+  - Esa raíz no está en las tablas de N3, que solo siguen f, p1 y p2. Pendiente de identificar.

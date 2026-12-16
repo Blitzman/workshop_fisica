@@ -175,3 +175,21 @@ the two sides of each omitted matching row using the null vector of
 the remaining four rows. They share the same exterior construction.
 No mode labels, external validation of the coupled modes or absolute
 uncertainties follow from these diagnostics. Output is stdout only.
+
+### Exploratory family diagnostics (Stage 3)
+
+Run from axion_ns with physical roots in complex kHz, e.g.
+`python3 -m N6_modes_strongly_damped.classify 10.122457-3.847849j`.
+The control follows a seed at cross couplings 0.5 and 0 on the fixed
+4 kHz background. It scales both reduced scalar cross blocks and the
+scalar contribution to central X. Inspect the two separate singular
+spectra at zero. This artificial control depends on the variables.
+
+`python3 -m N6_modes_strongly_damped.eigenfunctions /tmp/profiles.npz ROOT ...`
+reconstructs physical interior solutions (or ordinary roots with
+`--ordinary`). The scratch arrays contain r in km, nu in kHz, complex
+fields, peak-relative disagreement and held-out matching residuals.
+Fields follow the interior order with factor (r/R)², W converted to
+ξʳ/R and the last entry (r/R)² times the reduced T derivative.
+K is fixed to unity at its amplitude peak. Amplitude ratios measure
+shapes and relative field sizes only. Family indices are provisional.

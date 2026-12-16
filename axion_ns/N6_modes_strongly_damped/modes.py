@@ -59,7 +59,7 @@ def center(st, omega, ll, K0, W0, T0, r0):
     return np.array([H1, K0, W0, X, T0, 0.0], dtype=complex)
 
 
-def basis(st, tabs, omega, ll, dyn=True, r0=1e-3, r1=0.5, rtol=1e-10, rm=None, profiles=None):
+def basis(st, tabs, omega, ll, dyn=True, r0=1e-3, r1=0.5, rtol=1e-10, rm=None, profiles=None, scalar_mix=1):
     """Regular solutions from the centre to R and their continuation outside to r_m. Returns [(X(R), y_exterior(r_m)) per seed]."""
     if ll != tabs.ell:
         raise ValueError(f'Mode ell={ll} does not match coefficient tables with ell={tabs.ell}')
@@ -81,6 +81,9 @@ def basis(st, tabs, omega, ll, dyn=True, r0=1e-3, r1=0.5, rtol=1e-10, rm=None, p
     out = []
     for K0, W0, T0 in seeds:
         y0 = center(st, omega, ll, K0, W0, T0, r0)
+        if T0 and scalar_mix != 1:
+            # Pure scalar seed. Only the pressure constraint mixes in T0.
+            y0[3] *= scalar_mix
         if ki is not None:
             y0 = y0[list(ki)]
         if profiles is not None:
