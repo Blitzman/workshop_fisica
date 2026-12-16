@@ -61,3 +61,17 @@ python -m N5_mode_energy.flux --star S1_star_background/outputs/star_nua5.csv --
 - Fixed-mass f-mode files (`f_m14_*`) read the stars of `S1_star_background/outputs_fixedmass/` (tracked since 2026-12-16). They were made with `python -m S1_star_background.run --fixed-mass 1.4 --nu-a 4,6,10,15 --out S1_star_background/outputs_fixedmass` (about 40 s).
 - Acceptance for `flux.py` (José, 2026-12-16): balance within 2e-3 inside the star (r ≥ 0.2R) and through the exterior. The LMI checks of `run.py` above keep 1e-3.
 - Results in lab notebook §19 and §22. Preliminary; the split with the axion is not externally validated.
+
+## Profiles and structure diagnostics (lab notebook §27, 2026-12-16; stage initial)
+```bash
+python -m N5_mode_energy.flux --star ... --guess ... --label ... --out N5_mode_energy/outputs_structure --profile   # ~80 s per mode
+python -m N5_mode_energy.structure                                                                               # < 1 s
+```
+- `--profile` adds `profiles/<label>.npz` and a `structure` block to the JSON; the numerics are unchanged.
+  - The npz holds the balance ratio, E_s(<r) and F_s(r) at ξ^r(R) = 1, the displacements ξ_r, ξ_h, ε, p, and the symplectic energy by field family.
+  - The `structure` block holds the Newtonian-form inertia I_N and quadrupole overlap Q_N, the factors c_E = E_s/(ω² I_N/2) and c_L = L/(ω⁶|Q_N|²), and the family fractions of E_s(<R).
+  - These are diagnostics in Regge–Wheeler gauge; use them only as ratios between stars.
+- `outputs_structure/` holds the ten cases of `outputs_flux/` rerun with `--profile`, seeded from their stored frequencies (the roots agree to about 1e-8), and `structure.md`.
+- `structure.py` writes `structure.md`:
+  - where the balance residual sits;
+  - the exact split of d ln τ of the fixed-mass f-mode into inertia, overlap, frequency, c_E, c_L, exterior energy and balance factors.

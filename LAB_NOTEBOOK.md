@@ -1802,3 +1802,55 @@ Primera tarea de la hoja de ruta revisada (workplan §3, punto 1). Solo análisi
   - con la diferencia emparejada, unas 5, 6 y 11.
 - **H26.3 confirmada en lo esencial:** ninguna estrella sola se distingue con estos errores (|z| < 2 en el cálculo lineal) y harían falta del orden de 5–20 estrellas. Lo que domina es σ_τ, no la frecuencia.
 - **Consecuencia para la carta (workplan §2b):** con σ_τ = 10 % el déficit no da una señal en una sola estrella. Aun con σ_τ = 3 %, una estrella con r = −12 % (mediana dentro del soporte) da z ≈ −2,0. Con σ_τ → 0 queda un suelo de σ_r ≈ 5 % (dispersión intrínseca, M y ν) y z ≈ −2,4. Una sola estrella no basta con estos supuestos; haría falta una población. Esto es una estimación de orden de magnitud con errores supuestos, no un modelo de detección.
+
+## 27. Separar estructura y mecanismo de amortiguamiento: perfiles, inercia y solapamiento cuadrupolar (2026-12-16)
+
+José aprueba los puntos A y B del punto 2 del workplan.
+
+- **A. Perfiles radiales del balance.** `N5_mode_energy/flux.py` gana una salida opcional `--profile`, sin tocar la numérica.
+  - Contenido: r, cociente de balance 2|Im ω|E_s(<r)/F_s(r), E_s(<r), F_s(r), ξ^r, ξ_h, ε, p y la energía simpléctica acumulada por familia de campos (fluido, métrica, axión y cruzados, cada una E_N,fam + d_r s_fam).
+  - Se repiten los diez casos de `outputs_flux/`. Se comprueba antes que un caso reproduce los JSON guardados.
+  - **H27.1.** La desviación interior de 1,3–1,8e-3 de las estrellas con condensado se concentra cerca de la superficie, en la corteza externa, donde el ln ε(ln p) tabulado y d c_s²/dp varían más deprisa; no es un error repartido.
+- **B. Inercia y solapamiento cuadrupolar a normalización común.**
+  - Premisa: son diagnósticos newtonianos en el gauge de Regge–Wheeler, no invariantes. Sirven para repartir el cambio de τ, no como magnitudes físicas exactas.
+  - Desplazamientos (convención de D3, rY = (r/R)² P₂):
+    - radial físico ξ_r = W (r/R)²/r;
+    - tangencial ξ_h = −calV (r/R)²/r.
+  - Definiciones, con densidad de energía ε y r coordenado:
+    - Q_N = l ∫ ε r^{l+1} (ξ_r + (l+1) ξ_h) dr (forma newtoniana de ∫δρ r^{l+2} dr, integrada por partes);
+    - I_N = ∫ ε r² (|ξ_r|² + l(l+1)|ξ_h|²) dr.
+  - Normalización común: ξ^r(R) = e^{−λ(R)} W(R)/R, como en §22.
+  - Factorización exacta: τ = 2E_s/L. Con las relaciones newtonianas E ≈ ½ω² I_N y L ∝ ω⁶ Q_N², queda τ ω⁴ ∝ (E_s/(ω² I_N)) · I_N / (Q_N² · L/(ω⁶ Q_N²)). Se separa así el cambio de τ en:
+    - inercia (I_N);
+    - solapamiento (Q_N);
+    - frecuencia (ω⁴);
+    - dos factores de corrección: E_s/(½ω² I_N), que es relatividad y campo, y L/(ω⁶ Q_N²), que es acoplamiento al exterior.
+  - **H27.2.** El acortamiento de τ a 4 kHz (−27 % a 1,4 M☉) viene sobre todo del solapamiento: Q_N/ξ(R) sube porque el condensado concentra la masa y el modo es más compacto. La inercia I_N/ξ(R)² cambia menos. Los dos factores de corrección se mantienen a ±5 % de la estrella ordinaria; si no, el mecanismo no es estructural en sentido newtoniano.
+
+**Resultados del §27 (preliminares).** `flux.py --profile` en los diez casos (2 min 23 s en 10 procesos) a `N5_mode_energy/outputs_structure/`, con perfiles en `profiles/*.npz` (6,8 MB en total). Análisis con `python -m N5_mode_energy.structure`, que escribe `structure.md`.
+- **Comprobación previa:** `f_m14_nua4` reproduce el JSON guardado: ν a 5e-9 relativo y balance a 1e-5. Es la tolerancia de Müller al partir de otra semilla, ya vista en §22. Los JSON de `outputs_flux/` no se tocan.
+- **A. Dónde está el residuo del balance.**
+  - En los diez casos el máximo cae en r/R = 0,92–0,97, a p ≈ 0,3–0,4 MeV fm⁻³ (p/p_c ≈ 0,004–0,005). Es la zona de la transición corteza–núcleo del ajuste analítico de BSk26, donde ln ε(ln p) cambia de pendiente deprisa.
+  - Valores del máximo: 3,2e-4 en el f ordinario y de 6,7e-4 a 1,8e-3 con condensado.
+  - En r < 0,9 R el residuo es mucho menor: ≤ 7e-7 en las ordinarias y ≤ 4,4e-4 con condensado. Por encima del pico vuelve a bajar hacia R.
+  - **H27.1 confirmada en parte.** El residuo está localizado, no repartido, pero en la transición corteza–núcleo y no en la corteza externa.
+  - Con condensado también hay un fondo interior de 1e-4 a 4e-4 que la ordinaria no tiene. No se investiga ahora.
+- **B. Modo f a 1,4 M☉, a ξ^r(R) fijo, frente a la ordinaria.**
+  - Descomposición exacta: d ln τ = d ln I_N − 2 d ln|Q_N| − 4 d ln ω + d ln c_E − d ln c_L + d ln c_ext − d ln b. La suma cierra a 5e-16.
+
+| ν_a | d ln τ | inercia I_N | solapamiento −2 d ln Q_N | frecuencia −4 d ln ω | c_E | −c_L | c_E − c_L | c_ext |
+|---|---|---|---|---|---|---|---|---|
+| 4 | −0,317 | +0,045 | +0,014 | −0,352 | −0,110 | +0,095 | −0,015 | −0,009 |
+| 6 | −0,296 | +0,157 | −0,112 | −0,316 | −0,124 | +0,113 | −0,011 | −0,013 |
+| 10 | −0,203 | +0,263 | −0,238 | −0,209 | −0,132 | +0,132 | −0,001 | −0,019 |
+| 15 | −0,138 | +0,319 | −0,305 | −0,138 | −0,143 | +0,150 | +0,007 | −0,022 |
+
+- **H27.2 refutada.**
+  - El cambio de τ a masa fija lo explica casi entero el escalado en frecuencia, ω⁻⁴. Inercia y solapamiento suben juntos con ν_a (I_N hasta +38 %, |Q_N| hasta +16 %) y se cancelan casi del todo: +0,059, +0,045, +0,025 y +0,014 en d ln τ.
+  - Los dos factores de corrección no se quedan en ±5 %: c_E baja un 10–14 % y c_L un 9–14 %. Pero se mueven juntos, y c_E/c_L se queda entre 0,985 y 1,007.
+  - La energía simpléctica fuera de R es negativa (el campo cercano de la métrica, −5 % en la ordinaria y −6 a −7 % con condensado). Aporta de −0,9 a −2,2 % a τ.
+- **Lectura provisional.**
+  - A masa fija y ξ(R) fijo no hay un mecanismo de amortiguamiento nuevo apreciable: τ ω⁴ cambia solo +3,6 % (4 kHz) a +0,5 % (15 kHz). El canal escalar no pesa (§22).
+  - El déficit de §21–26 frente a las relaciones ordinarias viene de que el condensado sube ν sin el cambio de estructura que las ordinarias asocian a esa ν. Es un efecto de estructura, no de un canal de radiación nuevo.
+  - La energía con condensado incluye partes de axión (+6 a +29 % de E_s) y de axión-fluido (−12 a −58 %), que se cancelan en buena parte.
+- **Siguiente en el punto 2:** D (derivación independiente del término de superficie y control a η = 0) y luego C (APR ordinaria de radio parecido, con términos de unión en los cortes).

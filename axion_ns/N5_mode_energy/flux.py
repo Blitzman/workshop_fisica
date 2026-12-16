@@ -11,7 +11,10 @@ As run.py (the LMI benchmark), with three additions:
   - the symplectic flux F_s(r) split by field family (metric, axion, fluid and cross terms) at radii in the condensate tail. Beyond
     the condensate the metric-axion cross terms vanish with theta_0 and F_s = F_GW + F_axion; the split is read where it is constant.
 
-Writes one JSON per mode (--out). Preliminary; not externally validated with the axion.
+Writes one JSON per mode (--out). --profile (lab notebook section 27) also writes outputs_flux/profiles/<label>.npz with the radial
+balance, E_s, F_s, the displacements and the symplectic energy by field family, and adds a 'structure' block to the JSON with the
+Newtonian-form inertia I_N and quadrupole overlap Q_N at the common normalisation xi^r(R). Numerics are unchanged.
+Preliminary; not externally validated with the axion.
 """
 import argparse
 import json
@@ -71,6 +74,52 @@ def exterior_fields(om, rs, Y, dY, B, alg):
     return out
 
 
+def profile(out, label, st, om, rs_i, fv_i, B_i, den_i, ES_i, FS_i, rs_e, den_e, ES_e, FS_e, s0, rat):
+    """Section 27: radial profiles (npz) and the Newtonian-form structure diagnostics, at the normalisation xi^r(R) = 1.
+    D3 convention: xi^r = e^{-lambda} W/r rY, xi^theta = -calV/r^2 d_theta rY, rY = (r/R)^2 P_2. Physical radial and tangential
+    amplitudes xi_r = W (r/R)^2 / r, xi_h = -calV (r/R)^2 / r. eps: the fluid energy density e0 - x V of the background (as N3/N5).
+    Q_N = l int eps r^(l+1) (xi_r + (l+1) xi_h) dr,  I_N = int eps r^2 (|xi_r|^2 + l(l+1) |xi_h|^2) dr  (coordinate r).
+    Symplectic energy by field family: E_N,fam(<r) + s_fam(r) - s_fam(r0); outside R each family is shifted to be continuous at R,
+    as the total."""
+    ell, r = LL, rs_i
+    lam = B_i[3]
+    xiR = abs(np.exp(-lam[-1]) * fv_i['W'][-1] / st.R)                    # coordinate xi^r(R), as 'normalisation'
+    xr = fv_i['W'] * (r / st.R) ** 2 / r / xiR
+    xh = -fv_i['calV'] * (r / st.R) ** 2 / r / xiR
+    eps = B_i[9] - B_i[5] * B_i[16]
+    from scipy.integrate import simpson
+    Q = ell * simpson(eps * r ** (ell + 1) * (xr + (ell + 1) * xh), x=r)
+    I = simpson(eps * r ** 2 * (np.abs(xr) ** 2 + ell * (ell + 1) * np.abs(xh) ** 2), x=r)
+
+    def fams(den, rs):
+        acc = {}
+        for (kind, part, mono), val in den['parts'].items():
+            if kind in ('E', 'S'):
+                acc.setdefault(family(mono), {'E': np.zeros_like(rs), 'S': np.zeros_like(rs)})[kind] += val
+        return acc
+    fi, fe = fams(den_i, rs_i), fams(den_e, rs_e)
+    s0f = {k: v['S'][0] for k, v in fi.items()}
+    Ef_i = {k: cumulative_simpson(v['E'], x=rs_i, initial=0.0) + v['S'] - s0f[k] for k, v in fi.items()}
+    Ef_e = {}
+    for k, v in fe.items():
+        e = cumulative_simpson(v['E'], x=rs_e, initial=0.0) + v['S']
+        Ef_e[k] = e - e[0] + (Ef_i[k][-1] if k in Ef_i else 0.0)
+    n2 = xiR ** 2
+    pr = out / 'profiles'
+    pr.mkdir(exist_ok=True)
+    arrays = {'r_in': rs_i, 'ratio_in': rat(ES_i, FS_i), 'E_s_in': ES_i / n2, 'F_s_in': FS_i / n2, 'xi_r': xr, 'xi_h': xh, 'eps': eps,
+              'p': B_i[10], 'r_out': rs_e, 'ratio_out': rat(ES_e, FS_e), 'E_s_out': ES_e / n2, 'F_s_out': FS_e / n2}
+    arrays.update({f'E_s_in_{k}': v / n2 for k, v in Ef_i.items()})
+    arrays.update({f'E_s_out_{k}': v / n2 for k, v in Ef_e.items()})
+    np.savez_compressed(pr / f'{label}.npz', **arrays)
+    w = om.real
+    return {'xi_R_km': float(xiR), 'Q_N': [float(Q.real), float(Q.imag)], 'abs_Q_N': float(abs(Q)), 'I_N': float(I),
+            'E_s_over_xi2': float(ES_i[-1] / n2), 'L_over_xi2': float(FS_e[-1] / n2),
+            'E_s_over_half_w2_I': float(ES_i[-1] / n2 / (0.5 * w ** 2 * I)), 'L_over_w6_Q2': float(FS_e[-1] / n2 / (w ** 6 * abs(Q) ** 2)),
+            'E_s_family_fraction_at_R': {k: float(v[-1] / ES_i[-1]) for k, v in Ef_i.items()},
+            'note': 'Newtonian-form diagnostics in Regge-Wheeler gauge (section 27); ratios between stars only.'}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--star', required=True, help='S1 star csv')
@@ -79,6 +128,7 @@ def main(argv=None):
     ap.add_argument('--label', required=True)
     ap.add_argument('--out', default=str(HERE / 'outputs_flux'))
     ap.add_argument('--n-ext', type=int, default=1200)
+    ap.add_argument('--profile', action='store_true', help='also write the radial profiles and the structure block (section 27)')
     for m, sub in (('d0', 'D0_derive_action'), ('d2', 'D2_derive_nonradial'), ('d3', 'D3_derive_energy')):
         ap.add_argument(f'--{m}-dir', default=str(HERE.parent / sub / 'outputs'))
     args = ap.parse_args(argv)
@@ -186,6 +236,8 @@ def main(argv=None):
         'seconds': tm.seconds(),
         'note': 'Flux fractions are of the symplectic flux density at r (F part - 2 Im w x surface-term part), by field family; '
                 'cross families (e.g. axion-metric) vanish with theta_0. Preliminary.'}
+    if args.profile:
+        res['structure'] = profile(out, args.label, st, om, rs_i, fv_i, B_i, den_i, ES_i, FS_i, rs_e, den_e, ES_e, FS_e, s0, rat)
     (out / f'{args.label}.json').write_text(json.dumps(res, indent=1))
     print(json.dumps({k: res[k] for k in ('nu_kHz', 'tau_ms', 'balance', 'cs2_table_vs_background_max_rel', 'nonfinite_exterior_fields')}, indent=1))
     for s_ in splits:
